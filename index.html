@@ -18,7 +18,10 @@
 <body>
   <header class="top">
     <h1>Plan Salud</h1>
-    <button id="btn-hoy" class="chip">Hoy</button>
+    <div class="fila">
+      <button id="btn-hoy" class="chip">Hoy</button>
+      <button id="btn-claude" class="chip chip-claude" aria-label="Hablar con Claude"><span aria-hidden="true">💬</span> Claude</button>
+    </div>
   </header>
 
   <main>
@@ -61,6 +64,7 @@
   </main>
 
   <div id="tooltip" class="tooltip" role="status" hidden></div>
+  <div id="aviso" class="aviso" role="status" hidden></div>
   <script src="app.js"></script>
 </body>
 </html>

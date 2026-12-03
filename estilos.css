@@ -184,3 +184,11 @@ details[open] summary { color: var(--ink); }
 .yt span { font-size: 12px; }
 .yt-nota { margin: 6px 0 0; font-size: 12px; }
 .yt-mini { color: inherit; font-weight: 600; white-space: nowrap; }
+
+.top .fila { flex-wrap: nowrap; }
+.chip-claude { background: #d97757; border-color: #d97757; color: #fff; font-weight: 600; }
+.aviso {
+  position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); transform: translateX(-50%);
+  z-index: 30; background: var(--ink); color: var(--card); padding: 10px 14px; border-radius: 12px;
+  font-size: 14px; max-width: calc(100% - 32px); text-align: center; box-shadow: 0 6px 20px rgba(0,0,0,.18);
+}

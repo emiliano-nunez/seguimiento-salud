@@ -272,6 +272,41 @@ function elegir(d) {
   document.getElementById("dia").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
+/* ---------- hablar con Claude ---------- */
+function resumenParaClaude() {
+  const f = iso(sel), p = planDe(sel), h = hechosDe(sel);
+  const comidas = S.comidas.map((c) => `${c.nombre}: ${R[p.menu[c.id]]?.nombre || p.menu[c.id]} (${h[c.id] ? "hecha" : "pendiente"})`).join("; ");
+  const desde = iso(sumarDias(hoy, -13));
+  const pesos = pesosOrdenados().filter(([d]) => d >= desde).map(([d, v]) => `${d.slice(8)}/${d.slice(5, 7)}: ${n1(v)}`).join(", ");
+  const semana = [...Array(7)].map((_, i) => sumarDias(lunesDe(hoy), i)).filter((d) => d <= hoy)
+    .map((d) => `${CORTO[d.getDay()]} ${cantHechos(d)}/${S.comidas.length}`).join(", ");
+  return [
+    `[Plan Salud] ${sel.toLocaleDateString("es-AR", { weekday: "long", day: "numeric", month: "long" })} (${p.tipo})`,
+    `Comidas: ${comidas}.`,
+    `Peso ese día: ${reg.pesos[f] != null ? n1(reg.pesos[f]) + " kg" : "sin cargar"}.`,
+    `Pesos últimos 14 días: ${pesos || "ninguno"}.`,
+    `Comidas cumplidas esta semana: ${semana}.`,
+    "",
+    "Mi consulta: ",
+  ].join("\n");
+}
+function aviso(txt) {
+  const el = document.getElementById("aviso");
+  el.textContent = txt; el.hidden = false;
+  clearTimeout(aviso.t); aviso.t = setTimeout(() => (el.hidden = true), 4000);
+}
+async function abrirClaude() {
+  const url = S.chat;
+  const win = window.open(url, "_blank", "noopener");
+  try {
+    await navigator.clipboard.writeText(resumenParaClaude());
+    aviso("Copié tus datos: pegalos en el mensaje y escribí tu consulta.");
+  } catch (e) {
+    aviso("Abrí el chat. No pude copiar tus datos: usá Exportar si los necesito.");
+  }
+  if (!win) location.href = url;
+}
+
 /* ---------- arranque ---------- */
 async function cargarJson(ruta) {
   const r = await fetch(ruta, { cache: "no-cache" });
@@ -290,6 +325,7 @@ async function iniciar() {
   document.getElementById("mes-ant").onclick = () => { mes = new Date(mes.getFullYear(), mes.getMonth() - 1, 1); renderCalendario(); };
   document.getElementById("mes-sig").onclick = () => { mes = new Date(mes.getFullYear(), mes.getMonth() + 1, 1); renderCalendario(); };
   document.getElementById("btn-hoy").onclick = () => elegir(hoy);
+  document.getElementById("btn-claude").onclick = abrirClaude;
   document.getElementById("exportar").onclick = () => {
     const blob = new Blob([JSON.stringify(reg, null, 2)], { type: "application/json" });
     const a = document.createElement("a");

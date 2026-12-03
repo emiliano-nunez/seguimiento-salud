@@ -1,5 +1,5 @@
 {
-  "_ayuda": "Qué se come cada día de la semana. tipo: entreno o descanso. Cada comida apunta a una receta de recetas.json. 'alternativa' permite cambiar el tipo de ese día desde la web. 'video' en un día muestra un link junto a la nota (por ejemplo, cómo hacer la ricota).",
+  "_ayuda": "Qué se come cada día de la semana. tipo: entreno o descanso. Cada comida apunta a una receta de recetas.json. 'alternativa' permite cambiar el tipo de ese día desde la web. 'video' en un día muestra un link junto a la nota (por ejemplo, cómo hacer la ricota). 'chat' es el link que abre el botón para hablar con Claude.",
   "objetivo": {
     "inicio": "2026-12-03",
     "pesoInicial": 90,
@@ -111,5 +111,6 @@
       },
       "video": "https://www.youtube.com/watch?v=BQ_aj2NztD0"
     }
-  }
+  },
+  "chat": "https://claude.ai/code/session_015rvb5mYnCAUkrpsqyvkQDc"
 }
