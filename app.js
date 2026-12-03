@@ -427,10 +427,17 @@ async function iniciar() {
   document.getElementById("btn-hoy").onclick = () => elegir(hoy);
   const bc = document.getElementById("btn-claude");
   if (S.chat) bc.href = S.chat;
+  const android = /Android/i.test(navigator.userAgent);
+  if (android && S.chatApp) {
+    // Android: intent:// abre la app de Claude (paquete com.anthropic.claude); si no puede, va al navegador.
+    const ruta = S.chatApp.replace(/^claude:\/\//, "");
+    bc.href = `intent://${ruta}#Intent;scheme=claude;package=com.anthropic.claude;S.browser_fallback_url=${encodeURIComponent(S.chat)};end`;
+    bc.removeAttribute("target");
+  }
   bc.addEventListener("click", (ev) => {
     const ok = copiar(resumenParaClaude());
     aviso(ok ? "Copié tus datos: pegalos en el mensaje y escribí tu consulta." : "Abriendo el chat…");
-    if (!S.chatApp) return; // sin link de app: abre el https normal
+    if (android || !S.chatApp) return; // Android usa el intent del link; sin link de app, el https normal
     ev.preventDefault();
     let salio = false;
     const marcar = () => { if (document.visibilityState === "hidden") salio = true; };
