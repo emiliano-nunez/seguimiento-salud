@@ -200,3 +200,6 @@ details[open] summary { color: var(--ink); }
 .sync .fila { flex-wrap: nowrap; }
 
 .pasos-barra { margin: -4px 0 14px; height: 6px; }
+.grafico .barra-pasos { fill: var(--serie); }
+.grafico .barra-pasos.sel { fill: var(--ink); }
+.grafico .ref b { color: var(--ink); font-variant-numeric: tabular-nums; }

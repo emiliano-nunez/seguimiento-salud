@@ -74,7 +74,7 @@ function hechosDe(fecha) { return reg.hechos[iso(fecha)] || {}; }
 function cantHechos(fecha) { return Object.values(hechosDe(fecha)).filter(Boolean).length; }
 
 /* ---------- render ---------- */
-function render() { renderProgreso(); renderCalendario(); renderSemana(); renderDia(); renderGrafico(); }
+function render() { renderProgreso(); renderCalendario(); renderSemana(); renderDia(); renderGrafico(); renderPasos(); }
 
 function pesosOrdenados() {
   return Object.entries(reg.pesos).filter(([, v]) => v > 0).sort(([a], [b]) => (a < b ? -1 : 1));
@@ -234,7 +234,7 @@ function renderDia() {
   ip.addEventListener("change", () => {
     const v = parseInt(String(ip.value).replace(/\D/g, ""), 10);
     reg.pasos[f] = v >= 0 ? v : null;
-    guardarRegistro(); renderDia(); renderSemana();
+    guardarRegistro(); renderDia(); renderSemana(); renderPasos();
   });
   const inp = document.getElementById("peso");
   inp.addEventListener("change", () => {
@@ -277,6 +277,46 @@ function renderGrafico() {
   cont.querySelectorAll(".hit").forEach((c) => {
     const mostrar = () => { const r = c.getBoundingClientRect(); tip.textContent = c.dataset.t; tip.style.left = r.left + r.width / 2 + "px"; tip.style.top = r.top + "px"; tip.hidden = false; };
     c.addEventListener("mouseenter", mostrar); c.addEventListener("click", mostrar);
+    c.addEventListener("mouseleave", () => (tip.hidden = true));
+  });
+}
+
+function renderPasos() {
+  const cont = document.getElementById("grafico-pasos");
+  const meta = metaPasos();
+  const dias = [...Array(14)].map((_, i) => sumarDias(hoy, i - 13));
+  const vals = dias.map((d) => reg.pasos[iso(d)]);
+  const cargados = vals.filter((v) => v != null);
+  if (!cargados.length) { cont.innerHTML = `<p class="vacio">Cargá tus pasos en el día de hoy para ver el gráfico.</p>`; return; }
+  const W = 360, H = 190, ml = 30, mr = 8, mt = 12, mb = 22;
+  const top = Math.max(meta * 1.2, ...cargados) ;
+  const yMax = Math.ceil(top / 2000) * 2000;
+  const y = (v) => mt + (1 - v / yMax) * (H - mt - mb);
+  const paso = (W - ml - mr) / dias.length, ancho = Math.max(6, paso - 4);
+  let g = "";
+  for (let v = 0; v <= yMax; v += yMax > 12000 ? 4000 : 2000) {
+    g += `<line class="grid" x1="${ml}" x2="${W - mr}" y1="${y(v)}" y2="${y(v)}"/><text class="eje" x="${ml - 5}" y="${y(v) + 3}" text-anchor="end">${v ? v / 1000 + "k" : "0"}</text>`;
+  }
+  dias.forEach((d, i) => {
+    const x = ml + i * paso + (paso - ancho) / 2, v = vals[i];
+    if (v != null && v > 0) {
+      const y0 = y(v), alto = H - mb - y0, r = Math.min(4, alto / 2);
+      g += `<path class="barra-pasos${mismaFecha(d, sel) ? " sel" : ""}" d="M${x},${H - mb} V${y0 + r} Q${x},${y0} ${x + r},${y0} H${x + ancho - r} Q${x + ancho},${y0} ${x + ancho},${y0 + r} V${H - mb} Z"/>`;
+    }
+    if (i % 2 === 1 || dias.length <= 7) g += `<text class="eje" x="${x + ancho / 2}" y="${H - 7}" text-anchor="middle">${d.getDate()}</text>`;
+    g += `<rect class="hit" x="${ml + i * paso}" y="${mt}" width="${paso}" height="${H - mt - mb}" data-f="${iso(d)}" data-t="${CORTO[d.getDay()]} ${d.getDate()}: ${v != null ? n0(v) + " pasos" : "sin cargar"}"/>`;
+  });
+  g += `<line class="meta" x1="${ml}" x2="${W - mr}" y1="${y(meta)}" y2="${y(meta)}"/>`;
+  const ult7 = dias.slice(7).map((d) => reg.pasos[iso(d)]).filter((v) => v != null);
+  const prom = ult7.length ? ult7.reduce((a, b) => a + b, 0) / ult7.length : null;
+  const cumplidos = ult7.filter((v) => v >= meta).length;
+  cont.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Pasos de los últimos 14 días">${g}</svg>
+    <div class="ref"><span><i class="m"></i>Meta ${n0(meta)}</span>${prom != null ? `<span>Promedio 7 días: <b>${n0(prom)}</b></span><span>Meta cumplida: ${cumplidos}/7</span>` : ""}</div>`;
+  const tip = document.getElementById("tooltip");
+  cont.querySelectorAll(".hit").forEach((c) => {
+    const mostrar = () => { const r = c.getBoundingClientRect(); tip.textContent = c.dataset.t; tip.style.left = r.left + r.width / 2 + "px"; tip.style.top = r.top + 20 + "px"; tip.hidden = false; };
+    c.addEventListener("mouseenter", mostrar);
+    c.addEventListener("click", () => { mostrar(); });
     c.addEventListener("mouseleave", () => (tip.hidden = true));
   });
 }
