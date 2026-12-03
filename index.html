@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Plan Salud</title>
+  <meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#15171a" media="(prefers-color-scheme: dark)">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="iconos/icono-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="iconos/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Plan Salud">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Plan Salud</h1>
+    <button id="btn-hoy" class="chip">Hoy</button>
+  </header>
+
+  <main>
+    <section id="progreso" class="card" aria-label="Progreso"></section>
+
+    <section class="card">
+      <div class="mes-nav">
+        <button id="mes-ant" class="icon" aria-label="Mes anterior">‹</button>
+        <h2 id="mes-titulo"></h2>
+        <button id="mes-sig" class="icon" aria-label="Mes siguiente">›</button>
+      </div>
+      <div id="calendario" class="calendario" role="grid"></div>
+      <div class="leyenda">
+        <span><i class="punto entreno"></i>Entreno</span>
+        <span><i class="punto descanso"></i>Descanso</span>
+        <span><i class="barrita"></i>Comidas cumplidas</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Semana</h2>
+      <div id="semana" class="semana"></div>
+    </section>
+
+    <section id="dia" class="card dia"></section>
+
+    <section class="card">
+      <h2>Peso</h2>
+      <div id="grafico" class="grafico"></div>
+    </section>
+
+    <section class="card datos">
+      <h2>Tus registros</h2>
+      <p class="sutil">El peso y las comidas cumplidas se guardan en este navegador. Exportalos para pasarlos a otro dispositivo o como respaldo.</p>
+      <div class="fila">
+        <button id="exportar" class="btn">Exportar</button>
+        <label class="btn">Importar<input id="importar" type="file" accept="application/json" hidden></label>
+      </div>
+    </section>
+  </main>
+
+  <div id="tooltip" class="tooltip" role="status" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>
