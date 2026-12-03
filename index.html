@@ -17,6 +17,7 @@
 </head>
 <body>
   <header class="top">
+    <span class="fecha-top" id="fecha-top"></span>
     <div class="nota-top" id="nota" aria-live="polite">
       <h1 id="nota-1">Plan Salud</h1>
       <p id="nota-2"></p>
@@ -24,6 +25,7 @@
     <div class="fila">
       <button id="btn-hoy" class="chip">Hoy</button>
       <a id="btn-claude" class="chip chip-claude" href="https://claude.ai/code/session_015rvb5mYnCAUkrpsqyvkQDc" target="_blank" rel="noopener" aria-label="Hablar con Claude"><span aria-hidden="true">💬</span> Claude</a>
+      <button id="btn-ajustes" class="icon" aria-label="Ajustes" title="Ajustes">⚙️</button>
     </div>
   </header>
 
@@ -61,33 +63,40 @@
       <div id="grafico-pasos" class="grafico"></div>
     </section>
 
-    <section class="card datos">
-      <h2>Tus registros</h2>
-      <p class="sutil">El peso, las comidas cumplidas y los cambios de tipo de día se guardan en el celular y, si conectás GitHub, también en tu repo.</p>
-      <div class="sync" id="sync">
-        <h3>Guardar en GitHub</h3>
-        <p class="sutil" id="sync-estado">Sin conectar. Pegá tu token una vez y todo lo que marques se guarda solo en el repo.</p>
-        <div class="fila" id="sync-form">
-          <input id="sync-token" type="password" autocomplete="off" placeholder="Token de GitHub (github_pat_…)">
-          <button id="sync-guardar" class="btn">Conectar</button>
-        </div>
-        <div class="fila" id="sync-acciones" hidden>
-          <button id="sync-ahora" class="btn">Sincronizar ahora</button>
-          <button id="sync-salir" class="btn">Desconectar</button>
-        </div>
-      </div>
-      <div class="sync">
-        <h3>Notificaciones</h3>
-        <p class="sutil" id="avisos-estado">Revisando…</p>
-        <button id="avisos-activar" class="btn" hidden>Activar notificaciones</button>
-      </div>
-      <div class="fila">
-        <button id="exportar" class="btn">Exportar</button>
-        <label class="btn">Importar<input id="importar" type="file" accept="application/json" hidden></label>
-      </div>
-    </section>
   </main>
 
+
+  <dialog id="ajustes" class="hoja" aria-labelledby="ajustes-titulo">
+    <div class="hoja-cab">
+      <h2 id="ajustes-titulo">Ajustes</h2>
+      <button id="ajustes-cerrar" class="icon" aria-label="Cerrar">✕</button>
+    </div>
+      <div class="datos">
+        
+        <p class="sutil">El peso, las comidas cumplidas y los cambios de tipo de día se guardan en el celular y, si conectás GitHub, también en tu repo.</p>
+        <div class="sync" id="sync">
+          <h3>Guardar en GitHub</h3>
+          <p class="sutil" id="sync-estado">Sin conectar. Pegá tu token una vez y todo lo que marques se guarda solo en el repo.</p>
+          <div class="fila" id="sync-form">
+            <input id="sync-token" type="password" autocomplete="off" placeholder="Token de GitHub (github_pat_…)">
+            <button id="sync-guardar" class="btn">Conectar</button>
+          </div>
+          <div class="fila" id="sync-acciones" hidden>
+            <button id="sync-ahora" class="btn">Sincronizar ahora</button>
+            <button id="sync-salir" class="btn">Desconectar</button>
+          </div>
+        </div>
+        <div class="sync">
+          <h3>Notificaciones</h3>
+          <p class="sutil" id="avisos-estado">Revisando…</p>
+          <button id="avisos-activar" class="btn" hidden>Activar notificaciones</button>
+        </div>
+        <div class="fila">
+          <button id="exportar" class="btn">Exportar</button>
+          <label class="btn">Importar<input id="importar" type="file" accept="application/json" hidden></label>
+        </div>
+      </div>
+  </dialog>
   <div id="tooltip" class="tooltip" role="status" hidden></div>
   <div id="aviso" class="aviso" role="status" hidden></div>
   <script src="app.js"></script>

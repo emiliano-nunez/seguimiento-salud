@@ -287,9 +287,8 @@ function renderPasos() {
   const dias = [...Array(14)].map((_, i) => sumarDias(hoy, i - 13));
   const vals = dias.map((d) => reg.pasos[iso(d)]);
   const cargados = vals.filter((v) => v != null);
-  if (!cargados.length) { cont.innerHTML = `<p class="vacio">Cargá tus pasos en el día de hoy para ver el gráfico.</p>`; return; }
   const W = 360, H = 190, ml = 30, mr = 8, mt = 12, mb = 22;
-  const top = Math.max(meta * 1.2, ...cargados) ;
+  const top = Math.max(meta * 1.2, ...cargados);
   const yMax = Math.ceil(top / 2000) * 2000;
   const y = (v) => mt + (1 - v / yMax) * (H - mt - mb);
   const paso = (W - ml - mr) / dias.length, ancho = Math.max(6, paso - 4);
@@ -299,7 +298,9 @@ function renderPasos() {
   }
   dias.forEach((d, i) => {
     const x = ml + i * paso + (paso - ancho) / 2, v = vals[i];
-    if (v != null && v > 0) {
+    if (v == null || v === 0) {
+      g += `<rect class="vacio-dia${mismaFecha(d, sel) ? " sel" : ""}" x="${x}" y="${H - mb - 4}" width="${ancho}" height="4" rx="2"/>`;
+    } else {
       const y0 = y(v), alto = H - mb - y0, r = Math.min(4, alto / 2);
       g += `<path class="barra-pasos${mismaFecha(d, sel) ? " sel" : ""}" d="M${x},${H - mb} V${y0 + r} Q${x},${y0} ${x + r},${y0} H${x + ancho - r} Q${x + ancho},${y0} ${x + ancho},${y0 + r} V${H - mb} Z"/>`;
     }
@@ -311,7 +312,7 @@ function renderPasos() {
   const prom = ult7.length ? ult7.reduce((a, b) => a + b, 0) / ult7.length : null;
   const cumplidos = ult7.filter((v) => v >= meta).length;
   cont.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Pasos de los últimos 14 días">${g}</svg>
-    <div class="ref"><span><i class="m"></i>Meta ${n0(meta)}</span>${prom != null ? `<span>Promedio 7 días: <b>${n0(prom)}</b></span><span>Meta cumplida: ${cumplidos}/7</span>` : ""}</div>`;
+    <div class="ref"><span><i class="m"></i>Meta ${n0(meta)}</span>${prom != null ? `<span>Promedio 7 días: <b>${n0(prom)}</b></span><span>Meta cumplida: ${cumplidos}/7</span>` : `<span>Todavía no cargaste pasos: hacelo en la vista del día.</span>`}</div>`;
   const tip = document.getElementById("tooltip");
   cont.querySelectorAll(".hit").forEach((c) => {
     const mostrar = () => { const r = c.getBoundingClientRect(); tip.textContent = c.dataset.t; tip.style.left = r.left + r.width / 2 + "px"; tip.style.top = r.top + 20 + "px"; tip.hidden = false; };
@@ -421,6 +422,7 @@ function renderNota() {
   } else {
     l2 = `Meta: ${n1(o.pesoObjetivo)} kg el ${deIso(o.fechaObjetivo).toLocaleDateString("es-AR", { day: "numeric", month: "short" })}`;
   }
+  document.getElementById("fecha-top").textContent = may(hoy.toLocaleDateString("es-AR", { weekday: "long", day: "numeric", month: "short" }));
   document.getElementById("nota-1").textContent = l1;
   document.getElementById("nota-2").textContent = l2;
 }
@@ -586,6 +588,10 @@ async function iniciar() {
   document.getElementById("mes-ant").onclick = () => { mes = new Date(mes.getFullYear(), mes.getMonth() - 1, 1); renderCalendario(); };
   document.getElementById("mes-sig").onclick = () => { mes = new Date(mes.getFullYear(), mes.getMonth() + 1, 1); renderCalendario(); };
   document.getElementById("btn-hoy").onclick = () => elegir(hoy);
+  const dlg = document.getElementById("ajustes");
+  document.getElementById("btn-ajustes").onclick = () => { dlg.showModal(); Avisos.pintar().catch(() => {}); };
+  document.getElementById("ajustes-cerrar").onclick = () => dlg.close();
+  dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
   const bc = document.getElementById("btn-claude");
   if (S.chat) bc.href = S.chat;
   const android = /Android/i.test(navigator.userAgent);
