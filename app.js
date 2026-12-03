@@ -296,9 +296,17 @@ function aviso(txt) {
   el.textContent = txt; el.hidden = false;
   clearTimeout(aviso.t); aviso.t = setTimeout(() => (el.hidden = true), 4000);
 }
-function copiar(txt) {
-  try { if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(txt).catch(() => copiarViejo(txt)); return true; } } catch (e) {}
-  return copiarViejo(txt);
+async function copiar(txt) {
+  // 1) Copia síncrona (anda aunque el celu cambie de app enseguida).
+  const viejo = copiarViejo(txt);
+  // 2) Portapapeles moderno, esperando a que termine (máx. 800 ms).
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await Promise.race([navigator.clipboard.writeText(txt), new Promise((_, no) => setTimeout(no, 800))]);
+      return true;
+    }
+  } catch (e) {}
+  return viejo;
 }
 function copiarViejo(txt) {
   try {
@@ -434,11 +442,16 @@ async function iniciar() {
     bc.href = `intent://${ruta}#Intent;scheme=claude;package=com.anthropic.claude;S.browser_fallback_url=${encodeURIComponent(S.chat)};end`;
     bc.removeAttribute("target");
   }
-  bc.addEventListener("click", (ev) => {
-    const ok = copiar(resumenParaClaude());
-    aviso(ok ? "Copié tus datos: pegalos en el mensaje y escribí tu consulta." : "Abriendo el chat…");
-    if (android || !S.chatApp) return; // Android usa el intent del link; sin link de app, el https normal
+  bc.addEventListener("click", async (ev) => {
     ev.preventDefault();
+    const destino = bc.href;
+    const ok = await copiar(resumenParaClaude());
+    aviso(ok ? "Copié tus datos: pegalos en el mensaje y escribí tu consulta." : "Abriendo el chat…");
+    await new Promise((r) => setTimeout(r, 150));
+    if (android || !S.chatApp) { // Android: el intent abre la app; sin link de app: https normal
+      if (android) location.href = destino; else window.open(destino, "_blank") || (location.href = destino);
+      return;
+    }
     let salio = false;
     const marcar = () => { if (document.visibilityState === "hidden") salio = true; };
     document.addEventListener("visibilitychange", marcar);
