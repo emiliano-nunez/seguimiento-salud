@@ -176,3 +176,11 @@ details[open] summary { color: var(--ink); }
   white-space: nowrap; font-variant-numeric: tabular-nums;
 }
 .error { color: #c0392b; }
+
+.yt {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; padding: 8px 12px;
+  border-radius: 10px; background: #e62117; color: #fff; text-decoration: none; font-weight: 600; font-size: 14px;
+}
+.yt span { font-size: 12px; }
+.yt-nota { margin: 6px 0 0; font-size: 12px; }
+.yt-mini { color: inherit; font-weight: 600; white-space: nowrap; }

@@ -1,251 +1,831 @@
 {
-  "_ayuda": "Cada receta: nombre, preparacion e ingredientes. Ingrediente: alimento (clave de alimentos.json) y g (gramos/ml) o u (unidades). Las kcal y macros se calculan solas.",
-
+  "_ayuda": "Cada receta: nombre, preparacion e ingredientes. Ingrediente: alimento (clave de alimentos.json) y g (gramos/ml) o u (unidades). Las kcal y macros se calculan solas. 'video' es el link de YouTube de referencia (si falta, la web busca el nombre en YouTube).",
   "panqueque-entreno": {
     "nombre": "Panqueque de avena + banana pre-entreno",
+    "video": "https://www.youtube.com/watch?v=92RdroObvrA",
     "preparacion": "Mezclá la avena, la leche, los huevos y las claras. Cociná en sartén con un rocío de aceite, vuelta y vuelta. Comé la banana antes de entrenar.",
     "ingredientes": [
-      { "alimento": "avena", "g": 35 }, { "alimento": "leche", "g": 200 },
-      { "alimento": "huevo", "u": 2 }, { "alimento": "claras", "g": 200 },
-      { "alimento": "aceite", "g": 3 }, { "alimento": "banana", "u": 1 }
+      {
+        "alimento": "avena",
+        "g": 35
+      },
+      {
+        "alimento": "leche",
+        "g": 200
+      },
+      {
+        "alimento": "huevo",
+        "u": 2
+      },
+      {
+        "alimento": "claras",
+        "g": 200
+      },
+      {
+        "alimento": "aceite",
+        "g": 3
+      },
+      {
+        "alimento": "banana",
+        "u": 1
+      }
     ]
   },
   "avena-revuelto-entreno": {
     "nombre": "Avena con leche + revuelto + banana",
+    "video": "https://www.youtube.com/watch?v=jea2UYULXe8",
     "preparacion": "Cociná la avena en la leche 3–4 minutos. Aparte, revolvé los huevos con las claras con un rocío de aceite. Banana antes de entrenar.",
     "ingredientes": [
-      { "alimento": "avena", "g": 35 }, { "alimento": "leche", "g": 200 },
-      { "alimento": "huevo", "u": 2 }, { "alimento": "claras", "g": 200 },
-      { "alimento": "aceite", "g": 3 }, { "alimento": "banana", "u": 1 }
+      {
+        "alimento": "avena",
+        "g": 35
+      },
+      {
+        "alimento": "leche",
+        "g": 200
+      },
+      {
+        "alimento": "huevo",
+        "u": 2
+      },
+      {
+        "alimento": "claras",
+        "g": 200
+      },
+      {
+        "alimento": "aceite",
+        "g": 3
+      },
+      {
+        "alimento": "banana",
+        "u": 1
+      }
     ]
   },
   "panqueque-descanso": {
     "nombre": "Panqueque de avena con cebolla",
+    "video": "https://www.youtube.com/watch?v=92RdroObvrA",
     "preparacion": "Rehogá la cebolla picada con el rocío de aceite. Mezclá avena, leche, huevos y claras, sumá la cebolla y cociná vuelta y vuelta.",
     "ingredientes": [
-      { "alimento": "avena", "g": 20 }, { "alimento": "leche", "g": 200 },
-      { "alimento": "huevo", "u": 2 }, { "alimento": "claras", "g": 200 },
-      { "alimento": "cebolla", "g": 50 }, { "alimento": "aceite", "g": 3 }
+      {
+        "alimento": "avena",
+        "g": 20
+      },
+      {
+        "alimento": "leche",
+        "g": 200
+      },
+      {
+        "alimento": "huevo",
+        "u": 2
+      },
+      {
+        "alimento": "claras",
+        "g": 200
+      },
+      {
+        "alimento": "cebolla",
+        "g": 50
+      },
+      {
+        "alimento": "aceite",
+        "g": 3
+      }
     ]
   },
   "avena-revuelto-descanso": {
     "nombre": "Avena con leche + revuelto",
+    "video": "https://www.youtube.com/watch?v=jea2UYULXe8",
     "preparacion": "Cociná la avena en la leche 3–4 minutos. Aparte, revolvé los huevos con las claras con un rocío de aceite.",
     "ingredientes": [
-      { "alimento": "avena", "g": 20 }, { "alimento": "leche", "g": 200 },
-      { "alimento": "huevo", "u": 2 }, { "alimento": "claras", "g": 200 },
-      { "alimento": "aceite", "g": 3 }
+      {
+        "alimento": "avena",
+        "g": 20
+      },
+      {
+        "alimento": "leche",
+        "g": 200
+      },
+      {
+        "alimento": "huevo",
+        "u": 2
+      },
+      {
+        "alimento": "claras",
+        "g": 200
+      },
+      {
+        "alimento": "aceite",
+        "g": 3
+      }
     ]
   },
-
   "wok-arroz-soja": {
     "nombre": "Wok de arroz con soja",
+    "video": "https://www.youtube.com/watch?v=0iE3_c743yE",
     "preparacion": "Hidratá la soja 10 min en agua caliente y escurrila. Salteá cebolla, morrón y zanahoria en tiras, sumá la soja y el arroz cocido.",
     "ingredientes": [
-      { "alimento": "arroz", "g": 40 }, { "alimento": "soja", "g": 75 },
-      { "alimento": "cebolla", "g": 80 }, { "alimento": "morron", "g": 80 },
-      { "alimento": "zanahoria", "g": 80 }, { "alimento": "aceite", "g": 7 }
+      {
+        "alimento": "arroz",
+        "g": 40
+      },
+      {
+        "alimento": "soja",
+        "g": 75
+      },
+      {
+        "alimento": "cebolla",
+        "g": 80
+      },
+      {
+        "alimento": "morron",
+        "g": 80
+      },
+      {
+        "alimento": "zanahoria",
+        "g": 80
+      },
+      {
+        "alimento": "aceite",
+        "g": 7
+      }
     ]
   },
   "hamburguesas-soja": {
     "nombre": "Hamburguesas de soja con ensalada",
+    "video": "https://www.youtube.com/watch?v=WMoM8ljV1pE",
     "preparacion": "Hidratá la soja, escurrila bien y mezclala con la cebolla picada y la avena. Formá 2–3 hamburguesas y cocinalas a la plancha. Ensalada de lechuga y tomate.",
     "ingredientes": [
-      { "alimento": "soja", "g": 75 }, { "alimento": "avena", "g": 30 },
-      { "alimento": "cebolla", "g": 80 }, { "alimento": "lechuga", "g": 80 },
-      { "alimento": "tomate", "g": 120 }, { "alimento": "aceite", "g": 7 }
+      {
+        "alimento": "soja",
+        "g": 75
+      },
+      {
+        "alimento": "avena",
+        "g": 30
+      },
+      {
+        "alimento": "cebolla",
+        "g": 80
+      },
+      {
+        "alimento": "lechuga",
+        "g": 80
+      },
+      {
+        "alimento": "tomate",
+        "g": 120
+      },
+      {
+        "alimento": "aceite",
+        "g": 7
+      }
     ]
   },
   "salteado-soja": {
     "nombre": "Salteado de soja y verduras",
+    "video": "https://www.youtube.com/watch?v=p58HWS1CTrM",
     "preparacion": "Hidratá la soja. Salteá morrón, cebolla y zanahoria, sumá la soja y el tomate al final.",
     "ingredientes": [
-      { "alimento": "soja", "g": 90 }, { "alimento": "morron", "g": 80 },
-      { "alimento": "cebolla", "g": 80 }, { "alimento": "zanahoria", "g": 70 },
-      { "alimento": "tomate", "g": 100 }, { "alimento": "aceite", "g": 7 }
+      {
+        "alimento": "soja",
+        "g": 90
+      },
+      {
+        "alimento": "morron",
+        "g": 80
+      },
+      {
+        "alimento": "cebolla",
+        "g": 80
+      },
+      {
+        "alimento": "zanahoria",
+        "g": 70
+      },
+      {
+        "alimento": "tomate",
+        "g": 100
+      },
+      {
+        "alimento": "aceite",
+        "g": 7
+      }
     ]
   },
   "arroz-primavera": {
     "nombre": "Arroz primavera con soja",
+    "video": "https://www.youtube.com/watch?v=nO9tcqMI0wA",
     "preparacion": "Salteá la soja hidratada con zanahoria en cubitos y morrón. Mezclá con el arroz cocido y el tomate fresco picado.",
     "ingredientes": [
-      { "alimento": "arroz", "g": 40 }, { "alimento": "soja", "g": 75 },
-      { "alimento": "zanahoria", "g": 80 }, { "alimento": "morron", "g": 80 },
-      { "alimento": "tomate", "g": 100 }, { "alimento": "aceite", "g": 7 }
+      {
+        "alimento": "arroz",
+        "g": 40
+      },
+      {
+        "alimento": "soja",
+        "g": 75
+      },
+      {
+        "alimento": "zanahoria",
+        "g": 80
+      },
+      {
+        "alimento": "morron",
+        "g": 80
+      },
+      {
+        "alimento": "tomate",
+        "g": 100
+      },
+      {
+        "alimento": "aceite",
+        "g": 7
+      }
     ]
   },
   "albondigas-soja": {
     "nombre": "Albóndigas de soja en salsa",
+    "video": "https://www.youtube.com/watch?v=oRif1ITEEMk",
     "preparacion": "Mezclá la soja hidratada y escurrida con la avena, formá albóndigas y dorálas. Terminá de cocinarlas en salsa de tomate y cebolla. Ensalada de lechuga.",
     "ingredientes": [
-      { "alimento": "soja", "g": 75 }, { "alimento": "avena", "g": 30 },
-      { "alimento": "tomate", "g": 150 }, { "alimento": "cebolla", "g": 80 },
-      { "alimento": "lechuga", "g": 70 }, { "alimento": "aceite", "g": 7 }
+      {
+        "alimento": "soja",
+        "g": 75
+      },
+      {
+        "alimento": "avena",
+        "g": 30
+      },
+      {
+        "alimento": "tomate",
+        "g": 150
+      },
+      {
+        "alimento": "cebolla",
+        "g": 80
+      },
+      {
+        "alimento": "lechuga",
+        "g": 70
+      },
+      {
+        "alimento": "aceite",
+        "g": 7
+      }
     ]
   },
   "pastel-papa-entreno": {
     "nombre": "Pastel de papa con soja",
+    "video": "https://www.youtube.com/watch?v=Vp1S0hRIlYE",
     "preparacion": "Rehogá cebolla, morrón y tomate, sumá la soja hidratada. Poné en una fuente, cubrí con el puré de papa y gratiná.",
     "ingredientes": [
-      { "alimento": "soja", "g": 75 }, { "alimento": "papa", "g": 190 },
-      { "alimento": "cebolla", "g": 80 }, { "alimento": "morron", "g": 80 },
-      { "alimento": "tomate", "g": 100 }, { "alimento": "aceite", "g": 7 }
+      {
+        "alimento": "soja",
+        "g": 75
+      },
+      {
+        "alimento": "papa",
+        "g": 190
+      },
+      {
+        "alimento": "cebolla",
+        "g": 80
+      },
+      {
+        "alimento": "morron",
+        "g": 80
+      },
+      {
+        "alimento": "tomate",
+        "g": 100
+      },
+      {
+        "alimento": "aceite",
+        "g": 7
+      }
     ]
   },
   "pastel-papa-descanso": {
     "nombre": "Pastel de papa con soja (descanso)",
+    "video": "https://www.youtube.com/watch?v=Vp1S0hRIlYE",
     "preparacion": "Rehogá cebolla, morrón y tomate, sumá la soja hidratada. Poné en una fuente, cubrí con el puré de papa y gratiná.",
     "ingredientes": [
-      { "alimento": "soja", "g": 90 }, { "alimento": "papa", "g": 100 },
-      { "alimento": "cebolla", "g": 80 }, { "alimento": "morron", "g": 80 },
-      { "alimento": "tomate", "g": 100 }, { "alimento": "aceite", "g": 7 }
+      {
+        "alimento": "soja",
+        "g": 90
+      },
+      {
+        "alimento": "papa",
+        "g": 100
+      },
+      {
+        "alimento": "cebolla",
+        "g": 80
+      },
+      {
+        "alimento": "morron",
+        "g": 80
+      },
+      {
+        "alimento": "tomate",
+        "g": 100
+      },
+      {
+        "alimento": "aceite",
+        "g": 7
+      }
     ]
   },
   "guiso-soja": {
     "nombre": "Guiso de soja y verduras",
+    "video": "https://www.youtube.com/watch?v=6M00yvxGO-I",
     "preparacion": "Rehogá cebolla, morrón y zanahoria, sumá tomate y la soja hidratada. Cociná 10 minutos con un poco de agua o suero de ricota.",
     "ingredientes": [
-      { "alimento": "soja", "g": 90 }, { "alimento": "cebolla", "g": 80 },
-      { "alimento": "morron", "g": 70 }, { "alimento": "zanahoria", "g": 70 },
-      { "alimento": "tomate", "g": 100 }, { "alimento": "aceite", "g": 7 }
+      {
+        "alimento": "soja",
+        "g": 90
+      },
+      {
+        "alimento": "cebolla",
+        "g": 80
+      },
+      {
+        "alimento": "morron",
+        "g": 70
+      },
+      {
+        "alimento": "zanahoria",
+        "g": 70
+      },
+      {
+        "alimento": "tomate",
+        "g": 100
+      },
+      {
+        "alimento": "aceite",
+        "g": 7
+      }
     ]
   },
-
   "tortilla-papa-ricota": {
     "nombre": "Tortilla de papa + ricota con tomate",
+    "video": "https://www.youtube.com/watch?v=OeduRuvmVXk",
     "preparacion": "Rallá la papa, mezclala con huevos y claras y cociná la tortilla en sartén con rocío de aceite. Al costado, la ricota con tomate y orégano.",
     "ingredientes": [
-      { "alimento": "papa", "g": 50 }, { "alimento": "huevo", "u": 2 },
-      { "alimento": "claras", "g": 100 }, { "alimento": "ricota", "g": 100 },
-      { "alimento": "tomate", "g": 150 }, { "alimento": "aceite", "g": 3 }
+      {
+        "alimento": "papa",
+        "g": 50
+      },
+      {
+        "alimento": "huevo",
+        "u": 2
+      },
+      {
+        "alimento": "claras",
+        "g": 100
+      },
+      {
+        "alimento": "ricota",
+        "g": 100
+      },
+      {
+        "alimento": "tomate",
+        "g": 150
+      },
+      {
+        "alimento": "aceite",
+        "g": 3
+      }
     ]
   },
   "pure-ricota-huevos": {
     "nombre": "Puré de papa y ricota + huevos duros",
     "preparacion": "Hervé la papa y pisala con la ricota. Acompañá con los huevos duros, las claras a la plancha y morrón salteado.",
     "ingredientes": [
-      { "alimento": "papa", "g": 50 }, { "alimento": "ricota", "g": 100 },
-      { "alimento": "huevo", "u": 2 }, { "alimento": "claras", "g": 100 },
-      { "alimento": "morron", "g": 150 }, { "alimento": "aceite", "g": 3 }
+      {
+        "alimento": "papa",
+        "g": 50
+      },
+      {
+        "alimento": "ricota",
+        "g": 100
+      },
+      {
+        "alimento": "huevo",
+        "u": 2
+      },
+      {
+        "alimento": "claras",
+        "g": 100
+      },
+      {
+        "alimento": "morron",
+        "g": 150
+      },
+      {
+        "alimento": "aceite",
+        "g": 3
+      }
     ]
   },
   "revuelto-ricota-manzana": {
     "nombre": "Revuelto cremoso de ricota + manzana",
+    "video": "https://www.youtube.com/watch?v=4Q5oMbdPNl8",
     "preparacion": "Revolvé huevos y claras y al final sumá la ricota para que quede cremoso. Con tomate en rodajas. De postre, la manzana.",
     "ingredientes": [
-      { "alimento": "huevo", "u": 2 }, { "alimento": "claras", "g": 100 },
-      { "alimento": "ricota", "g": 100 }, { "alimento": "tomate", "g": 150 },
-      { "alimento": "aceite", "g": 3 }, { "alimento": "manzana", "u": 1 }
+      {
+        "alimento": "huevo",
+        "u": 2
+      },
+      {
+        "alimento": "claras",
+        "g": 100
+      },
+      {
+        "alimento": "ricota",
+        "g": 100
+      },
+      {
+        "alimento": "tomate",
+        "g": 150
+      },
+      {
+        "alimento": "aceite",
+        "g": 3
+      },
+      {
+        "alimento": "manzana",
+        "u": 1
+      }
     ]
   },
   "papa-rellena-ricota": {
     "nombre": "Papa al horno con ricota + revuelto",
+    "video": "https://www.youtube.com/watch?v=ttlKAi3PpuI",
     "preparacion": "Papa al horno abierta y rellena con la ricota. Revuelto de huevos y claras. Lechuga.",
     "ingredientes": [
-      { "alimento": "papa", "g": 50 }, { "alimento": "ricota", "g": 100 },
-      { "alimento": "huevo", "u": 2 }, { "alimento": "claras", "g": 100 },
-      { "alimento": "lechuga", "g": 150 }, { "alimento": "aceite", "g": 3 }
+      {
+        "alimento": "papa",
+        "g": 50
+      },
+      {
+        "alimento": "ricota",
+        "g": 100
+      },
+      {
+        "alimento": "huevo",
+        "u": 2
+      },
+      {
+        "alimento": "claras",
+        "g": 100
+      },
+      {
+        "alimento": "lechuga",
+        "g": 150
+      },
+      {
+        "alimento": "aceite",
+        "g": 3
+      }
     ]
   },
   "ensalada-rusa-fit": {
     "nombre": "Ensalada rusa con ricota",
+    "video": "https://www.youtube.com/watch?v=CnbCBa8XEXU",
     "preparacion": "Papa y zanahoria en cubos hervidas, huevos duros y claras cocidas picadas. Aderezá con la ricota en vez de mayonesa.",
     "ingredientes": [
-      { "alimento": "papa", "g": 50 }, { "alimento": "zanahoria", "g": 150 },
-      { "alimento": "huevo", "u": 2 }, { "alimento": "claras", "g": 100 },
-      { "alimento": "ricota", "g": 100 }, { "alimento": "aceite", "g": 3 }
+      {
+        "alimento": "papa",
+        "g": 50
+      },
+      {
+        "alimento": "zanahoria",
+        "g": 150
+      },
+      {
+        "alimento": "huevo",
+        "u": 2
+      },
+      {
+        "alimento": "claras",
+        "g": 100
+      },
+      {
+        "alimento": "ricota",
+        "g": 100
+      },
+      {
+        "alimento": "aceite",
+        "g": 3
+      }
     ]
   },
   "panqueque-ricota-entreno": {
     "nombre": "Panqueque de ricota",
+    "video": "https://www.youtube.com/watch?v=9pEW4CSw4VY",
     "preparacion": "Mezclá huevos, claras, ricota y avena. Cociná en sartén con rocío de aceite. Con tomate.",
     "ingredientes": [
-      { "alimento": "huevo", "u": 2 }, { "alimento": "claras", "g": 100 },
-      { "alimento": "ricota", "g": 100 }, { "alimento": "avena", "g": 10 },
-      { "alimento": "tomate", "g": 150 }, { "alimento": "aceite", "g": 3 }
+      {
+        "alimento": "huevo",
+        "u": 2
+      },
+      {
+        "alimento": "claras",
+        "g": 100
+      },
+      {
+        "alimento": "ricota",
+        "g": 100
+      },
+      {
+        "alimento": "avena",
+        "g": 10
+      },
+      {
+        "alimento": "tomate",
+        "g": 150
+      },
+      {
+        "alimento": "aceite",
+        "g": 3
+      }
     ]
   },
   "panqueque-ricota-descanso": {
     "nombre": "Panqueque de ricota + naranja",
+    "video": "https://www.youtube.com/watch?v=9pEW4CSw4VY",
     "preparacion": "Mezclá huevos, claras y ricota. Cociná en sartén con rocío de aceite. Con tomate. De postre, la naranja.",
     "ingredientes": [
-      { "alimento": "huevo", "u": 2 }, { "alimento": "claras", "g": 100 },
-      { "alimento": "ricota", "g": 100 }, { "alimento": "tomate", "g": 150 },
-      { "alimento": "aceite", "g": 3 }, { "alimento": "naranja", "u": 1 }
+      {
+        "alimento": "huevo",
+        "u": 2
+      },
+      {
+        "alimento": "claras",
+        "g": 100
+      },
+      {
+        "alimento": "ricota",
+        "g": 100
+      },
+      {
+        "alimento": "tomate",
+        "g": 150
+      },
+      {
+        "alimento": "aceite",
+        "g": 3
+      },
+      {
+        "alimento": "naranja",
+        "u": 1
+      }
     ]
   },
   "tortilla-cebolla-ricota": {
     "nombre": "Tortilla de cebolla y ricota + naranja",
+    "video": "https://www.youtube.com/watch?v=Z1Cp70CAmn4",
     "preparacion": "Rehogá la cebolla, mezclala con huevos, claras y ricota y cociná la tortilla. De postre, la naranja.",
     "ingredientes": [
-      { "alimento": "huevo", "u": 2 }, { "alimento": "claras", "g": 100 },
-      { "alimento": "ricota", "g": 100 }, { "alimento": "cebolla", "g": 150 },
-      { "alimento": "aceite", "g": 3 }, { "alimento": "naranja", "u": 1 }
+      {
+        "alimento": "huevo",
+        "u": 2
+      },
+      {
+        "alimento": "claras",
+        "g": 100
+      },
+      {
+        "alimento": "ricota",
+        "g": 100
+      },
+      {
+        "alimento": "cebolla",
+        "g": 150
+      },
+      {
+        "alimento": "aceite",
+        "g": 3
+      },
+      {
+        "alimento": "naranja",
+        "u": 1
+      }
     ]
   },
-
   "guiso-lentejas": {
     "nombre": "Guiso de lentejas y soja",
+    "video": "https://www.youtube.com/watch?v=uRAZqSDyKDQ",
     "preparacion": "Lentejas cocidas con soja hidratada, tomate y zanahoria. Ensalada de lechuga con las nueces picadas y limón.",
     "ingredientes": [
-      { "alimento": "lentejas", "g": 60 }, { "alimento": "soja", "g": 50 },
-      { "alimento": "tomate", "g": 120 }, { "alimento": "zanahoria", "g": 80 },
-      { "alimento": "lechuga", "g": 50 }, { "alimento": "nueces", "g": 10 }
+      {
+        "alimento": "lentejas",
+        "g": 60
+      },
+      {
+        "alimento": "soja",
+        "g": 50
+      },
+      {
+        "alimento": "tomate",
+        "g": 120
+      },
+      {
+        "alimento": "zanahoria",
+        "g": 80
+      },
+      {
+        "alimento": "lechuga",
+        "g": 50
+      },
+      {
+        "alimento": "nueces",
+        "g": 10
+      }
     ]
   },
   "ensalada-tibia-lentejas": {
     "nombre": "Ensalada tibia de lentejas",
+    "video": "https://www.youtube.com/watch?v=5nNXCHR7DMk",
     "preparacion": "Lentejas tibias con la soja dorada en sartén, zanahoria rallada, tomate, lechuga y nueces picadas. Limón o vinagre.",
     "ingredientes": [
-      { "alimento": "lentejas", "g": 60 }, { "alimento": "soja", "g": 50 },
-      { "alimento": "zanahoria", "g": 80 }, { "alimento": "tomate", "g": 100 },
-      { "alimento": "lechuga", "g": 70 }, { "alimento": "nueces", "g": 10 }
+      {
+        "alimento": "lentejas",
+        "g": 60
+      },
+      {
+        "alimento": "soja",
+        "g": 50
+      },
+      {
+        "alimento": "zanahoria",
+        "g": 80
+      },
+      {
+        "alimento": "tomate",
+        "g": 100
+      },
+      {
+        "alimento": "lechuga",
+        "g": 70
+      },
+      {
+        "alimento": "nueces",
+        "g": 10
+      }
     ]
   },
   "medallones-lentejas": {
     "nombre": "Medallones de lentejas y soja",
+    "video": "https://www.youtube.com/watch?v=YJa6y6VdoDA",
     "preparacion": "Pisá las lentejas cocidas con la soja hidratada, formá medallones y cocinalos a la plancha o al horno. Ensalada de lechuga y zanahoria con nueces.",
     "ingredientes": [
-      { "alimento": "lentejas", "g": 60 }, { "alimento": "soja", "g": 50 },
-      { "alimento": "lechuga", "g": 100 }, { "alimento": "zanahoria", "g": 150 },
-      { "alimento": "nueces", "g": 10 }
+      {
+        "alimento": "lentejas",
+        "g": 60
+      },
+      {
+        "alimento": "soja",
+        "g": 50
+      },
+      {
+        "alimento": "lechuga",
+        "g": 100
+      },
+      {
+        "alimento": "zanahoria",
+        "g": 150
+      },
+      {
+        "alimento": "nueces",
+        "g": 10
+      }
     ]
   },
   "cazuela-lentejas": {
     "nombre": "Cazuela de lentejas",
+    "video": "https://www.youtube.com/watch?v=1VvR-sZPD-I",
     "preparacion": "Rehogá cebolla y morrón, sumá tomate, lentejas cocidas y soja. Ensalada de lechuga con nueces.",
     "ingredientes": [
-      { "alimento": "lentejas", "g": 60 }, { "alimento": "soja", "g": 50 },
-      { "alimento": "cebolla", "g": 80 }, { "alimento": "morron", "g": 80 },
-      { "alimento": "tomate", "g": 50 }, { "alimento": "lechuga", "g": 50 },
-      { "alimento": "nueces", "g": 10 }
+      {
+        "alimento": "lentejas",
+        "g": 60
+      },
+      {
+        "alimento": "soja",
+        "g": 50
+      },
+      {
+        "alimento": "cebolla",
+        "g": 80
+      },
+      {
+        "alimento": "morron",
+        "g": 80
+      },
+      {
+        "alimento": "tomate",
+        "g": 50
+      },
+      {
+        "alimento": "lechuga",
+        "g": 50
+      },
+      {
+        "alimento": "nueces",
+        "g": 10
+      }
     ]
   },
   "wok-lentejas": {
     "nombre": "Wok de lentejas y verduras",
+    "video": "https://www.youtube.com/watch?v=bdlVBwkPN-4",
     "preparacion": "Salteá morrón, cebolla y zanahoria en tiras, sumá lentejas cocidas y soja tostada. Terminá con las nueces picadas.",
     "ingredientes": [
-      { "alimento": "lentejas", "g": 60 }, { "alimento": "soja", "g": 50 },
-      { "alimento": "morron", "g": 80 }, { "alimento": "cebolla", "g": 80 },
-      { "alimento": "zanahoria", "g": 90 }, { "alimento": "nueces", "g": 10 }
+      {
+        "alimento": "lentejas",
+        "g": 60
+      },
+      {
+        "alimento": "soja",
+        "g": 50
+      },
+      {
+        "alimento": "morron",
+        "g": 80
+      },
+      {
+        "alimento": "cebolla",
+        "g": 80
+      },
+      {
+        "alimento": "zanahoria",
+        "g": 90
+      },
+      {
+        "alimento": "nueces",
+        "g": 10
+      }
     ]
   },
   "ensalada-fria-lentejas": {
     "nombre": "Ensalada fría de lentejas",
+    "video": "https://www.youtube.com/watch?v=HWgEyESluOI",
     "preparacion": "Lentejas frías con soja, lechuga, tomate, zanahoria rallada y nueces. Limón o vinagre.",
     "ingredientes": [
-      { "alimento": "lentejas", "g": 60 }, { "alimento": "soja", "g": 50 },
-      { "alimento": "lechuga", "g": 80 }, { "alimento": "tomate", "g": 100 },
-      { "alimento": "zanahoria", "g": 70 }, { "alimento": "nueces", "g": 10 }
+      {
+        "alimento": "lentejas",
+        "g": 60
+      },
+      {
+        "alimento": "soja",
+        "g": 50
+      },
+      {
+        "alimento": "lechuga",
+        "g": 80
+      },
+      {
+        "alimento": "tomate",
+        "g": 100
+      },
+      {
+        "alimento": "zanahoria",
+        "g": 70
+      },
+      {
+        "alimento": "nueces",
+        "g": 10
+      }
     ]
   },
   "lentejas-salteadas": {
     "nombre": "Lentejas con soja salteada",
+    "video": "https://www.youtube.com/watch?v=bdlVBwkPN-4",
     "preparacion": "Salteá la soja hidratada, sumá las lentejas cocidas. Ensalada verde con tomate y nueces.",
     "ingredientes": [
-      { "alimento": "lentejas", "g": 60 }, { "alimento": "soja", "g": 50 },
-      { "alimento": "lechuga", "g": 120 }, { "alimento": "tomate", "g": 80 },
-      { "alimento": "nueces", "g": 10 }
+      {
+        "alimento": "lentejas",
+        "g": 60
+      },
+      {
+        "alimento": "soja",
+        "g": 50
+      },
+      {
+        "alimento": "lechuga",
+        "g": 120
+      },
+      {
+        "alimento": "tomate",
+        "g": 80
+      },
+      {
+        "alimento": "nueces",
+        "g": 10
+      }
     ]
   }
 }

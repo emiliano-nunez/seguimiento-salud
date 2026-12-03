@@ -1,58 +1,115 @@
 {
-  "_ayuda": "Qué se come cada día de la semana. tipo: entreno o descanso. Cada comida apunta a una receta de recetas.json. 'alternativa' permite cambiar el tipo de ese día desde la web.",
-
+  "_ayuda": "Qué se come cada día de la semana. tipo: entreno o descanso. Cada comida apunta a una receta de recetas.json. 'alternativa' permite cambiar el tipo de ese día desde la web. 'video' en un día muestra un link junto a la nota (por ejemplo, cómo hacer la ricota).",
   "objetivo": {
     "inicio": "2026-12-03",
     "pesoInicial": 90,
     "pesoObjetivo": 78,
     "fechaObjetivo": "2027-02-28",
     "metas": {
-      "entreno":  { "kcal": 2150, "p": 170 },
-      "descanso": { "kcal": 1950, "p": 170 }
+      "entreno": {
+        "kcal": 2150,
+        "p": 170
+      },
+      "descanso": {
+        "kcal": 1950,
+        "p": 170
+      }
     }
   },
-
   "comidas": [
-    { "id": "desayuno", "nombre": "Desayuno" },
-    { "id": "almuerzo", "nombre": "Almuerzo" },
-    { "id": "merienda", "nombre": "Merienda" },
-    { "id": "cena",     "nombre": "Cena" }
+    {
+      "id": "desayuno",
+      "nombre": "Desayuno"
+    },
+    {
+      "id": "almuerzo",
+      "nombre": "Almuerzo"
+    },
+    {
+      "id": "merienda",
+      "nombre": "Merienda"
+    },
+    {
+      "id": "cena",
+      "nombre": "Cena"
+    }
   ],
-
   "dias": {
     "lunes": {
       "tipo": "entreno",
-      "menu": { "desayuno": "panqueque-entreno", "almuerzo": "wok-arroz-soja", "merienda": "tortilla-papa-ricota", "cena": "guiso-lentejas" }
+      "menu": {
+        "desayuno": "panqueque-entreno",
+        "almuerzo": "wok-arroz-soja",
+        "merienda": "tortilla-papa-ricota",
+        "cena": "guiso-lentejas"
+      }
     },
     "martes": {
       "tipo": "entreno",
-      "menu": { "desayuno": "avena-revuelto-entreno", "almuerzo": "hamburguesas-soja", "merienda": "pure-ricota-huevos", "cena": "ensalada-tibia-lentejas" }
+      "menu": {
+        "desayuno": "avena-revuelto-entreno",
+        "almuerzo": "hamburguesas-soja",
+        "merienda": "pure-ricota-huevos",
+        "cena": "ensalada-tibia-lentejas"
+      }
     },
     "miercoles": {
       "tipo": "descanso",
       "nota": "Segunda tanda de meal prep: lentejas para jueves a domingo y ricota con ~2 L de leche.",
-      "menu": { "desayuno": "panqueque-descanso", "almuerzo": "salteado-soja", "merienda": "revuelto-ricota-manzana", "cena": "medallones-lentejas" }
+      "menu": {
+        "desayuno": "panqueque-descanso",
+        "almuerzo": "salteado-soja",
+        "merienda": "revuelto-ricota-manzana",
+        "cena": "medallones-lentejas"
+      },
+      "video": "https://www.youtube.com/watch?v=BQ_aj2NztD0"
     },
     "jueves": {
       "tipo": "entreno",
-      "menu": { "desayuno": "panqueque-entreno", "almuerzo": "arroz-primavera", "merienda": "papa-rellena-ricota", "cena": "cazuela-lentejas" }
+      "menu": {
+        "desayuno": "panqueque-entreno",
+        "almuerzo": "arroz-primavera",
+        "merienda": "papa-rellena-ricota",
+        "cena": "cazuela-lentejas"
+      }
     },
     "viernes": {
       "tipo": "entreno",
-      "menu": { "desayuno": "avena-revuelto-entreno", "almuerzo": "albondigas-soja", "merienda": "ensalada-rusa-fit", "cena": "wok-lentejas" }
+      "menu": {
+        "desayuno": "avena-revuelto-entreno",
+        "almuerzo": "albondigas-soja",
+        "merienda": "ensalada-rusa-fit",
+        "cena": "wok-lentejas"
+      }
     },
     "sabado": {
       "tipo": "entreno",
-      "menu": { "desayuno": "panqueque-entreno", "almuerzo": "pastel-papa-entreno", "merienda": "panqueque-ricota-entreno", "cena": "ensalada-fria-lentejas" },
+      "menu": {
+        "desayuno": "panqueque-entreno",
+        "almuerzo": "pastel-papa-entreno",
+        "merienda": "panqueque-ricota-entreno",
+        "cena": "ensalada-fria-lentejas"
+      },
       "alternativa": {
         "tipo": "descanso",
-        "menu": { "desayuno": "panqueque-descanso", "almuerzo": "pastel-papa-descanso", "merienda": "panqueque-ricota-descanso", "cena": "ensalada-fria-lentejas" }
+        "menu": {
+          "desayuno": "panqueque-descanso",
+          "almuerzo": "pastel-papa-descanso",
+          "merienda": "panqueque-ricota-descanso",
+          "cena": "ensalada-fria-lentejas"
+        }
       }
     },
     "domingo": {
       "tipo": "descanso",
       "nota": "Primera tanda de meal prep: lentejas para lunes a miércoles y ricota con ~2 L de leche.",
-      "menu": { "desayuno": "avena-revuelto-descanso", "almuerzo": "guiso-soja", "merienda": "tortilla-cebolla-ricota", "cena": "lentejas-salteadas" }
+      "menu": {
+        "desayuno": "avena-revuelto-descanso",
+        "almuerzo": "guiso-soja",
+        "merienda": "tortilla-cebolla-ricota",
+        "cena": "lentejas-salteadas"
+      },
+      "video": "https://www.youtube.com/watch?v=BQ_aj2NztD0"
     }
   }
 }

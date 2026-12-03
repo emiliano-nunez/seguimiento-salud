@@ -56,9 +56,9 @@ function planDe(fecha) {
   const d = S.dias[DIAS[fecha.getDay()]];
   const forzado = reg.tipo[iso(fecha)];
   if (forzado && d.alternativa && d.alternativa.tipo === forzado) {
-    return { tipo: d.alternativa.tipo, menu: d.alternativa.menu, nota: d.alternativa.nota || d.nota, alt: d };
+    return { tipo: d.alternativa.tipo, menu: d.alternativa.menu, nota: d.alternativa.nota || d.nota, video: d.alternativa.video || d.video, alt: d };
   }
-  return { tipo: d.tipo, menu: d.menu, nota: d.nota, alt: d.alternativa ? d.alternativa : null };
+  return { tipo: d.tipo, menu: d.menu, nota: d.nota, video: d.video, alt: d.alternativa ? d.alternativa : null };
 }
 function totalesDia(fecha) {
   const p = planDe(fecha);
@@ -152,6 +152,13 @@ function fmtCantidad(ing) {
   return `${n0(ing.g)} ${a.ml ? "ml" : "g"}`;
 }
 
+function linkVideo(r) {
+  const url = r.video || `https://www.youtube.com/results?search_query=${encodeURIComponent(r.nombre + " receta")}`;
+  const txt = r.video ? "Ver cómo se prepara" : "Buscar en YouTube";
+  return `<a class="yt" href="${esc(url)}" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> ${txt}</a>
+    <p class="sutil yt-nota">El video muestra la preparación y cómo queda. Las cantidades son las de la tabla.</p>`;
+}
+
 function renderDia() {
   const f = iso(sel), p = planDe(sel), t = totalesDia(sel), h = hechosDe(sel);
   const meta = S.objetivo.metas[p.tipo] || {};
@@ -162,7 +169,7 @@ function renderDia() {
       <div><h2>${titulo}</h2>${otro ? `<button class="toggle" id="cambiar-tipo">Cambiar a ${otro}</button>` : ""}</div>
       <span class="badge ${p.tipo}">${p.tipo === "entreno" ? "Entreno" : "Descanso"}</span>
     </div>
-    ${p.nota ? `<div class="nota">${esc(p.nota)}</div>` : ""}
+    ${p.nota ? `<div class="nota">${esc(p.nota)}${p.video ? ` <a class="yt-mini" href="${esc(p.video)}" target="_blank" rel="noopener">▶ Cómo hacer ricota</a>` : ""}</div>` : ""}
     <div class="totales">
       <div class="tot"><b>${n0(t.kcal)}</b><span>kcal${meta.kcal ? ` / ${n0(meta.kcal)}` : ""}</span></div>
       <div class="tot"><b>${n0(t.p)}</b><span>prot${meta.p ? ` / ${meta.p}` : " g"}</span></div>
@@ -195,7 +202,7 @@ function renderDia() {
           </div>
         </div>
         <details><summary>Ver ingredientes y preparación</summary>
-          <div class="detalle"><table>${filas}</table><p>${esc(r.preparacion || "")}</p></div>
+          <div class="detalle"><table>${filas}</table><p>${esc(r.preparacion || "")}</p>${linkVideo(r)}</div>
         </details>
       </div>`;
   }
