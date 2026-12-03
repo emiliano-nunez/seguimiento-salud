@@ -29,7 +29,15 @@ Los cambios aparecen en la app la próxima vez que la abras con internet.
 
 ## Registros
 
-El peso, las comidas cumplidas y los cambios de tipo de día se guardan **en el navegador del celular**, no en GitHub. Para pasarlos a otro dispositivo o guardar un respaldo, usá **Exportar** e **Importar**.
+El peso, las comidas cumplidas y los cambios de tipo de día se guardan en el celular. Si conectás GitHub, también se guardan solos en este repo, en la rama **`registro`** (archivo `registro.json`). Va en una rama aparte para que la web no se republique con cada cambio.
+
+**Para conectar GitHub (una sola vez por dispositivo):**
+1. En GitHub, andá a Settings → Developer settings → Personal access tokens → **Fine-grained tokens** → Generate new token.
+2. En *Repository access*, elegí **Only select repositories** → `seguimiento-salud`.
+3. En *Permissions* → *Repository permissions*, poné **Contents: Read and write**.
+4. Generá el token, copialo y pegalo en la web, en **Tus registros → Guardar en GitHub**.
+
+El botón **💬 Claude** abre la conversación con Claude y copia un resumen del día para pegarlo en el mensaje.
 
 ## Instalar en el celular
 

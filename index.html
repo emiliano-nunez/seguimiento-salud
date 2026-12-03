@@ -20,7 +20,7 @@
     <h1>Plan Salud</h1>
     <div class="fila">
       <button id="btn-hoy" class="chip">Hoy</button>
-      <button id="btn-claude" class="chip chip-claude" aria-label="Hablar con Claude"><span aria-hidden="true">💬</span> Claude</button>
+      <a id="btn-claude" class="chip chip-claude" href="https://claude.ai/code/session_015rvb5mYnCAUkrpsqyvkQDc" target="_blank" rel="noopener" aria-label="Hablar con Claude"><span aria-hidden="true">💬</span> Claude</a>
     </div>
   </header>
 
@@ -55,7 +55,19 @@
 
     <section class="card datos">
       <h2>Tus registros</h2>
-      <p class="sutil">El peso y las comidas cumplidas se guardan en este navegador. Exportalos para pasarlos a otro dispositivo o como respaldo.</p>
+      <p class="sutil">El peso, las comidas cumplidas y los cambios de tipo de día se guardan en el celular y, si conectás GitHub, también en tu repo.</p>
+      <div class="sync" id="sync">
+        <h3>Guardar en GitHub</h3>
+        <p class="sutil" id="sync-estado">Sin conectar. Pegá tu token una vez y todo lo que marques se guarda solo en el repo.</p>
+        <div class="fila" id="sync-form">
+          <input id="sync-token" type="password" autocomplete="off" placeholder="Token de GitHub (github_pat_…)">
+          <button id="sync-guardar" class="btn">Conectar</button>
+        </div>
+        <div class="fila" id="sync-acciones" hidden>
+          <button id="sync-ahora" class="btn">Sincronizar ahora</button>
+          <button id="sync-salir" class="btn">Desconectar</button>
+        </div>
+      </div>
       <div class="fila">
         <button id="exportar" class="btn">Exportar</button>
         <label class="btn">Importar<input id="importar" type="file" accept="application/json" hidden></label>

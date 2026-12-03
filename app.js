@@ -31,7 +31,8 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&l
 function cargarRegistro() {
   try { const r = JSON.parse(localStorage.getItem(CLAVE) || "null"); if (r) reg = { pesos: {}, hechos: {}, tipo: {}, ...r }; } catch (e) {}
 }
-function guardarRegistro() { try { localStorage.setItem(CLAVE, JSON.stringify(reg)); } catch (e) {} }
+function guardarLocal() { try { localStorage.setItem(CLAVE, JSON.stringify(reg)); } catch (e) {} }
+function guardarRegistro() { guardarLocal(); Sync.marcar(); }
 
 /* ---------- cálculo ---------- */
 function gramos(ing) {
@@ -54,7 +55,7 @@ function macrosReceta(id) {
 }
 function planDe(fecha) {
   const d = S.dias[DIAS[fecha.getDay()]];
-  const forzado = reg.tipo[iso(fecha)];
+  const forzado = reg.tipo[iso(fecha)] || null;
   if (forzado && d.alternativa && d.alternativa.tipo === forzado) {
     return { tipo: d.alternativa.tipo, menu: d.alternativa.menu, nota: d.alternativa.nota || d.nota, video: d.alternativa.video || d.video, alt: d };
   }
@@ -217,13 +218,13 @@ function renderDia() {
   const tb = document.getElementById("cambiar-tipo");
   if (tb) tb.addEventListener("click", () => {
     const base = S.dias[DIAS[sel.getDay()]];
-    if (reg.tipo[f]) delete reg.tipo[f]; else reg.tipo[f] = base.alternativa.tipo;
+    reg.tipo[f] = reg.tipo[f] ? null : base.alternativa.tipo;
     guardarRegistro(); render();
   });
   const inp = document.getElementById("peso");
   inp.addEventListener("change", () => {
     const v = parseFloat(String(inp.value).replace(",", "."));
-    if (v > 0) reg.pesos[f] = Math.round(v * 10) / 10; else delete reg.pesos[f];
+    reg.pesos[f] = v > 0 ? Math.round(v * 10) / 10 : null;
     guardarRegistro(); renderProgreso(); renderGrafico();
     document.getElementById("peso-ok").textContent = v > 0 ? "Guardado" : "";
   });
@@ -295,17 +296,116 @@ function aviso(txt) {
   el.textContent = txt; el.hidden = false;
   clearTimeout(aviso.t); aviso.t = setTimeout(() => (el.hidden = true), 4000);
 }
-async function abrirClaude() {
-  const url = S.chat;
-  const win = window.open(url, "_blank", "noopener");
-  try {
-    await navigator.clipboard.writeText(resumenParaClaude());
-    aviso("Copié tus datos: pegalos en el mensaje y escribí tu consulta.");
-  } catch (e) {
-    aviso("Abrí el chat. No pude copiar tus datos: usá Exportar si los necesito.");
-  }
-  if (!win) location.href = url;
+function copiar(txt) {
+  try { if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(txt).catch(() => copiarViejo(txt)); return true; } } catch (e) {}
+  return copiarViejo(txt);
 }
+function copiarViejo(txt) {
+  try {
+    const t = document.createElement("textarea");
+    t.value = txt; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
+    document.body.appendChild(t); t.select(); t.setSelectionRange(0, txt.length);
+    const ok = document.execCommand("copy"); t.remove(); return ok;
+  } catch (e) { return false; }
+}
+
+/* ---------- guardado en GitHub ---------- */
+const Sync = {
+  clave: "plan-salud-github",
+  token: null, pendiente: false, timer: null, ocupado: false, ultimo: null,
+  cfg() { return S.github || {}; },
+  url() { const c = this.cfg(); return `https://api.github.com/repos/${c.repo}/contents/${c.archivo}`; },
+  cargar() {
+    try { const d = JSON.parse(localStorage.getItem(this.clave) || "null"); if (d) { this.token = d.token; this.pendiente = !!d.pendiente; this.ultimo = d.ultimo; } } catch (e) {}
+  },
+  persistir() { try { localStorage.setItem(this.clave, JSON.stringify({ token: this.token, pendiente: this.pendiente, ultimo: this.ultimo })); } catch (e) {} },
+  head() { return { Authorization: `Bearer ${this.token}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" }; },
+  estado(txt, err) { const el = document.getElementById("sync-estado"); if (el) { el.textContent = txt; el.classList.toggle("error", !!err); } },
+  pintar() {
+    const con = !!this.token;
+    document.getElementById("sync-form").hidden = con;
+    document.getElementById("sync-acciones").hidden = !con;
+    if (!con) return this.estado("Sin conectar. Pegá tu token una vez y todo lo que marques se guarda solo en el repo.");
+    const h = this.ultimo ? new Date(this.ultimo).toLocaleString("es-AR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "todavía no";
+    this.estado(this.pendiente ? `Cambios por guardar… (último guardado: ${h})` : `Conectado. Último guardado: ${h}`);
+  },
+  marcar() {
+    this.pendiente = true; this.persistir();
+    if (!this.token) return;
+    clearTimeout(this.timer); this.timer = setTimeout(() => this.subir(), 2500);
+    this.pintar();
+  },
+  async leer() {
+    const r = await fetch(`${this.url()}?ref=${encodeURIComponent(this.cfg().rama)}&t=${Date.now()}`, { headers: this.head(), cache: "no-store" });
+    if (r.status === 404) return { datos: null, sha: null };
+    if (r.status === 401 || r.status === 403) throw new Error("El token no es válido o no tiene permiso de escritura en el repo.");
+    if (!r.ok) throw new Error(`GitHub respondió ${r.status}.`);
+    const j = await r.json();
+    const txt = new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\n/g, "")), (c) => c.charCodeAt(0)));
+    return { datos: JSON.parse(txt), sha: j.sha };
+  },
+  mezclar(remoto, localGana) {
+    const base = { pesos: {}, hechos: {}, tipo: {}, ...(remoto || {}) };
+    if (!localGana) { reg = { pesos: { ...base.pesos }, hechos: { ...base.hechos }, tipo: { ...base.tipo } }; return; }
+    reg.pesos = { ...base.pesos, ...reg.pesos };
+    reg.tipo = { ...base.tipo, ...reg.tipo };
+    const h = { ...base.hechos };
+    for (const [f, v] of Object.entries(reg.hechos)) h[f] = { ...(h[f] || {}), ...v };
+    reg.hechos = h;
+  },
+  async bajar() {
+    if (!this.token || this.ocupado) return;
+    this.ocupado = true;
+    try {
+      const { datos } = await this.leer();
+      if (datos) { this.mezclar(datos, this.pendiente); guardarLocal(); render(); }
+      if (this.pendiente) { this.ocupado = false; return this.subir(); }
+      this.pintar();
+    } catch (e) { this.estado(e.message, true); }
+    this.ocupado = false;
+  },
+  async subir(reintento) {
+    if (!this.token) return;
+    if (this.ocupado && !reintento) { clearTimeout(this.timer); this.timer = setTimeout(() => this.subir(), 1500); return; }
+    this.ocupado = true;
+    try {
+      const { datos, sha } = await this.leer();
+      if (datos) this.mezclar(datos, true);
+      guardarLocal();
+      const txt = JSON.stringify(reg, null, 2) + "\n";
+      const b64 = btoa(String.fromCharCode(...new TextEncoder().encode(txt)));
+      const ahora = new Date();
+      const body = { message: `Registro ${iso(ahora)} ${ahora.toTimeString().slice(0, 5)}`, content: b64, branch: this.cfg().rama };
+      if (sha) body.sha = sha;
+      const r = await fetch(this.url(), { method: "PUT", headers: { ...this.head(), "Content-Type": "application/json" }, body: JSON.stringify(body), keepalive: txt.length < 60000 });
+      if ((r.status === 409 || r.status === 422) && !reintento) { this.ocupado = false; return this.subir(true); }
+      if (r.status === 401 || r.status === 403) throw new Error("El token no es válido o no tiene permiso de escritura en el repo.");
+      if (!r.ok) throw new Error(`No se pudo guardar (GitHub ${r.status}).`);
+      this.pendiente = false; this.ultimo = Date.now(); this.persistir(); this.pintar();
+    } catch (e) {
+      this.estado(navigator.onLine === false ? "Sin internet: se guarda cuando vuelvas a tener conexión." : e.message, navigator.onLine !== false);
+    }
+    this.ocupado = false;
+  },
+  iniciar() {
+    this.cargar(); this.pintar();
+    document.getElementById("sync-guardar").onclick = async () => {
+      const t = document.getElementById("sync-token").value.trim();
+      if (!t) return;
+      this.token = t; this.persistir(); this.estado("Conectando…");
+      try { await this.leer(); this.pendiente = true; this.persistir(); document.getElementById("sync-token").value = ""; this.pintar(); await this.bajar(); aviso("GitHub conectado."); }
+      catch (e) { this.token = null; this.persistir(); this.pintar(); this.estado(e.message, true); }
+    };
+    document.getElementById("sync-ahora").onclick = () => (this.pendiente ? this.subir() : this.bajar());
+    document.getElementById("sync-salir").onclick = () => { if (confirm("¿Desconectar GitHub en este celular? Tus datos quedan guardados en el repo.")) { this.token = null; this.persistir(); this.pintar(); } };
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden" && this.pendiente && this.token) { clearTimeout(this.timer); this.subir(); }
+      if (document.visibilityState === "visible") this.bajar();
+    });
+    window.addEventListener("online", () => this.pendiente && this.subir());
+    this.bajar();
+  },
+};
 
 /* ---------- arranque ---------- */
 async function cargarJson(ruta) {
@@ -325,7 +425,12 @@ async function iniciar() {
   document.getElementById("mes-ant").onclick = () => { mes = new Date(mes.getFullYear(), mes.getMonth() - 1, 1); renderCalendario(); };
   document.getElementById("mes-sig").onclick = () => { mes = new Date(mes.getFullYear(), mes.getMonth() + 1, 1); renderCalendario(); };
   document.getElementById("btn-hoy").onclick = () => elegir(hoy);
-  document.getElementById("btn-claude").onclick = abrirClaude;
+  const bc = document.getElementById("btn-claude");
+  if (S.chat) bc.href = S.chat;
+  bc.addEventListener("click", () => {
+    const ok = copiar(resumenParaClaude());
+    setTimeout(() => aviso(ok ? "Copié tus datos: pegalos en el mensaje y escribí tu consulta." : "Abrí el chat."), 50);
+  });
   document.getElementById("exportar").onclick = () => {
     const blob = new Blob([JSON.stringify(reg, null, 2)], { type: "application/json" });
     const a = document.createElement("a");
@@ -345,6 +450,7 @@ async function iniciar() {
   };
   document.addEventListener("click", (e) => { if (!e.target.closest(".hit")) document.getElementById("tooltip").hidden = true; });
   render();
+  Sync.iniciar();
 
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 }
