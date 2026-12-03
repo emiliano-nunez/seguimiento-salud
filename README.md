@@ -44,3 +44,12 @@ El botón **💬 Claude** abre la conversación con Claude y copia un resumen de
 1. Abrí la web publicada en GitHub Pages.
 2. En Android (Chrome), tocá el menú ⋮ y elegí **Instalar app** o **Agregar a pantalla principal**.
 3. En iPhone (Safari), tocá **Compartir** y elegí **Agregar a inicio**.
+
+## Notificaciones
+
+GitHub Actions (`.github/workflows/recordatorios.yml`) corre cada 10 minutos y manda los avisos de `datos/recordatorios.json` a la web instalada. Los avisos pueden llegar hasta unos 15 minutos tarde.
+
+- **Horarios y textos:** se editan en `datos/recordatorios.json`.
+- **Clave:** el repo necesita el secreto `VAPID_PRIVATE`, en Settings → Secrets and variables → Actions.
+- **Activar en el celu:** en la web, andá a Tus registros → Notificaciones → Activar. Antes tiene que estar conectado GitHub.
+- **Probar:** en la pestaña Actions → Recordatorios → Run workflow.

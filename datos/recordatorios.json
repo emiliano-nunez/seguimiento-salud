@@ -1,0 +1,177 @@
+{
+  "_ayuda": "Avisos que manda GitHub Actions al celu. hora en horario de Argentina (24 h). dias: 0=domingo … 6=sábado. En titulo/texto se pueden usar {desayuno}, {almuerzo}, {merienda}, {cena}, {tipo}, {comidas} (hechas/total) y {pasos}.",
+  "zonaHoraria": "America/Argentina/Buenos_Aires",
+  "vapidPublica": "BMJ4CnT93wSXsNPDifYPxuAX7g8OteuWqfOxvctEg0cbsWTFSOTkLHS8n5epXe64oTGXt83kFEbFjInWI78BYII",
+  "avisos": [
+    {
+      "id": "pesar",
+      "hora": "07:00",
+      "dias": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "titulo": "⚖️ Pesate en ayunas",
+      "texto": "Día de {tipo}. Si entrenás, comé la banana antes de salir. Llevá el celu para contar los pasos."
+    },
+    {
+      "id": "desayuno",
+      "hora": "08:00",
+      "dias": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "titulo": "🍳 Desayuno",
+      "texto": "{desayuno}"
+    },
+    {
+      "id": "almuerzo",
+      "hora": "12:40",
+      "dias": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "titulo": "🍽️ Almuerzo",
+      "texto": "{almuerzo}"
+    },
+    {
+      "id": "tupper",
+      "hora": "15:20",
+      "dias": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "titulo": "🥡 Llevá la merienda",
+      "texto": "{merienda}"
+    },
+    {
+      "id": "merienda",
+      "hora": "18:00",
+      "dias": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "titulo": "🥪 Merienda",
+      "texto": "{merienda}"
+    },
+    {
+      "id": "cena",
+      "hora": "21:00",
+      "dias": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "titulo": "🥗 Cena",
+      "texto": "{cena}"
+    },
+    {
+      "id": "cierre",
+      "hora": "22:00",
+      "dias": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "titulo": "✅ Cierre del día",
+      "texto": "Comidas {comidas} · {pasos} pasos. Cargá los pasos y marcá lo que falte."
+    },
+    {
+      "id": "mealprep-mie",
+      "hora": "22:30",
+      "dias": [
+        3
+      ],
+      "titulo": "🧑‍🍳 Meal prep",
+      "texto": "Lentejas (240 g en seco) y ricota con 2 L de leche para jueves a domingo."
+    },
+    {
+      "id": "pesar-dom",
+      "hora": "09:00",
+      "dias": [
+        0
+      ],
+      "titulo": "⚖️ Pesate en ayunas",
+      "texto": "Domingo de descanso."
+    },
+    {
+      "id": "desayuno-dom",
+      "hora": "09:30",
+      "dias": [
+        0
+      ],
+      "titulo": "🍳 Desayuno",
+      "texto": "{desayuno}"
+    },
+    {
+      "id": "almuerzo-dom",
+      "hora": "13:30",
+      "dias": [
+        0
+      ],
+      "titulo": "🍽️ Almuerzo",
+      "texto": "{almuerzo}"
+    },
+    {
+      "id": "merienda-dom",
+      "hora": "17:30",
+      "dias": [
+        0
+      ],
+      "titulo": "🥪 Merienda",
+      "texto": "{merienda}"
+    },
+    {
+      "id": "mealprep-dom",
+      "hora": "18:30",
+      "dias": [
+        0
+      ],
+      "titulo": "🧑‍🍳 Meal prep",
+      "texto": "Lentejas (180 g en seco) y ricota con 2 L de leche para lunes a miércoles."
+    },
+    {
+      "id": "cena-dom",
+      "hora": "21:00",
+      "dias": [
+        0
+      ],
+      "titulo": "🥗 Cena",
+      "texto": "{cena}"
+    },
+    {
+      "id": "cierre-dom",
+      "hora": "22:00",
+      "dias": [
+        0
+      ],
+      "titulo": "✅ Cierre del día",
+      "texto": "Comidas {comidas} · {pasos} pasos. Cargá los pasos y marcá lo que falte."
+    }
+  ]
+}

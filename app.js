@@ -333,6 +333,48 @@ function copiarViejo(txt) {
   } catch (e) { return false; }
 }
 
+/* ---------- notificaciones ---------- */
+const Avisos = {
+  b64aBytes(b64) {
+    const p = "=".repeat((4 - (b64.length % 4)) % 4);
+    const s = atob((b64 + p).replace(/-/g, "+").replace(/_/g, "/"));
+    return Uint8Array.from(s, (c) => c.charCodeAt(0));
+  },
+  estado(txt, err) { const el = document.getElementById("avisos-estado"); el.textContent = txt; el.classList.toggle("error", !!err); },
+  async pintar() {
+    const btn = document.getElementById("avisos-activar");
+    if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) {
+      btn.hidden = true; return this.estado("Este navegador no permite notificaciones. Abrí la web instalada desde Chrome.", true);
+    }
+    if (Notification.permission === "denied") { btn.hidden = true; return this.estado("Bloqueaste las notificaciones. Activalas en Ajustes → Apps → Plan Salud → Notificaciones.", true); }
+    const r = await navigator.serviceWorker.ready;
+    const sub = await r.pushManager.getSubscription();
+    if (sub && reg.push && reg.push.endpoint === sub.endpoint) { btn.textContent = "Volver a activar"; this.estado("Activadas en este celu. Te llegan según tu horario."); }
+    else { btn.textContent = "Activar notificaciones"; this.estado(Sync.token ? "Desactivadas." : "Primero conectá GitHub (arriba): los avisos salen desde ahí."); }
+    btn.hidden = false;
+  },
+  async activar() {
+    if (!Sync.token) return this.estado("Primero conectá GitHub (arriba): los avisos salen desde ahí.", true);
+    try {
+      const perm = await Notification.requestPermission();
+      if (perm !== "granted") return this.pintar();
+      const cfg = await cargarJson("datos/recordatorios.json");
+      const r = await navigator.serviceWorker.ready;
+      let sub = await r.pushManager.getSubscription();
+      if (sub) await sub.unsubscribe();
+      sub = await r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: this.b64aBytes(cfg.vapidPublica) });
+      reg.push = sub.toJSON();
+      guardarRegistro(); clearTimeout(Sync.timer); await Sync.subir();
+      r.showNotification("Plan Salud", { body: "Listo: desde ahora te aviso según tu horario.", icon: "iconos/icono-192.png" });
+      this.pintar();
+    } catch (e) { this.estado(`No se pudo activar: ${e.message}`, true); }
+  },
+  iniciar() {
+    document.getElementById("avisos-activar").onclick = () => this.activar();
+    this.pintar().catch(() => {});
+  },
+};
+
 /* ---------- guardado en GitHub ---------- */
 const Sync = {
   clave: "plan-salud-github",
@@ -352,6 +394,7 @@ const Sync = {
     if (!con) return this.estado("Sin conectar. Pegá tu token una vez y todo lo que marques se guarda solo en el repo.");
     const h = this.ultimo ? new Date(this.ultimo).toLocaleString("es-AR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "todavía no";
     this.estado(this.pendiente ? `Cambios por guardar… (último guardado: ${h})` : `Conectado. Último guardado: ${h}`);
+    Avisos.pintar().catch(() => {});
   },
   marcar() {
     this.pendiente = true; this.persistir();
@@ -370,7 +413,8 @@ const Sync = {
   },
   mezclar(remoto, localGana) {
     const base = { pesos: {}, hechos: {}, tipo: {}, pasos: {}, ...(remoto || {}) };
-    if (!localGana) { reg = { pesos: { ...base.pesos }, hechos: { ...base.hechos }, tipo: { ...base.tipo }, pasos: { ...base.pasos } }; return; }
+    if (!localGana) { reg = { pesos: { ...base.pesos }, hechos: { ...base.hechos }, tipo: { ...base.tipo }, pasos: { ...base.pasos }, push: base.push || reg.push }; return; }
+    reg.push = reg.push || base.push;
     reg.pesos = { ...base.pesos, ...reg.pesos };
     reg.pasos = { ...base.pasos, ...(reg.pasos || {}) };
     reg.tipo = { ...base.tipo, ...reg.tipo };
@@ -501,6 +545,7 @@ async function iniciar() {
   document.addEventListener("click", (e) => { if (!e.target.closest(".hit")) document.getElementById("tooltip").hidden = true; });
   render();
   Sync.iniciar();
+  Avisos.iniciar();
 
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 }

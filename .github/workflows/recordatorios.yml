@@ -1,0 +1,54 @@
+name: Recordatorios
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+    inputs:
+      prueba:
+        description: "Mandar una notificación de prueba ahora"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: recordatorios
+  cancel-in-progress: false
+
+jobs:
+  avisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: main
+          sparse-checkout: |
+            datos
+            scripts
+      - uses: actions/checkout@v4
+        with:
+          ref: registro
+          path: registro
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Instalar web-push
+        run: cd main/scripts && npm i --no-save --no-audit --no-fund web-push@3
+      - name: Mandar avisos
+        env:
+          VAPID_PRIVATE: ${{ secrets.VAPID_PRIVATE }}
+          PRUEBA: ${{ github.event_name == 'workflow_dispatch' && inputs.prueba }}
+        run: NODE_PATH=main/scripts/node_modules node main/scripts/recordatorios.mjs
+      - name: Guardar avisos enviados
+        run: |
+          cd registro
+          if [ -n "$(git status --porcelain enviados.json)" ]; then
+            git config user.name "Recordatorios"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add enviados.json
+            git commit -m "Avisos enviados"
+            for i in 1 2 3; do git pull --rebase -q origin registro && git push -q origin HEAD:registro && break; sleep 3; done
+          fi

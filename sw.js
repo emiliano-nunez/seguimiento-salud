@@ -1,7 +1,7 @@
 /* Service worker: la app funciona sin internet.
    El plan (datos/*.json) se busca primero en la red, así los cambios aparecen apenas se publican;
    sin conexión usa la última copia guardada. */
-const CACHE = "plan-salud-v8";
+const CACHE = "plan-salud-v9";
 const BASE = [
   "./", "index.html", "estilos.css", "app.js", "manifest.webmanifest",
   "datos/alimentos.json", "datos/recetas.json", "datos/semana.json",
@@ -33,4 +33,24 @@ self.addEventListener("fetch", (e) => {
       })
       .catch(() => caches.match(e.request, { ignoreSearch: true }).then((r) => r || caches.match("index.html")))
   );
+});
+
+/* Notificaciones que manda GitHub Actions */
+self.addEventListener("push", (e) => {
+  let d = {};
+  try { d = e.data ? e.data.json() : {}; } catch (err) { d = { title: "Plan Salud", body: e.data && e.data.text() }; }
+  e.waitUntil(self.registration.showNotification(d.title || "Plan Salud", {
+    body: d.body || "", tag: d.tag, renotify: true,
+    icon: "iconos/icono-192.png", badge: "iconos/icono-192.png",
+    data: { url: d.url || "./" },
+  }));
+});
+
+self.addEventListener("notificationclick", (e) => {
+  e.notification.close();
+  const url = new URL((e.notification.data && e.notification.data.url) || "./", self.registration.scope).href;
+  e.waitUntil(clients.matchAll({ type: "window", includeUncontrolled: true }).then((ws) => {
+    for (const w of ws) if (w.url.startsWith(self.registration.scope)) return w.focus();
+    return clients.openWindow(url);
+  }));
 });
