@@ -427,9 +427,21 @@ async function iniciar() {
   document.getElementById("btn-hoy").onclick = () => elegir(hoy);
   const bc = document.getElementById("btn-claude");
   if (S.chat) bc.href = S.chat;
-  bc.addEventListener("click", () => {
+  bc.addEventListener("click", (ev) => {
     const ok = copiar(resumenParaClaude());
-    setTimeout(() => aviso(ok ? "Copié tus datos: pegalos en el mensaje y escribí tu consulta." : "Abrí el chat."), 50);
+    aviso(ok ? "Copié tus datos: pegalos en el mensaje y escribí tu consulta." : "Abriendo el chat…");
+    if (!S.chatApp) return; // sin link de app: abre el https normal
+    ev.preventDefault();
+    let salio = false;
+    const marcar = () => { if (document.visibilityState === "hidden") salio = true; };
+    document.addEventListener("visibilitychange", marcar);
+    window.addEventListener("pagehide", marcar);
+    location.href = S.chatApp; // abre la app de Claude
+    setTimeout(() => {
+      document.removeEventListener("visibilitychange", marcar);
+      window.removeEventListener("pagehide", marcar);
+      if (!salio && document.visibilityState === "visible") window.open(S.chat, "_blank") || (location.href = S.chat);
+    }, 1800);
   });
   document.getElementById("exportar").onclick = () => {
     const blob = new Blob([JSON.stringify(reg, null, 2)], { type: "application/json" });
