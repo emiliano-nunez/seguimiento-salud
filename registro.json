@@ -3,5 +3,14 @@
     "2026-12-03": 91.4
   },
   "hechos": {},
-  "tipo": {}
+  "tipo": {},
+  "pasos": {},
+  "push": {
+    "endpoint": "https://fcm.googleapis.com/fcm/send/czYDePw6eII:APA91bESDmXEUOzb2UCuIbzIjEWlSuYZ2lEJCGX1pcJvvcYZ43EiigI94xwEYWjoVqI5j-Miz9EY0BeYhodDv6YBA3flKuahZvMCH-fJa02tOtuJbkSIGZ50zaVzrxbMbIZZKS38nfox",
+    "expirationTime": null,
+    "keys": {
+      "p256dh": "BD7WVMyO59vwpIlftpKuOBUnF891l2F5K4ABHKC90rjlK7QEFEUFgLt21c2JHeOp0aZU9IL7awCOwPQLRbfLiHw",
+      "auth": "NITFxeCQjuQ_8IwyOo3Yig"
+    }
+  }
 }
