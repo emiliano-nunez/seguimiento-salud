@@ -8,7 +8,7 @@ const CORTO = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
 const CLAVE = "plan-salud-v1";
 
 let A = {}, R = {}, S = {};
-let reg = { pesos: {}, hechos: {}, tipo: {} };
+let reg = { pesos: {}, hechos: {}, tipo: {}, pasos: {} };
 const hoy = soloFecha(new Date());
 let sel = hoy;
 let mes = new Date(hoy.getFullYear(), hoy.getMonth(), 1);
@@ -29,7 +29,7 @@ const may = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 function cargarRegistro() {
-  try { const r = JSON.parse(localStorage.getItem(CLAVE) || "null"); if (r) reg = { pesos: {}, hechos: {}, tipo: {}, ...r }; } catch (e) {}
+  try { const r = JSON.parse(localStorage.getItem(CLAVE) || "null"); if (r) reg = { pesos: {}, hechos: {}, tipo: {}, pasos: {}, ...r }; } catch (e) {}
 }
 function guardarLocal() { try { localStorage.setItem(CLAVE, JSON.stringify(reg)); } catch (e) {} }
 function guardarRegistro() { guardarLocal(); Sync.marcar(); }
@@ -137,6 +137,7 @@ function renderSemana() {
       <span class="d">${CORTO[d.getDay()]}</span><span class="n">${d.getDate()}</span>
       <span class="t ${p.tipo}">${p.tipo === "entreno" ? "Entreno" : "Desc."}</span>
       <span class="k">${n0(t.kcal)}</span>
+      <span class="k">${reg.pasos[iso(d)] != null ? (reg.pasos[iso(d)] / 1000).toLocaleString("es-AR", { maximumFractionDigits: 1 }) + "k 👣" : "&nbsp;"}</span>
       <span class="cumpl">${S.comidas.map((c) => `<i class="${hechosDe(d)[c.id] ? "si" : ""}"></i>`).join("")}</span></button>`;
   }
   const el = document.getElementById("semana");
@@ -160,6 +161,8 @@ function linkVideo(r) {
     <p class="sutil yt-nota">El video muestra la preparación y cómo queda. Las cantidades son las de la tabla.</p>`;
 }
 
+function metaPasos() { return (S.objetivo && S.objetivo.pasos) || 10000; }
+
 function renderDia() {
   const f = iso(sel), p = planDe(sel), t = totalesDia(sel), h = hechosDe(sel);
   const meta = S.objetivo.metas[p.tipo] || {};
@@ -182,7 +185,13 @@ function renderDia() {
       <label for="peso">Peso en ayunas</label>
       <input id="peso" type="number" inputmode="decimal" step="0.1" min="30" max="250" placeholder="kg" value="${reg.pesos[f] ?? ""}">
       <span class="ok" id="peso-ok"></span>
-    </div>`;
+    </div>
+    <div class="peso-dia">
+      <label for="pasos">Pasos</label>
+      <input id="pasos" type="number" inputmode="numeric" step="1" min="0" max="100000" placeholder="0" value="${reg.pasos[f] ?? ""}">
+      <span class="sutil" style="margin:0">meta ${n0(metaPasos())}</span>
+    </div>
+    <div class="barra pasos-barra" aria-hidden="true"><i style="width:${Math.min(100, ((reg.pasos[f] || 0) / metaPasos()) * 100)}%"></i></div>`;
   for (const c of S.comidas) {
     const id = p.menu[c.id], r = R[id];
     if (!r) { html += `<div class="comida"><div class="comida-cab"><span class="error">Falta la receta "${esc(id)}"</span></div></div>`; continue; }
@@ -220,6 +229,12 @@ function renderDia() {
     const base = S.dias[DIAS[sel.getDay()]];
     reg.tipo[f] = reg.tipo[f] ? null : base.alternativa.tipo;
     guardarRegistro(); render();
+  });
+  const ip = document.getElementById("pasos");
+  ip.addEventListener("change", () => {
+    const v = parseInt(String(ip.value).replace(/\D/g, ""), 10);
+    reg.pasos[f] = v >= 0 ? v : null;
+    guardarRegistro(); renderDia(); renderSemana();
   });
   const inp = document.getElementById("peso");
   inp.addEventListener("change", () => {
@@ -287,6 +302,7 @@ function resumenParaClaude() {
     `Peso ese día: ${reg.pesos[f] != null ? n1(reg.pesos[f]) + " kg" : "sin cargar"}.`,
     `Pesos últimos 14 días: ${pesos || "ninguno"}.`,
     `Comidas cumplidas esta semana: ${semana}.`,
+    `Pasos últimos 7 días: ${[...Array(7)].map((_, i) => sumarDias(hoy, i - 6)).map((d) => `${CORTO[d.getDay()]} ${reg.pasos[iso(d)] != null ? n0(reg.pasos[iso(d)]) : "-"}`).join(", ")}.`,
     "",
     "Mi consulta: ",
   ].join("\n");
@@ -353,9 +369,10 @@ const Sync = {
     return { datos: JSON.parse(txt), sha: j.sha };
   },
   mezclar(remoto, localGana) {
-    const base = { pesos: {}, hechos: {}, tipo: {}, ...(remoto || {}) };
-    if (!localGana) { reg = { pesos: { ...base.pesos }, hechos: { ...base.hechos }, tipo: { ...base.tipo } }; return; }
+    const base = { pesos: {}, hechos: {}, tipo: {}, pasos: {}, ...(remoto || {}) };
+    if (!localGana) { reg = { pesos: { ...base.pesos }, hechos: { ...base.hechos }, tipo: { ...base.tipo }, pasos: { ...base.pasos } }; return; }
     reg.pesos = { ...base.pesos, ...reg.pesos };
+    reg.pasos = { ...base.pasos, ...(reg.pasos || {}) };
     reg.tipo = { ...base.tipo, ...reg.tipo };
     const h = { ...base.hechos };
     for (const [f, v] of Object.entries(reg.hechos)) h[f] = { ...(h[f] || {}), ...v };
@@ -475,6 +492,7 @@ async function iniciar() {
       const r = JSON.parse(await file.text());
       reg.pesos = { ...reg.pesos, ...(r.pesos || {}) };
       reg.tipo = { ...reg.tipo, ...(r.tipo || {}) };
+      reg.pasos = { ...reg.pasos, ...(r.pasos || {}) };
       for (const [f, h] of Object.entries(r.hechos || {})) reg.hechos[f] = { ...(reg.hechos[f] || {}), ...h };
       guardarRegistro(); render(); alert("Registros importados.");
     } catch (e) { alert("El archivo no es válido."); }
