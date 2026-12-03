@@ -7,7 +7,7 @@ const CAB = ["L", "M", "M", "J", "V", "S", "D"];
 const CORTO = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
 const CLAVE = "plan-salud-v1";
 
-let A = {}, R = {}, S = {};
+let A = {}, R = {}, S = {}, AV = null;
 let reg = { pesos: {}, hechos: {}, tipo: {}, pasos: {} };
 const hoy = soloFecha(new Date());
 let sel = hoy;
@@ -32,7 +32,7 @@ function cargarRegistro() {
   try { const r = JSON.parse(localStorage.getItem(CLAVE) || "null"); if (r) reg = { pesos: {}, hechos: {}, tipo: {}, pasos: {}, ...r }; } catch (e) {}
 }
 function guardarLocal() { try { localStorage.setItem(CLAVE, JSON.stringify(reg)); } catch (e) {} }
-function guardarRegistro() { guardarLocal(); Sync.marcar(); }
+function guardarRegistro() { guardarLocal(); Sync.marcar(); renderNota(); }
 
 /* ---------- cálculo ---------- */
 function gramos(ing) {
@@ -74,7 +74,7 @@ function hechosDe(fecha) { return reg.hechos[iso(fecha)] || {}; }
 function cantHechos(fecha) { return Object.values(hechosDe(fecha)).filter(Boolean).length; }
 
 /* ---------- render ---------- */
-function render() { renderProgreso(); renderCalendario(); renderSemana(); renderDia(); renderGrafico(); renderPasos(); }
+function render() { renderNota(); renderProgreso(); renderCalendario(); renderSemana(); renderDia(); renderGrafico(); renderPasos(); }
 
 function pesosOrdenados() {
   return Object.entries(reg.pesos).filter(([, v]) => v > 0).sort(([a], [b]) => (a < b ? -1 : 1));
@@ -373,6 +373,58 @@ function copiarViejo(txt) {
   } catch (e) { return false; }
 }
 
+/* ---------- nota de cómo venís ---------- */
+const HORAS_DEF = { desayuno: "08:00", almuerzo: "12:40", merienda: "18:00", cena: "21:00" };
+function horaComida(slot, dow) {
+  const a = AV && AV.avisos.find((x) => (x.id === slot || x.id === `${slot}-dom`) && x.dias.includes(dow));
+  return (a && a.hora) || HORAS_DEF[slot];
+}
+const aMin = (h) => { const [a, b] = h.split(":").map(Number); return a * 60 + b; };
+function rachaCompleta() {
+  let n = 0, d = sumarDias(hoy, -1);
+  if (cantHechos(hoy) === S.comidas.length) n++;
+  while (cantHechos(d) === S.comidas.length) { n++; d = sumarDias(d, -1); }
+  return n;
+}
+function promedio(desde, hasta) {
+  const v = pesosOrdenados().filter(([f]) => f >= iso(desde) && f <= iso(hasta)).map(([, x]) => x);
+  return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null;
+}
+function renderNota() {
+  if (!S.comidas) return;
+  const ahora = new Date(), min = ahora.getHours() * 60 + ahora.getMinutes(), f = iso(hoy), h = hechosDe(hoy);
+  const vencidas = S.comidas.filter((c) => !h[c.id] && min >= aMin(horaComida(c.id, hoy.getDay())) + 30).map((c) => ({ desayuno: "el desayuno", almuerzo: "el almuerzo", merienda: "la merienda", cena: "la cena" }[c.id] || c.nombre.toLowerCase()));
+  const esperadas = S.comidas.filter((c) => min >= aMin(horaComida(c.id, hoy.getDay()))).length;
+  const racha = rachaCompleta();
+  let l1;
+  if (vencidas.length) l1 = `⏰ Te falta marcar ${vencidas.length > 1 ? vencidas.slice(0, -1).join(", ") + " y " + vencidas.at(-1) : vencidas[0]}`;
+  else if (reg.pesos[f] == null && min < 13 * 60) l1 = "⚖️ Falta tu peso de hoy";
+  else if (cantHechos(hoy) === S.comidas.length) l1 = racha > 1 ? `🔥 ${racha} días completos seguidos` : "✅ Día completo, ¡bien!";
+  else if (esperadas > 0) l1 = racha > 1 ? `💪 Al día · racha de ${racha} días` : "💪 Vas al día con las comidas";
+  else l1 = "☀️ Arrancá el día pesándote";
+
+  const o = S.objetivo;
+  const actual = promedio(sumarDias(hoy, -6), hoy);
+  const anterior = promedio(sumarDias(hoy, -13), sumarDias(hoy, -7));
+  const semanasRest = Math.max(0.1, (deIso(o.fechaObjetivo) - hoy) / 864e5 / 7);
+  let l2 = "";
+  if (actual != null) {
+    const bajado = o.pesoInicial - actual;
+    const necesita = Math.max(0, (actual - o.pesoObjetivo) / semanasRest);
+    if (anterior != null) {
+      const ritmo = anterior - actual;
+      const estado = ritmo >= necesita * 0.9 ? "en ritmo" : ritmo > 0 ? "un poco lento" : "estancado";
+      l2 = `${ritmo >= 0 ? "−" : "+"}${n1(Math.abs(ritmo))} kg esta semana · ${estado} (necesitás ${n1(necesita)})`;
+    } else {
+      l2 = `${bajado >= 0 ? "−" : "+"}${n1(Math.abs(bajado))} kg desde el inicio · faltan ${n1(Math.max(0, actual - o.pesoObjetivo))} kg`;
+    }
+  } else {
+    l2 = `Meta: ${n1(o.pesoObjetivo)} kg el ${deIso(o.fechaObjetivo).toLocaleDateString("es-AR", { day: "numeric", month: "short" })}`;
+  }
+  document.getElementById("nota-1").textContent = l1;
+  document.getElementById("nota-2").textContent = l2;
+}
+
 /* ---------- notificaciones ---------- */
 const Avisos = {
   b64aBytes(b64) {
@@ -583,7 +635,9 @@ async function iniciar() {
     ev.target.value = "";
   };
   document.addEventListener("click", (e) => { if (!e.target.closest(".hit")) document.getElementById("tooltip").hidden = true; });
+  try { AV = await cargarJson("datos/recordatorios.json"); } catch (e) { AV = null; }
   render();
+  setInterval(renderNota, 5 * 60 * 1000);
   Sync.iniciar();
   Avisos.iniciar();
 

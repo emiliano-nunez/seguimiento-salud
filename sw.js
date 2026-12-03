@@ -1,7 +1,7 @@
 /* Service worker: la app funciona sin internet.
    El plan (datos/*.json) se busca primero en la red, así los cambios aparecen apenas se publican;
    sin conexión usa la última copia guardada. */
-const CACHE = "plan-salud-v12";
+const CACHE = "plan-salud-v13";
 const BASE = [
   "./", "index.html", "estilos.css", "app.js", "manifest.webmanifest",
   "datos/alimentos.json", "datos/recetas.json", "datos/semana.json",
