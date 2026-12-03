@@ -1,7 +1,7 @@
 {
   "_ayuda": "Avisos que manda GitHub Actions al celu. hora en horario de Argentina (24 h). dias: 0=domingo … 6=sábado. En titulo/texto se pueden usar {desayuno}, {almuerzo}, {merienda}, {cena}, {tipo}, {comidas} (hechas/total) y {pasos}.",
   "zonaHoraria": "America/Argentina/Buenos_Aires",
-  "vapidPublica": "BMJ4CnT93wSXsNPDifYPxuAX7g8OteuWqfOxvctEg0cbsWTFSOTkLHS8n5epXe64oTGXt83kFEbFjInWI78BYII",
+  "vapidPublica": "BCwAUNq21-L_ZVTwZHa1PsLPc_VXuZjfQ3fied5hEjLwYQZR0oZq8As1YrS6i6cqOEQS8dNkfdmrPlWx3WMvHj4",
   "avisos": [
     {
       "id": "pesar",
