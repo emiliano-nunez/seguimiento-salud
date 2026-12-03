@@ -2,7 +2,7 @@
   "_ayuda": "Qué se come cada día de la semana. tipo: entreno o descanso. Cada comida apunta a una receta de recetas.json. 'alternativa' permite cambiar el tipo de ese día desde la web. 'video' en un día muestra un link junto a la nota (por ejemplo, cómo hacer la ricota). 'chat' es el link que abre el botón para hablar con Claude. 'github' dice dónde se guardan los registros (rama aparte para no republicar la web). 'chatApp' abre la conversación en la app de Claude del celu; si no se abre, se usa 'chat' en el navegador.",
   "objetivo": {
     "inicio": "2026-12-03",
-    "pesoInicial": 90,
+    "pesoInicial": 91.4,
     "pesoObjetivo": 78,
     "fechaObjetivo": "2027-02-28",
     "metas": {
