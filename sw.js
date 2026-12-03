@@ -1,7 +1,7 @@
 /* Service worker: la app funciona sin internet.
    El plan (datos/*.json) se busca primero en la red, así los cambios aparecen apenas se publican;
    sin conexión usa la última copia guardada. */
-const CACHE = "plan-salud-v16";
+const CACHE = "plan-salud-v17";
 const BASE = [
   "./", "index.html", "estilos.css", "app.js", "manifest.webmanifest",
   "datos/alimentos.json", "datos/recetas.json", "datos/semana.json",
@@ -24,8 +24,10 @@ self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
   if (url.origin !== location.origin) return;
   // Red primero para todo: siempre la última versión del plan y la app; cache si no hay conexión.
+  // cache: "no-cache" evita la caché del navegador (GitHub Pages guarda los archivos ~10 min).
   e.respondWith(
-    fetch(e.request)
+    fetch(new Request(e.request.url, { cache: "no-cache", credentials: "same-origin" }))
+      .then((r) => (r.redirected ? new Response(r.body, { status: r.status, statusText: r.statusText, headers: r.headers }) : r))
       .then((r) => {
         const copia = r.clone();
         caches.open(CACHE).then((c) => c.put(e.request, copia));
