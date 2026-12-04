@@ -172,11 +172,15 @@
   "hamburguesas-soja": {
     "nombre": "Hamburguesas de soja con ensalada",
     "video": "https://www.youtube.com/watch?v=WMoM8ljV1pE",
-    "preparacion": "Hidratá la soja, escurrila bien y mezclala con la cebolla picada y la avena. Formá 2–3 hamburguesas y cocinalas a la plancha. Ensalada de lechuga y tomate.",
+    "preparacion": "Hidratá la soja y escurrila muy bien. Mezclala con el huevo, la cebolla picada y la avena; salá y condimentá. Formá 2–3 hamburguesas y cocinalas a la plancha con el aceite. Ensalada de lechuga y tomate.",
     "ingredientes": [
       {
         "alimento": "soja",
         "g": 75
+      },
+      {
+        "alimento": "huevo",
+        "u": 1
       },
       {
         "alimento": "avena",
@@ -265,11 +269,15 @@
   "albondigas-soja": {
     "nombre": "Albóndigas de soja en salsa",
     "video": "https://www.youtube.com/watch?v=oRif1ITEEMk",
-    "preparacion": "Mezclá la soja hidratada y escurrida con la avena, formá albóndigas y dorálas. Terminá de cocinarlas en salsa de tomate y cebolla. Ensalada de lechuga.",
+    "preparacion": "Hidratá la soja 10 min en agua caliente y escurrila muy bien, apretándola. Mezclala con el huevo, la avena y una parte de la cebolla (unos 30 g) picada muy chiquita; salá y condimentá. Formá las albóndigas y dorálas en sartén con el aceite. Con el resto de la cebolla y el tomate hacé la salsa (8–10 min con medio vaso de agua) y terminá las albóndigas ahí 5–10 min. Ensalada de lechuga.",
     "ingredientes": [
       {
         "alimento": "soja",
         "g": 75
+      },
+      {
+        "alimento": "huevo",
+        "u": 1
       },
       {
         "alimento": "avena",
@@ -698,7 +706,7 @@
   "medallones-lentejas": {
     "nombre": "Medallones de lentejas y soja",
     "video": "https://www.youtube.com/watch?v=YJa6y6VdoDA",
-    "preparacion": "Pisá las lentejas cocidas con la soja hidratada, formá medallones y cocinalos a la plancha o al horno. Ensalada de lechuga y zanahoria con nueces.",
+    "preparacion": "Pisá las lentejas cocidas con la soja hidratada y bien escurrida y el huevo; salá y condimentá. Formá medallones y cocinalos a la plancha o al horno. Ensalada de lechuga y zanahoria con nueces.",
     "ingredientes": [
       {
         "alimento": "lentejas",
@@ -707,6 +715,10 @@
       {
         "alimento": "soja",
         "g": 50
+      },
+      {
+        "alimento": "huevo",
+        "u": 1
       },
       {
         "alimento": "lechuga",
