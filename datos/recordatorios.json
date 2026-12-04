@@ -15,7 +15,7 @@
         6
       ],
       "titulo": "⚖️ Pesate en ayunas",
-      "texto": "Día de {tipo}. Si entrenás, comé la banana antes de salir. Llevá el celu para contar los pasos."
+      "texto": "Día de {tipo}. Si entrenás, hacelo en ayunas y desayuná después. Llevá el celu para contar los pasos."
     },
     {
       "id": "desayuno",
@@ -29,7 +29,7 @@
         6
       ],
       "titulo": "🍳 Desayuno",
-      "texto": "{desayuno}"
+      "texto": "{desayuno}. Comelo completo, aunque no tengas hambre."
     },
     {
       "id": "almuerzo",
