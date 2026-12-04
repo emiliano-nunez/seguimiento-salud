@@ -202,6 +202,10 @@
         "alimento": "aceite",
         "g": 7
       }
+    ],
+    "etiqueta": "Hamburguesas",
+    "alternativas": [
+      "salteado-soja-tomate-huevo"
     ]
   },
   "salteado-soja": {
@@ -299,6 +303,10 @@
         "alimento": "aceite",
         "g": 7
       }
+    ],
+    "etiqueta": "Albóndigas",
+    "alternativas": [
+      "salteado-soja-tomate-huevo"
     ]
   },
   "pastel-papa-entreno": {
@@ -923,6 +931,41 @@
       {
         "alimento": "soja",
         "g": 60
+      }
+    ]
+  },
+  "salteado-soja-tomate-huevo": {
+    "nombre": "Salteado de soja con tomate y huevo",
+    "etiqueta": "Salteado rápido",
+    "preparacion": "Rehogá la cebolla picada con el aceite 3 minutos. Sumá la soja hidratada y bien escurrida y dorala 3 minutos revolviendo. Agregá el tomate, la avena, sal, orégano, pimentón y un chorrito de agua; cociná 4–5 minutos hasta que espese. Batí el huevo, volcalo encima y revolvé 1–2 minutos hasta que cuaje. Si se pega, un chorrito de agua en vez de más aceite. Lechuga al costado. Unos 15 minutos.",
+    "ingredientes": [
+      {
+        "alimento": "soja",
+        "g": 75
+      },
+      {
+        "alimento": "huevo",
+        "u": 1
+      },
+      {
+        "alimento": "avena",
+        "g": 30
+      },
+      {
+        "alimento": "cebolla",
+        "g": 80
+      },
+      {
+        "alimento": "tomate",
+        "g": 150
+      },
+      {
+        "alimento": "lechuga",
+        "g": 70
+      },
+      {
+        "alimento": "aceite",
+        "g": 7
       }
     ]
   }
