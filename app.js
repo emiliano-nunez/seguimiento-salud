@@ -8,7 +8,7 @@ const CORTO = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
 const CLAVE = "plan-salud-v1";
 
 let A = {}, R = {}, S = {}, AV = null;
-let reg = { pesos: {}, hechos: {}, tipo: {}, pasos: {} };
+let reg = { pesos: {}, hechos: {}, tipo: {}, pasos: {}, eleccion: {} };
 const hoy = soloFecha(new Date());
 let sel = hoy;
 let mes = new Date(hoy.getFullYear(), hoy.getMonth(), 1);
@@ -29,7 +29,7 @@ const may = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 function cargarRegistro() {
-  try { const r = JSON.parse(localStorage.getItem(CLAVE) || "null"); if (r) reg = { pesos: {}, hechos: {}, tipo: {}, pasos: {}, ...r }; } catch (e) {}
+  try { const r = JSON.parse(localStorage.getItem(CLAVE) || "null"); if (r) reg = { pesos: {}, hechos: {}, tipo: {}, pasos: {}, eleccion: {}, ...r }; } catch (e) {}
 }
 function guardarLocal() { try { localStorage.setItem(CLAVE, JSON.stringify(reg)); } catch (e) {} }
 function guardarRegistro() { guardarLocal(); Sync.marcar(); renderNota(); }
@@ -61,11 +61,17 @@ function planDe(fecha) {
   }
   return { tipo: d.tipo, menu: d.menu, nota: d.nota, video: d.video, alt: d.alternativa ? d.alternativa : null };
 }
+function opcionesDe(base) { return [base, ...((R[base] && R[base].alternativas) || [])].filter((id) => R[id]); }
+function recetaDe(fecha, slot) {
+  const base = planDe(fecha).menu[slot];
+  const e = ((reg.eleccion || {})[iso(fecha)] || {})[slot];
+  return e && opcionesDe(base).includes(e) ? e : base;
+}
 function totalesDia(fecha) {
   const p = planDe(fecha);
   const t = { kcal: 0, p: 0, c: 0, g: 0, f: 0 };
   for (const c of S.comidas) {
-    const m = macrosReceta(p.menu[c.id]);
+    const m = macrosReceta(recetaDe(fecha, c.id));
     for (const k in t) t[k] += m[k];
   }
   return t;
@@ -193,7 +199,7 @@ function renderDia() {
     </div>
     <div class="barra pasos-barra" aria-hidden="true"><i style="width:${Math.min(100, ((reg.pasos[f] || 0) / metaPasos()) * 100)}%"></i></div>`;
   for (const c of S.comidas) {
-    const id = p.menu[c.id], r = R[id];
+    const base = p.menu[c.id], id = recetaDe(sel, c.id), r = R[id], ops = opcionesDe(base);
     if (!r) { html += `<div class="comida"><div class="comida-cab"><span class="error">Falta la receta "${esc(id)}"</span></div></div>`; continue; }
     const m = macrosReceta(id);
     const filas = r.ingredientes.map((ing) => {
@@ -211,6 +217,7 @@ function renderDia() {
             <div class="mac">${n0(m.kcal)} kcal · ${n0(m.p)} g prot · ${n0(m.c)} g carb · ${n0(m.g)} g grasa</div>
           </div>
         </div>
+        ${ops.length > 1 ? `<div class="opciones" role="group" aria-label="Qué hiciste en ${esc(c.nombre)}">${ops.map((o) => `<button class="op ${o === id ? "sel" : ""}" data-c="${c.id}" data-r="${o}" aria-pressed="${o === id}">${esc(R[o].etiqueta || R[o].nombre)}</button>`).join("")}</div>` : ""}
         <details><summary>Ver ingredientes y preparación</summary>
           <div class="detalle"><table>${filas}</table><p>${esc(r.preparacion || "")}</p>${linkVideo(r)}</div>
         </details>
@@ -223,6 +230,11 @@ function renderDia() {
     const hs = (reg.hechos[f] = reg.hechos[f] || {});
     hs[b.dataset.c] = !hs[b.dataset.c];
     guardarRegistro(); renderCalendario(); renderSemana(); renderDia();
+  }));
+  el.querySelectorAll(".op").forEach((b) => b.addEventListener("click", () => {
+    const es = (reg.eleccion[f] = reg.eleccion[f] || {});
+    es[b.dataset.c] = b.dataset.r === planDe(sel).menu[b.dataset.c] ? null : b.dataset.r;
+    guardarRegistro(); renderSemana(); renderDia();
   }));
   const tb = document.getElementById("cambiar-tipo");
   if (tb) tb.addEventListener("click", () => {
@@ -332,7 +344,7 @@ function elegir(d) {
 /* ---------- hablar con Claude ---------- */
 function resumenParaClaude() {
   const f = iso(sel), p = planDe(sel), h = hechosDe(sel);
-  const comidas = S.comidas.map((c) => `${c.nombre}: ${R[p.menu[c.id]]?.nombre || p.menu[c.id]} (${h[c.id] ? "hecha" : "pendiente"})`).join("; ");
+  const comidas = S.comidas.map((c) => `${c.nombre}: ${R[recetaDe(sel, c.id)]?.nombre || p.menu[c.id]} (${h[c.id] ? "hecha" : "pendiente"})`).join("; ");
   const desde = iso(sumarDias(hoy, -13));
   const pesos = pesosOrdenados().filter(([d]) => d >= desde).map(([d, v]) => `${d.slice(8)}/${d.slice(5, 7)}: ${n1(v)}`).join(", ");
   const semana = [...Array(7)].map((_, i) => sumarDias(lunesDe(hoy), i)).filter((d) => d <= hoy)
@@ -507,7 +519,7 @@ const Sync = {
   },
   mezclar(remoto, localGana) {
     const base = { pesos: {}, hechos: {}, tipo: {}, pasos: {}, ...(remoto || {}) };
-    if (!localGana) { reg = { pesos: { ...base.pesos }, hechos: { ...base.hechos }, tipo: { ...base.tipo }, pasos: { ...base.pasos }, push: base.push || reg.push }; return; }
+    if (!localGana) { reg = { pesos: { ...base.pesos }, hechos: { ...base.hechos }, tipo: { ...base.tipo }, pasos: { ...base.pasos }, eleccion: { ...(base.eleccion || {}) }, push: base.push || reg.push }; return; }
     reg.push = reg.push || base.push;
     reg.pesos = { ...base.pesos, ...reg.pesos };
     reg.pasos = { ...base.pasos, ...(reg.pasos || {}) };
@@ -515,6 +527,9 @@ const Sync = {
     const h = { ...base.hechos };
     for (const [f, v] of Object.entries(reg.hechos)) h[f] = { ...(h[f] || {}), ...v };
     reg.hechos = h;
+    const el = { ...(base.eleccion || {}) };
+    for (const [f, v] of Object.entries(reg.eleccion || {})) el[f] = { ...(el[f] || {}), ...v };
+    reg.eleccion = el;
   },
   async bajar() {
     if (!this.token || this.ocupado) return;
@@ -636,6 +651,7 @@ async function iniciar() {
       reg.tipo = { ...reg.tipo, ...(r.tipo || {}) };
       reg.pasos = { ...reg.pasos, ...(r.pasos || {}) };
       for (const [f, h] of Object.entries(r.hechos || {})) reg.hechos[f] = { ...(reg.hechos[f] || {}), ...h };
+      for (const [f, h] of Object.entries(r.eleccion || {})) reg.eleccion[f] = { ...(reg.eleccion[f] || {}), ...h };
       guardarRegistro(); render(); alert("Registros importados.");
     } catch (e) { alert("El archivo no es válido."); }
     ev.target.value = "";

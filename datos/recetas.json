@@ -1,5 +1,5 @@
 {
-  "_ayuda": "Cada receta: nombre, preparacion e ingredientes. Ingrediente: alimento (clave de alimentos.json) y g (gramos/ml) o u (unidades). Las kcal y macros se calculan solas. 'video' es el link de YouTube de referencia (si falta, la web busca el nombre en YouTube).",
+  "_ayuda": "Cada receta: nombre, preparacion e ingredientes. Ingrediente: alimento (clave de alimentos.json) y g (gramos/ml) o u (unidades). Las kcal y macros se calculan solas. 'video' es el link de YouTube de referencia (si falta, la web busca el nombre en YouTube). 'alternativas' son otras recetas que se pueden elegir en esa comida; 'etiqueta' es el nombre corto del botón.",
   "panqueque-entreno": {
     "nombre": "Panqueque de avena + banana (post-entreno)",
     "video": "https://www.youtube.com/watch?v=92RdroObvrA",
@@ -29,6 +29,11 @@
         "alimento": "banana",
         "u": 1
       }
+    ],
+    "etiqueta": "Panqueque",
+    "alternativas": [
+      "avena-heladera-entreno",
+      "licuado-entreno"
     ]
   },
   "avena-revuelto-entreno": {
@@ -60,6 +65,11 @@
         "alimento": "banana",
         "u": 1
       }
+    ],
+    "etiqueta": "Caliente",
+    "alternativas": [
+      "avena-heladera-entreno",
+      "licuado-entreno"
     ]
   },
   "panqueque-descanso": {
@@ -91,6 +101,10 @@
         "alimento": "aceite",
         "g": 3
       }
+    ],
+    "etiqueta": "Panqueque",
+    "alternativas": [
+      "avena-heladera-descanso"
     ]
   },
   "avena-revuelto-descanso": {
@@ -118,6 +132,10 @@
         "alimento": "aceite",
         "g": 3
       }
+    ],
+    "etiqueta": "Caliente",
+    "alternativas": [
+      "avena-heladera-descanso"
     ]
   },
   "wok-arroz-soja": {
@@ -825,6 +843,86 @@
       {
         "alimento": "nueces",
         "g": 10
+      }
+    ]
+  },
+  "avena-heladera-entreno": {
+    "nombre": "Avena de heladera + huevos duros (post-entreno)",
+    "etiqueta": "Heladera",
+    "video": "https://www.youtube.com/results?search_query=overnight+oats+avena+remojada+receta",
+    "preparacion": "A la noche, en un frasco: la avena, la leche y el polvo de soja. Mezclá y dejalo en la heladera. A la mañana, después de entrenar, sumá la banana en rodajas. Acompañá con los 2 huevos duros (hacé varios en el meal prep).",
+    "ingredientes": [
+      {
+        "alimento": "avena",
+        "g": 35
+      },
+      {
+        "alimento": "leche",
+        "g": 200
+      },
+      {
+        "alimento": "soja",
+        "g": 40
+      },
+      {
+        "alimento": "huevo",
+        "u": 2
+      },
+      {
+        "alimento": "banana",
+        "u": 1
+      }
+    ]
+  },
+  "licuado-entreno": {
+    "nombre": "Licuado de banana y avena + huevos (post-entreno)",
+    "etiqueta": "Licuado",
+    "video": "https://www.youtube.com/results?search_query=licuado+de+banana+avena+y+leche",
+    "preparacion": "Licuá la leche, la avena, la banana y hielo. Al lado, 2 huevos duros y las claras en revuelto (o 40 g de polvo de soja en el licuado en lugar de las claras).",
+    "ingredientes": [
+      {
+        "alimento": "leche",
+        "g": 200
+      },
+      {
+        "alimento": "avena",
+        "g": 35
+      },
+      {
+        "alimento": "banana",
+        "u": 1
+      },
+      {
+        "alimento": "huevo",
+        "u": 2
+      },
+      {
+        "alimento": "claras",
+        "g": 200
+      }
+    ]
+  },
+  "avena-heladera-descanso": {
+    "nombre": "Avena de heladera + huevos duros",
+    "etiqueta": "Heladera",
+    "video": "https://www.youtube.com/results?search_query=overnight+oats+avena+remojada+receta",
+    "preparacion": "A la noche, en un frasco: la avena, la leche y el polvo de soja. Mezclá y dejalo en la heladera. A la mañana, comela fría con los 2 huevos duros.",
+    "ingredientes": [
+      {
+        "alimento": "avena",
+        "g": 20
+      },
+      {
+        "alimento": "leche",
+        "g": 200
+      },
+      {
+        "alimento": "soja",
+        "g": 40
+      },
+      {
+        "alimento": "huevo",
+        "u": 2
       }
     ]
   }

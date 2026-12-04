@@ -226,3 +226,6 @@ details[open] summary { color: var(--ink); }
 .grafico .vacio-dia { fill: var(--line); }
 .grafico .vacio-dia.sel { fill: var(--muted); }
 .sync + .sync { border-top: 0; }
+.opciones { display: flex; gap: 6px; padding: 0 12px 10px 48px; flex-wrap: wrap; }
+.op { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 4px 12px; font-size: 13px; cursor: pointer; }
+.op.sel { background: var(--ink); color: var(--card); border-color: var(--ink); }
