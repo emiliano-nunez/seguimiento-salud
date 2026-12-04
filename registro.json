@@ -23,5 +23,10 @@
       "p256dh": "BD7WVMyO59vwpIlftpKuOBUnF891l2F5K4ABHKC90rjlK7QEFEUFgLt21c2JHeOp0aZU9IL7awCOwPQLRbfLiHw",
       "auth": "NITFxeCQjuQ_8IwyOo3Yig"
     }
+  },
+  "eleccion": {
+    "2026-12-04": {
+      "almuerzo": "salteado-soja-tomate-huevo"
+    }
   }
 }
