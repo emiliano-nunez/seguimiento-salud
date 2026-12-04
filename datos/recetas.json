@@ -37,9 +37,9 @@
     ]
   },
   "avena-revuelto-entreno": {
-    "nombre": "Avena con leche + revuelto + banana (post-entreno)",
+    "nombre": "Avena proteica con banana (post-entreno)",
     "video": "https://www.youtube.com/watch?v=jea2UYULXe8",
-    "preparacion": "Entrená en ayunas. Después, cociná la avena en la leche 3–4 minutos y sumá la banana en rodajas. Aparte, revolvé los huevos con las claras con un rocío de aceite.",
+    "preparacion": "Entrená en ayunas. Después, cociná la avena en la leche 3–4 minutos. Batí los huevos con las claras, volcalos en la avena y revolvé sin parar 2–3 minutos a fuego bajo hasta que espese: queda cremosa y no se siente el huevo. Sumá la banana en rodajas.",
     "ingredientes": [
       {
         "alimento": "avena",
@@ -108,9 +108,9 @@
     ]
   },
   "avena-revuelto-descanso": {
-    "nombre": "Avena con leche + revuelto",
+    "nombre": "Avena proteica",
     "video": "https://www.youtube.com/watch?v=jea2UYULXe8",
-    "preparacion": "Cociná la avena en la leche 3–4 minutos. Aparte, revolvé los huevos con las claras con un rocío de aceite.",
+    "preparacion": "Cociná la avena en la leche 3–4 minutos. Batí los huevos con las claras, volcalos en la avena y revolvé sin parar 2–3 minutos a fuego bajo hasta que espese: queda cremosa y no se siente el huevo.",
     "ingredientes": [
       {
         "alimento": "avena",
@@ -859,10 +859,10 @@
     ]
   },
   "avena-heladera-entreno": {
-    "nombre": "Avena de heladera + huevos duros (post-entreno)",
+    "nombre": "Avena de heladera con soja y banana (post-entreno)",
     "etiqueta": "Heladera",
     "video": "https://www.youtube.com/results?search_query=overnight+oats+avena+remojada+receta",
-    "preparacion": "A la noche, en un frasco: la avena, la leche y el polvo de soja. Mezclá y dejalo en la heladera. A la mañana, después de entrenar, sumá la banana en rodajas. Acompañá con los 2 huevos duros (hacé varios en el meal prep).",
+    "preparacion": "A la noche, en un frasco: la avena, la leche y el polvo de soja. Mezclá bien y dejalo en la heladera. A la mañana, después de entrenar, sumá la banana en rodajas. Si quedó muy espesa, agregá un chorrito de leche.",
     "ingredientes": [
       {
         "alimento": "avena",
@@ -870,15 +870,11 @@
       },
       {
         "alimento": "leche",
-        "g": 200
+        "g": 250
       },
       {
         "alimento": "soja",
-        "g": 40
-      },
-      {
-        "alimento": "huevo",
-        "u": 2
+        "g": 60
       },
       {
         "alimento": "banana",
@@ -887,14 +883,14 @@
     ]
   },
   "licuado-entreno": {
-    "nombre": "Licuado de banana y avena + huevos (post-entreno)",
+    "nombre": "Licuado de banana, avena y soja (post-entreno)",
     "etiqueta": "Licuado",
     "video": "https://www.youtube.com/results?search_query=licuado+de+banana+avena+y+leche",
-    "preparacion": "Licuá la leche, la avena, la banana y hielo. Al lado, 2 huevos duros y las claras en revuelto (o 40 g de polvo de soja en el licuado en lugar de las claras).",
+    "preparacion": "Licuá la leche, la avena, la banana, el polvo de soja y hielo. Licualo bien un minuto para que la soja no quede arenosa.",
     "ingredientes": [
       {
         "alimento": "leche",
-        "g": 200
+        "g": 250
       },
       {
         "alimento": "avena",
@@ -905,20 +901,16 @@
         "u": 1
       },
       {
-        "alimento": "huevo",
-        "u": 2
-      },
-      {
-        "alimento": "claras",
-        "g": 200
+        "alimento": "soja",
+        "g": 60
       }
     ]
   },
   "avena-heladera-descanso": {
-    "nombre": "Avena de heladera + huevos duros",
+    "nombre": "Avena de heladera con soja",
     "etiqueta": "Heladera",
     "video": "https://www.youtube.com/results?search_query=overnight+oats+avena+remojada+receta",
-    "preparacion": "A la noche, en un frasco: la avena, la leche y el polvo de soja. Mezclá y dejalo en la heladera. A la mañana, comela fría con los 2 huevos duros.",
+    "preparacion": "A la noche, en un frasco: la avena, la leche y el polvo de soja. Mezclá bien y dejalo en la heladera. A la mañana comela fría; si quedó muy espesa, agregá un chorrito de leche.",
     "ingredientes": [
       {
         "alimento": "avena",
@@ -926,15 +918,11 @@
       },
       {
         "alimento": "leche",
-        "g": 200
+        "g": 250
       },
       {
         "alimento": "soja",
-        "g": 40
-      },
-      {
-        "alimento": "huevo",
-        "u": 2
+        "g": 60
       }
     ]
   }
