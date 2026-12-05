@@ -75,7 +75,7 @@
     },
     {
       "id": "cena",
-      "hora": "21:00",
+      "hora": "22:30",
       "dias": [
         1,
         2,
@@ -84,12 +84,12 @@
         5,
         6
       ],
-      "titulo": "🥗 Cena",
+      "titulo": "🥗 Hora de cocinar la cena",
       "texto": "{cena}"
     },
     {
       "id": "cierre",
-      "hora": "22:00",
+      "hora": "23:30",
       "dias": [
         1,
         2,
@@ -103,12 +103,12 @@
     },
     {
       "id": "mealprep-mie",
-      "hora": "22:30",
+      "hora": "22:25",
       "dias": [
         3
       ],
       "titulo": "🧑‍🍳 Meal prep",
-      "texto": "Lentejas (240 g en seco) y ricota con 2 L de leche para jueves a domingo."
+      "texto": "Mientras hacés la cena, cociná de una las lentejas (240 g en seco) y la ricota con 2 L de leche para jueves a domingo."
     },
     {
       "id": "pesar-dom",
