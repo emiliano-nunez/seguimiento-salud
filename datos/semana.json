@@ -15,7 +15,11 @@
         "p": 170
       }
     },
-    "pasos": 10000
+    "pasos": 10000,
+    "agua": {
+      "entreno": 3500,
+      "descanso": 3000
+    }
   },
   "comidas": [
     {

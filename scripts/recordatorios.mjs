@@ -32,6 +32,7 @@ const hechos = Object.values((REG.hechos || {})[ahora.fecha] || {}).filter(Boole
 const pasos = (REG.pasos || {})[ahora.fecha];
 const vars = {
   desayuno: nombre("desayuno"), almuerzo: nombre("almuerzo"), merienda: nombre("merienda"), cena: nombre("cena"),
+  agua: (((REG.agua || {})[ahora.fecha] || 0) / 1000).toLocaleString("es-AR", { maximumFractionDigits: 2 }),
   tipo: plan.tipo, comidas: `${hechos}/${SEM.comidas.length}`, pasos: pasos != null ? pasos.toLocaleString("es-AR") : "0",
 };
 const llenar = (t) => t.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? `{${k}}`);

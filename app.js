@@ -8,7 +8,7 @@ const CORTO = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
 const CLAVE = "plan-salud-v1";
 
 let A = {}, R = {}, S = {}, AV = null;
-let reg = { pesos: {}, hechos: {}, tipo: {}, pasos: {}, eleccion: {} };
+let reg = { pesos: {}, hechos: {}, tipo: {}, pasos: {}, eleccion: {}, agua: {} };
 const hoy = soloFecha(new Date());
 let sel = hoy;
 let mes = new Date(hoy.getFullYear(), hoy.getMonth(), 1);
@@ -29,7 +29,7 @@ const may = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 function cargarRegistro() {
-  try { const r = JSON.parse(localStorage.getItem(CLAVE) || "null"); if (r) reg = { pesos: {}, hechos: {}, tipo: {}, pasos: {}, eleccion: {}, ...r }; } catch (e) {}
+  try { const r = JSON.parse(localStorage.getItem(CLAVE) || "null"); if (r) reg = { pesos: {}, hechos: {}, tipo: {}, pasos: {}, eleccion: {}, agua: {}, ...r }; } catch (e) {}
 }
 function guardarLocal() { try { localStorage.setItem(CLAVE, JSON.stringify(reg)); } catch (e) {} }
 function guardarRegistro() { guardarLocal(); Sync.marcar(); renderNota(); }
@@ -167,6 +167,8 @@ function linkVideo(r) {
     <p class="sutil yt-nota">El video muestra la preparación y cómo queda. Las cantidades son las de la tabla.</p>`;
 }
 
+function metaAgua(tipo) { const a = (S.objetivo && S.objetivo.agua) || {}; return a[tipo] || 3000; }
+const litros = (ml) => (ml / 1000).toLocaleString("es-AR", { minimumFractionDigits: 1, maximumFractionDigits: 2 });
 function metaPasos() { return (S.objetivo && S.objetivo.pasos) || 10000; }
 
 function renderDia() {
@@ -197,7 +199,16 @@ function renderDia() {
       <input id="pasos" type="number" inputmode="numeric" step="1" min="0" max="100000" placeholder="0" value="${reg.pasos[f] ?? ""}">
       <span class="sutil" style="margin:0">meta ${n0(metaPasos())}</span>
     </div>
-    <div class="barra pasos-barra" aria-hidden="true"><i style="width:${Math.min(100, ((reg.pasos[f] || 0) / metaPasos()) * 100)}%"></i></div>`;
+    <div class="barra pasos-barra" aria-hidden="true"><i style="width:${Math.min(100, ((reg.pasos[f] || 0) / metaPasos()) * 100)}%"></i></div>
+    <div class="agua">
+      <div class="agua-cab"><span>💧 Agua</span><b>${litros(reg.agua[f] || 0)} / ${litros(metaAgua(p.tipo))} L</b></div>
+      <div class="barra agua-barra" aria-hidden="true"><i style="width:${Math.min(100, ((reg.agua[f] || 0) / metaAgua(p.tipo)) * 100)}%"></i></div>
+      <div class="fila agua-btns">
+        <button class="btn agua-btn" data-ml="-250" aria-label="Restar un vaso">−</button>
+        <button class="btn agua-btn" data-ml="250">+ Vaso <span class="sutil">250</span></button>
+        <button class="btn agua-btn" data-ml="500">+ Botella <span class="sutil">500</span></button>
+      </div>
+    </div>`;
   for (const c of S.comidas) {
     const base = p.menu[c.id], id = recetaDe(sel, c.id), r = R[id], ops = opcionesDe(base);
     if (!r) { html += `<div class="comida"><div class="comida-cab"><span class="error">Falta la receta "${esc(id)}"</span></div></div>`; continue; }
@@ -242,6 +253,10 @@ function renderDia() {
     reg.tipo[f] = reg.tipo[f] ? null : base.alternativa.tipo;
     guardarRegistro(); render();
   });
+  el.querySelectorAll(".agua-btn").forEach((b) => b.addEventListener("click", () => {
+    reg.agua[f] = Math.max(0, (reg.agua[f] || 0) + Number(b.dataset.ml));
+    guardarRegistro(); renderDia();
+  }));
   const ip = document.getElementById("pasos");
   ip.addEventListener("change", () => {
     const v = parseInt(String(ip.value).replace(/\D/g, ""), 10);
@@ -355,6 +370,7 @@ function resumenParaClaude() {
     `Peso ese día: ${reg.pesos[f] != null ? n1(reg.pesos[f]) + " kg" : "sin cargar"}.`,
     `Pesos últimos 14 días: ${pesos || "ninguno"}.`,
     `Comidas cumplidas esta semana: ${semana}.`,
+    `Agua ese día: ${litros(reg.agua[f] || 0)} L de ${litros(metaAgua(p.tipo))} L.`,
     `Pasos últimos 7 días: ${[...Array(7)].map((_, i) => sumarDias(hoy, i - 6)).map((d) => `${CORTO[d.getDay()]} ${reg.pasos[iso(d)] != null ? n0(reg.pasos[iso(d)]) : "-"}`).join(", ")}.`,
     "",
     "Mi consulta: ",
@@ -519,10 +535,11 @@ const Sync = {
   },
   mezclar(remoto, localGana) {
     const base = { pesos: {}, hechos: {}, tipo: {}, pasos: {}, ...(remoto || {}) };
-    if (!localGana) { reg = { pesos: { ...base.pesos }, hechos: { ...base.hechos }, tipo: { ...base.tipo }, pasos: { ...base.pasos }, eleccion: { ...(base.eleccion || {}) }, push: base.push || reg.push }; return; }
+    if (!localGana) { reg = { pesos: { ...base.pesos }, hechos: { ...base.hechos }, tipo: { ...base.tipo }, pasos: { ...base.pasos }, eleccion: { ...(base.eleccion || {}) }, agua: { ...(base.agua || {}) }, push: base.push || reg.push }; return; }
     reg.push = reg.push || base.push;
     reg.pesos = { ...base.pesos, ...reg.pesos };
     reg.pasos = { ...base.pasos, ...(reg.pasos || {}) };
+    reg.agua = { ...(base.agua || {}), ...(reg.agua || {}) };
     reg.tipo = { ...base.tipo, ...reg.tipo };
     const h = { ...base.hechos };
     for (const [f, v] of Object.entries(reg.hechos)) h[f] = { ...(h[f] || {}), ...v };
@@ -650,6 +667,7 @@ async function iniciar() {
       reg.pesos = { ...reg.pesos, ...(r.pesos || {}) };
       reg.tipo = { ...reg.tipo, ...(r.tipo || {}) };
       reg.pasos = { ...reg.pasos, ...(r.pasos || {}) };
+      reg.agua = { ...reg.agua, ...(r.agua || {}) };
       for (const [f, h] of Object.entries(r.hechos || {})) reg.hechos[f] = { ...(reg.hechos[f] || {}), ...h };
       for (const [f, h] of Object.entries(r.eleccion || {})) reg.eleccion[f] = { ...(reg.eleccion[f] || {}), ...h };
       guardarRegistro(); render(); alert("Registros importados.");

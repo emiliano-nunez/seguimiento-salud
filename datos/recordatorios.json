@@ -1,5 +1,5 @@
 {
-  "_ayuda": "Avisos que manda GitHub Actions al celu. hora en horario de Argentina (24 h). dias: 0=domingo … 6=sábado. En titulo/texto se pueden usar {desayuno}, {almuerzo}, {merienda}, {cena}, {tipo}, {comidas} (hechas/total) y {pasos}.",
+  "_ayuda": "Avisos que manda GitHub Actions al celu. hora en horario de Argentina (24 h). dias: 0=domingo … 6=sábado. En titulo/texto se pueden usar {desayuno}, {almuerzo}, {merienda}, {cena}, {tipo}, {comidas} (hechas/total) {pasos} y {agua} (litros).",
   "zonaHoraria": "America/Argentina/Buenos_Aires",
   "vapidPublica": "BBILlO0aRpT1hoh9kk2_FYHxOasrfcsl3yeV-vq7nnRg1yX3R2QhGPR1Qjf-Fy-CpKWK87xE2FTvjAUjtkzNreM",
   "avisos": [
@@ -99,7 +99,7 @@
         6
       ],
       "titulo": "✅ Cierre del día",
-      "texto": "Comidas {comidas} · {pasos} pasos. Cargá los pasos y marcá lo que falte."
+      "texto": "Comidas {comidas} · {pasos} pasos · {agua} L de agua. Cargá lo que falte."
     },
     {
       "id": "mealprep-mie",
@@ -171,7 +171,7 @@
         0
       ],
       "titulo": "✅ Cierre del día",
-      "texto": "Comidas {comidas} · {pasos} pasos. Cargá los pasos y marcá lo que falte."
+      "texto": "Comidas {comidas} · {pasos} pasos · {agua} L de agua. Cargá lo que falte."
     }
   ]
 }
