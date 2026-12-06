@@ -22,7 +22,7 @@
   "eleccion": {},
   "agua": {
     "2026-12-04": 1500,
-    "2026-12-05": 1000
+    "2026-12-05": 1500
   },
   "push": {
     "endpoint": "https://fcm.googleapis.com/fcm/send/czYDePw6eII:APA91bESDmXEUOzb2UCuIbzIjEWlSuYZ2lEJCGX1pcJvvcYZ43EiigI94xwEYWjoVqI5j-Miz9EY0BeYhodDv6YBA3flKuahZvMCH-fJa02tOtuJbkSIGZ50zaVzrxbMbIZZKS38nfox",
