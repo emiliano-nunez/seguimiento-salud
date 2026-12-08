@@ -237,3 +237,10 @@ details[open] summary { color: var(--ink); }
 .agua-btns { flex-wrap: nowrap; }
 .agua-btn { padding: 6px 12px; font-size: 14px; }
 .agua-btn .sutil { margin: 0; font-size: 12px; }
+.comida.libre { border-style: dashed; }
+.libre-form { padding: 0 12px 12px 48px; display: grid; gap: 8px; }
+.libre-form input { padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); font: inherit; min-width: 0; }
+.libre-form label { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
+.libre-form label input { width: 70px; }
+.libre-form .fila { flex-wrap: wrap; }
+.libre-form .sutil { margin: 0; font-size: 12px; }

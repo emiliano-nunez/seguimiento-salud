@@ -8,7 +8,7 @@ const CORTO = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
 const CLAVE = "plan-salud-v1";
 
 let A = {}, R = {}, S = {}, AV = null;
-let reg = { pesos: {}, hechos: {}, tipo: {}, pasos: {}, eleccion: {}, agua: {} };
+let reg = { pesos: {}, hechos: {}, tipo: {}, pasos: {}, eleccion: {}, agua: {}, libre: {} };
 const hoy = soloFecha(new Date());
 let sel = hoy;
 let mes = new Date(hoy.getFullYear(), hoy.getMonth(), 1);
@@ -29,7 +29,7 @@ const may = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 function cargarRegistro() {
-  try { const r = JSON.parse(localStorage.getItem(CLAVE) || "null"); if (r) reg = { pesos: {}, hechos: {}, tipo: {}, pasos: {}, eleccion: {}, agua: {}, ...r }; } catch (e) {}
+  try { const r = JSON.parse(localStorage.getItem(CLAVE) || "null"); if (r) reg = { pesos: {}, hechos: {}, tipo: {}, pasos: {}, eleccion: {}, agua: {}, libre: {}, ...r }; } catch (e) {}
 }
 function guardarLocal() { try { localStorage.setItem(CLAVE, JSON.stringify(reg)); } catch (e) {} }
 function guardarRegistro() { guardarLocal(); Sync.marcar(); renderNota(); }
@@ -67,11 +67,13 @@ function recetaDe(fecha, slot) {
   const e = ((reg.eleccion || {})[iso(fecha)] || {})[slot];
   return e && opcionesDe(base).includes(e) ? e : base;
 }
+function libreDe(fecha, slot) { const l = ((reg.libre || {})[iso(fecha)] || {})[slot]; return l && l.texto ? l : null; }
 function totalesDia(fecha) {
   const p = planDe(fecha);
   const t = { kcal: 0, p: 0, c: 0, g: 0, f: 0 };
   for (const c of S.comidas) {
-    const m = macrosReceta(recetaDe(fecha, c.id));
+    const l = libreDe(fecha, c.id);
+    const m = l ? { kcal: +l.kcal || 0, p: +l.p || 0, c: 0, g: 0, f: 0 } : macrosReceta(recetaDe(fecha, c.id));
     for (const k in t) t[k] += m[k];
   }
   return t;
@@ -171,6 +173,16 @@ function metaAgua(tipo) { const a = (S.objetivo && S.objetivo.agua) || {}; retur
 const litros = (ml) => (ml / 1000).toLocaleString("es-AR", { minimumFractionDigits: 1, maximumFractionDigits: 2 });
 function metaPasos() { return (S.objetivo && S.objetivo.pasos) || 10000; }
 
+function formLibre(c, lb) {
+  return `<form class="libre-form" data-c="${c.id}" hidden>
+    <input name="texto" placeholder="Qué comiste (ej: 2 hamburguesas de pollo)" value="${lb ? esc(lb.texto) : ""}" required>
+    <div class="fila"><label>kcal <input name="kcal" inputmode="numeric" value="${lb ? lb.kcal : ""}" placeholder="aprox"></label>
+    <label>prot g <input name="p" inputmode="numeric" value="${lb ? lb.p : ""}" placeholder="aprox"></label>
+    <button class="btn" type="submit">Guardar</button></div>
+    <p class="sutil">¿No sabés las calorías? Preguntale a Claude con el botón 💬 y cargalas después.</p>
+  </form>`;
+}
+
 function renderDia() {
   const f = iso(sel), p = planDe(sel), t = totalesDia(sel), h = hechosDe(sel);
   const meta = S.objetivo.metas[p.tipo] || {};
@@ -210,7 +222,23 @@ function renderDia() {
       </div>
     </div>`;
   for (const c of S.comidas) {
-    const base = p.menu[c.id], id = recetaDe(sel, c.id), r = R[id], ops = opcionesDe(base);
+    const base = p.menu[c.id], id = recetaDe(sel, c.id), r = R[id], ops = opcionesDe(base), lb = libreDe(sel, c.id);
+    if (lb) {
+      html += `
+      <div class="comida libre ${h[c.id] ? "hecha" : ""}">
+        <div class="comida-cab">
+          <button class="check" data-c="${c.id}" aria-pressed="${!!h[c.id]}" aria-label="Marcar ${c.nombre} como hecha">${h[c.id] ? "✓" : ""}</button>
+          <div class="comida-info">
+            <div class="slot">${esc(c.nombre)} · fuera del plan</div>
+            <div class="nom">${esc(lb.texto)}</div>
+            <div class="mac">~${n0(+lb.kcal || 0)} kcal · ~${n0(+lb.p || 0)} g prot</div>
+          </div>
+        </div>
+        <div class="opciones"><button class="op libre-editar" data-c="${c.id}">✎ Editar</button><button class="op libre-quitar" data-c="${c.id}">Volver al plan: ${esc(r ? r.etiqueta || r.nombre : "")}</button></div>
+        ${formLibre(c, lb)}
+      </div>`;
+      continue;
+    }
     if (!r) { html += `<div class="comida"><div class="comida-cab"><span class="error">Falta la receta "${esc(id)}"</span></div></div>`; continue; }
     const m = macrosReceta(id);
     const filas = r.ingredientes.map((ing) => {
@@ -229,6 +257,8 @@ function renderDia() {
           </div>
         </div>
         ${ops.length > 1 ? `<div class="opciones" role="group" aria-label="Qué hiciste en ${esc(c.nombre)}">${ops.map((o) => `<button class="op ${o === id ? "sel" : ""}" data-c="${c.id}" data-r="${o}" aria-pressed="${o === id}">${esc(R[o].etiqueta || R[o].nombre)}</button>`).join("")}</div>` : ""}
+        <div class="opciones"><button class="op libre-editar" data-c="${c.id}">✎ Comí otra cosa</button></div>
+        ${formLibre(c, null)}
         <details><summary>Ver ingredientes y preparación</summary>
           <div class="detalle"><table>${filas}</table><p>${esc(r.preparacion || "")}</p>${linkVideo(r)}</div>
         </details>
@@ -242,7 +272,24 @@ function renderDia() {
     hs[b.dataset.c] = !hs[b.dataset.c];
     guardarRegistro(); renderCalendario(); renderSemana(); renderDia();
   }));
-  el.querySelectorAll(".op").forEach((b) => b.addEventListener("click", () => {
+  el.querySelectorAll(".libre-editar").forEach((b) => b.addEventListener("click", () => {
+    const fm = el.querySelector(`.libre-form[data-c="${b.dataset.c}"]`); fm.hidden = !fm.hidden;
+    if (!fm.hidden) fm.querySelector("input").focus();
+  }));
+  el.querySelectorAll(".libre-quitar").forEach((b) => b.addEventListener("click", () => {
+    (reg.libre[f] = reg.libre[f] || {})[b.dataset.c] = null;
+    guardarRegistro(); renderSemana(); renderDia();
+  }));
+  el.querySelectorAll(".libre-form").forEach((fm) => fm.addEventListener("submit", (ev) => {
+    ev.preventDefault();
+    const d = new FormData(fm), texto = String(d.get("texto") || "").trim();
+    if (!texto) return;
+    const num = (x) => { const v = parseFloat(String(x || "").replace(",", ".")); return v >= 0 ? Math.round(v) : 0; };
+    (reg.libre[f] = reg.libre[f] || {})[fm.dataset.c] = { texto, kcal: num(d.get("kcal")), p: num(d.get("p")) };
+    (reg.hechos[f] = reg.hechos[f] || {})[fm.dataset.c] = true;
+    guardarRegistro(); renderCalendario(); renderSemana(); renderDia();
+  }));
+  el.querySelectorAll(".op:not(.libre-editar):not(.libre-quitar)").forEach((b) => b.addEventListener("click", () => {
     const es = (reg.eleccion[f] = reg.eleccion[f] || {});
     es[b.dataset.c] = b.dataset.r === planDe(sel).menu[b.dataset.c] ? null : b.dataset.r;
     guardarRegistro(); renderSemana(); renderDia();
@@ -359,7 +406,7 @@ function elegir(d) {
 /* ---------- hablar con Claude ---------- */
 function resumenParaClaude() {
   const f = iso(sel), p = planDe(sel), h = hechosDe(sel);
-  const comidas = S.comidas.map((c) => `${c.nombre}: ${R[recetaDe(sel, c.id)]?.nombre || p.menu[c.id]} (${h[c.id] ? "hecha" : "pendiente"})`).join("; ");
+  const comidas = S.comidas.map((c) => `${c.nombre}: ${libreDe(sel, c.id) ? "fuera del plan: " + libreDe(sel, c.id).texto : R[recetaDe(sel, c.id)]?.nombre || p.menu[c.id]} (${h[c.id] ? "hecha" : "pendiente"})`).join("; ");
   const desde = iso(sumarDias(hoy, -13));
   const pesos = pesosOrdenados().filter(([d]) => d >= desde).map(([d, v]) => `${d.slice(8)}/${d.slice(5, 7)}: ${n1(v)}`).join(", ");
   const semana = [...Array(7)].map((_, i) => sumarDias(lunesDe(hoy), i)).filter((d) => d <= hoy)
@@ -535,7 +582,7 @@ const Sync = {
   },
   mezclar(remoto, localGana) {
     const base = { pesos: {}, hechos: {}, tipo: {}, pasos: {}, ...(remoto || {}) };
-    if (!localGana) { reg = { pesos: { ...base.pesos }, hechos: { ...base.hechos }, tipo: { ...base.tipo }, pasos: { ...base.pasos }, eleccion: { ...(base.eleccion || {}) }, agua: { ...(base.agua || {}) }, push: base.push || reg.push }; return; }
+    if (!localGana) { reg = { pesos: { ...base.pesos }, hechos: { ...base.hechos }, tipo: { ...base.tipo }, pasos: { ...base.pasos }, eleccion: { ...(base.eleccion || {}) }, agua: { ...(base.agua || {}) }, libre: { ...(base.libre || {}) }, push: base.push || reg.push }; return; }
     reg.push = reg.push || base.push;
     reg.pesos = { ...base.pesos, ...reg.pesos };
     reg.pasos = { ...base.pasos, ...(reg.pasos || {}) };
@@ -547,6 +594,9 @@ const Sync = {
     const el = { ...(base.eleccion || {}) };
     for (const [f, v] of Object.entries(reg.eleccion || {})) el[f] = { ...(el[f] || {}), ...v };
     reg.eleccion = el;
+    const lb = { ...(base.libre || {}) };
+    for (const [f, v] of Object.entries(reg.libre || {})) lb[f] = { ...(lb[f] || {}), ...v };
+    reg.libre = lb;
   },
   async bajar() {
     if (!this.token || this.ocupado) return;
@@ -670,6 +720,7 @@ async function iniciar() {
       reg.agua = { ...reg.agua, ...(r.agua || {}) };
       for (const [f, h] of Object.entries(r.hechos || {})) reg.hechos[f] = { ...(reg.hechos[f] || {}), ...h };
       for (const [f, h] of Object.entries(r.eleccion || {})) reg.eleccion[f] = { ...(reg.eleccion[f] || {}), ...h };
+      for (const [f, h] of Object.entries(r.libre || {})) reg.libre[f] = { ...(reg.libre[f] || {}), ...h };
       guardarRegistro(); render(); alert("Registros importados.");
     } catch (e) { alert("El archivo no es válido."); }
     ev.target.value = "";
