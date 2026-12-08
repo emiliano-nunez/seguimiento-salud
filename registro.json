@@ -13,6 +13,10 @@
     "2026-12-04": {
       "desayuno": true,
       "almuerzo": true
+    },
+    "2026-12-07": {
+      "almuerzo": true,
+      "merienda": true
     }
   },
   "tipo": {},
@@ -33,6 +37,20 @@
     "keys": {
       "p256dh": "BD7WVMyO59vwpIlftpKuOBUnF891l2F5K4ABHKC90rjlK7QEFEUFgLt21c2JHeOp0aZU9IL7awCOwPQLRbfLiHw",
       "auth": "NITFxeCQjuQ_8IwyOo3Yig"
+    }
+  },
+  "libre": {
+    "2026-12-07": {
+      "almuerzo": {
+        "texto": "2 hamburguesas de pollo con verduras y ensalada + vasito de licuado",
+        "kcal": 650,
+        "p": 50
+      },
+      "merienda": {
+        "texto": "Barra de almendras",
+        "kcal": 196,
+        "p": 10
+      }
     }
   }
 }
