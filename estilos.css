@@ -253,3 +253,12 @@ details[open] summary { color: var(--ink); }
 .medidas-tabla td { padding: 6px 0; border-top: 1px solid var(--line); }
 .medidas-tabla .baja { color: var(--ok); font-size: 12px; font-weight: 600; }
 .medidas-tabla .sube { color: #c0392b; font-size: 12px; font-weight: 600; }
+.silueta { width: 100%; height: auto; display: block; margin: 0 0 8px; }
+.silueta .cuerpo { fill: var(--soft); stroke: var(--line); stroke-width: 1.5; }
+.silueta .cinta { fill: none; stroke: var(--serie); stroke-width: 2; stroke-dasharray: 5 3; }
+.silueta .guia { fill: none; stroke: var(--muted); stroke-width: 1; }
+.silueta .punto-med { fill: var(--serie); }
+.silueta .m-nom { font-size: 14px; font-weight: 600; fill: var(--ink); }
+.silueta .m-val { fill: var(--serie); font-variant-numeric: tabular-nums; }
+.silueta .m-donde { font-size: 10.5px; fill: var(--muted); }
+.silueta .medida { cursor: pointer; }

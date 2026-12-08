@@ -359,6 +359,32 @@ const MEDIDAS = [["cintura", "Cintura"], ["panza", "Panza (ombligo)"], ["cadera"
 function medidasOrdenadas() {
   return Object.entries(reg.medidas || {}).filter(([, m]) => m && MEDIDAS.some(([k]) => m[k] > 0)).sort(([a], [b]) => (a < b ? -1 : 1));
 }
+function siluetaMedidas(val) {
+  // y de cada medida, semiancho del cuerpo a esa altura y altura de la etiqueta
+  const C = 95;
+  const L = [
+    ["cintura", "Cintura", "la más angosta, sobre el ombligo", 136, 33, 120],
+    ["panza", "Panza", "a la altura del ombligo", 158, 36, 162],
+    ["cadera", "Cadera", "la parte más ancha de la cola", 184, 35, 204],
+  ];
+  const cuerpo = "M102,44 Q104,54 140,58 Q156,62 150,100 Q142,118 128,136 Q131,146 131,158 Q131,170 130,184 Q130,200 127,216 L121,252 L100,252 L96,216 L95,212 L94,216 L90,252 L69,252 L63,216 Q60,200 60,184 Q59,170 59,158 Q59,146 62,136 Q48,118 40,100 Q34,62 50,58 Q86,54 88,44 Z";
+  const marcas = L.map(([k, nom, donde, y, rx, ly]) => {
+    const v = val(k);
+    return `<g class="medida" data-k="${k}">
+      <ellipse cx="${C}" cy="${y}" rx="${rx}" ry="4" class="cinta"/>
+      <path d="M${C + rx},${y} L${158},${ly} L${164},${ly}" class="guia"/>
+      <circle cx="${C + rx}" cy="${y}" r="3" class="punto-med"/>
+      <text x="168" y="${ly - 2}" class="m-nom">${nom}${v != null ? ` <tspan class="m-val">${n1(v)} cm</tspan>` : ""}</text>
+      <text x="168" y="${ly + 12}" class="m-donde">${donde}</text>
+    </g>`;
+  }).join("");
+  return `<svg class="silueta" viewBox="0 0 360 262" role="img" aria-label="Dónde medir cintura, panza y cadera">
+    <circle cx="${C}" cy="24" r="17" class="cuerpo"/>
+    <path d="${cuerpo}" class="cuerpo"/>
+    ${marcas}
+  </svg>`;
+}
+
 function renderMedidas() {
   const cont = document.getElementById("medidas"), f = iso(sel), act = (reg.medidas || {})[f] || {};
   const hist = medidasOrdenadas(), primera = hist.length ? hist[0][1] : null;
@@ -368,7 +394,10 @@ function renderMedidas() {
     return `<span class="${d < 0 ? "baja" : d > 0 ? "sube" : ""}">${d > 0 ? "+" : ""}${n1(d)}</span>`;
   };
   const fecha = sel.toLocaleDateString("es-AR", { day: "numeric", month: "short" });
+  const ult = hist.length ? hist[hist.length - 1][1] : {};
+  const val = (k) => (act[k] ?? ult[k]);
   cont.innerHTML = `
+    ${siluetaMedidas(val)}
     <p class="sutil">Medite una vez por semana, a la mañana en ayunas, con la cinta apenas apoyada y sin apretar.</p>
     <form id="medidas-form" class="medidas-form">
       ${MEDIDAS.map(([k, nom]) => `<label>${nom}<input name="${k}" inputmode="decimal" placeholder="cm" value="${act[k] ?? ""}"></label>`).join("")}
@@ -377,6 +406,7 @@ function renderMedidas() {
     ${hist.length ? `<table class="medidas-tabla"><thead><tr><th>Fecha</th>${MEDIDAS.map(([, n]) => `<th>${n.split(" ")[0]}</th>`).join("")}</tr></thead><tbody>
       ${hist.slice(-8).reverse().map(([d, m]) => `<tr><td>${deIso(d).toLocaleDateString("es-AR", { day: "numeric", month: "short" })}</td>${MEDIDAS.map(([k]) => `<td>${m[k] != null ? n1(m[k]) : "–"} ${d === hist[hist.length - 1][0] ? dif(k, m[k]) : ""}</td>`).join("")}</tr>`).join("")}
     </tbody></table>${hist.length > 1 ? `<p class="sutil">Los números en color son el cambio desde la primera medición.</p>` : ""}` : ""}`;
+  cont.querySelectorAll(".medida").forEach((g) => g.addEventListener("click", () => cont.querySelector(`input[name="${g.dataset.k}"]`).focus()));
   document.getElementById("medidas-form").addEventListener("submit", (ev) => {
     ev.preventDefault();
     const d = new FormData(ev.target), m = {};
