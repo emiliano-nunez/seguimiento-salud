@@ -19,6 +19,9 @@
       "almuerzo": true,
       "merienda": true,
       "cena": true
+    },
+    "2026-12-08": {
+      "almuerzo": true
     }
   },
   "tipo": {},
@@ -51,6 +54,13 @@
         "texto": "Medio bowl de salteado de soja, lentejas, verduras, tomate y huevo (plato y medio) + media hamburguesa de pollo",
         "kcal": 440,
         "p": 42
+      }
+    },
+    "2026-12-08": {
+      "almuerzo": {
+        "texto": "2 medallones de carne picada (sin pan) + lo que sobró del salteado de anoche",
+        "kcal": 850,
+        "p": 70
       }
     }
   },
