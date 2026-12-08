@@ -16,7 +16,8 @@
     },
     "2026-12-07": {
       "almuerzo": true,
-      "merienda": true
+      "merienda": true,
+      "cena": true
     }
   },
   "tipo": {},
@@ -42,6 +43,11 @@
         "texto": "Barra de almendras",
         "kcal": 196,
         "p": 10
+      },
+      "cena": {
+        "texto": "Salteado de soja con cebolla, morrón, zanahoria, tomate y 2 huevos (bowl de 1 L)",
+        "kcal": 600,
+        "p": 58
       }
     }
   },
