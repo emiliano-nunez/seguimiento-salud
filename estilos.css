@@ -244,3 +244,12 @@ details[open] summary { color: var(--ink); }
 .libre-form label input { width: 70px; }
 .libre-form .fila { flex-wrap: wrap; }
 .libre-form .sutil { margin: 0; font-size: 12px; }
+.medidas-form { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; align-items: end; margin-bottom: 12px; }
+.medidas-form label { display: grid; gap: 4px; font-size: 12px; color: var(--muted); }
+.medidas-form input { padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); font: inherit; min-width: 0; font-variant-numeric: tabular-nums; }
+.medidas-form .btn { grid-column: 1 / -1; }
+.medidas-tabla { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.medidas-tabla th { text-align: left; font-size: 12px; color: var(--muted); font-weight: 500; padding: 4px 0; }
+.medidas-tabla td { padding: 6px 0; border-top: 1px solid var(--line); }
+.medidas-tabla .baja { color: var(--ok); font-size: 12px; font-weight: 600; }
+.medidas-tabla .sube { color: #c0392b; font-size: 12px; font-weight: 600; }

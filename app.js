@@ -8,7 +8,7 @@ const CORTO = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
 const CLAVE = "plan-salud-v1";
 
 let A = {}, R = {}, S = {}, AV = null;
-let reg = { pesos: {}, hechos: {}, tipo: {}, pasos: {}, eleccion: {}, agua: {}, libre: {} };
+let reg = { pesos: {}, hechos: {}, tipo: {}, pasos: {}, eleccion: {}, agua: {}, libre: {}, medidas: {} };
 const hoy = soloFecha(new Date());
 let sel = hoy;
 let mes = new Date(hoy.getFullYear(), hoy.getMonth(), 1);
@@ -29,7 +29,7 @@ const may = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 function cargarRegistro() {
-  try { const r = JSON.parse(localStorage.getItem(CLAVE) || "null"); if (r) reg = { pesos: {}, hechos: {}, tipo: {}, pasos: {}, eleccion: {}, agua: {}, libre: {}, ...r }; } catch (e) {}
+  try { const r = JSON.parse(localStorage.getItem(CLAVE) || "null"); if (r) reg = { pesos: {}, hechos: {}, tipo: {}, pasos: {}, eleccion: {}, agua: {}, libre: {}, medidas: {}, ...r }; } catch (e) {}
 }
 function guardarLocal() { try { localStorage.setItem(CLAVE, JSON.stringify(reg)); } catch (e) {} }
 function guardarRegistro() { guardarLocal(); Sync.marcar(); renderNota(); }
@@ -82,7 +82,7 @@ function hechosDe(fecha) { return reg.hechos[iso(fecha)] || {}; }
 function cantHechos(fecha) { return Object.values(hechosDe(fecha)).filter(Boolean).length; }
 
 /* ---------- render ---------- */
-function render() { renderNota(); renderProgreso(); renderCalendario(); renderSemana(); renderDia(); renderGrafico(); renderPasos(); }
+function render() { renderNota(); renderProgreso(); renderCalendario(); renderSemana(); renderDia(); renderGrafico(); renderMedidas(); renderPasos(); }
 
 function pesosOrdenados() {
   return Object.entries(reg.pesos).filter(([, v]) => v > 0).sort(([a], [b]) => (a < b ? -1 : 1));
@@ -355,6 +355,37 @@ function renderGrafico() {
   });
 }
 
+const MEDIDAS = [["cintura", "Cintura"], ["panza", "Panza (ombligo)"], ["cadera", "Cadera"]];
+function medidasOrdenadas() {
+  return Object.entries(reg.medidas || {}).filter(([, m]) => m && MEDIDAS.some(([k]) => m[k] > 0)).sort(([a], [b]) => (a < b ? -1 : 1));
+}
+function renderMedidas() {
+  const cont = document.getElementById("medidas"), f = iso(sel), act = (reg.medidas || {})[f] || {};
+  const hist = medidasOrdenadas(), primera = hist.length ? hist[0][1] : null;
+  const dif = (k, v) => {
+    if (!primera || primera[k] == null || v == null || hist[0][0] === f) return "";
+    const d = Math.round((v - primera[k]) * 10) / 10;
+    return `<span class="${d < 0 ? "baja" : d > 0 ? "sube" : ""}">${d > 0 ? "+" : ""}${n1(d)}</span>`;
+  };
+  const fecha = sel.toLocaleDateString("es-AR", { day: "numeric", month: "short" });
+  cont.innerHTML = `
+    <p class="sutil">Medite una vez por semana, a la mañana en ayunas, con la cinta apenas apoyada y sin apretar.</p>
+    <form id="medidas-form" class="medidas-form">
+      ${MEDIDAS.map(([k, nom]) => `<label>${nom}<input name="${k}" inputmode="decimal" placeholder="cm" value="${act[k] ?? ""}"></label>`).join("")}
+      <button class="btn" type="submit">Guardar ${esc(fecha)}</button>
+    </form>
+    ${hist.length ? `<table class="medidas-tabla"><thead><tr><th>Fecha</th>${MEDIDAS.map(([, n]) => `<th>${n.split(" ")[0]}</th>`).join("")}</tr></thead><tbody>
+      ${hist.slice(-8).reverse().map(([d, m]) => `<tr><td>${deIso(d).toLocaleDateString("es-AR", { day: "numeric", month: "short" })}</td>${MEDIDAS.map(([k]) => `<td>${m[k] != null ? n1(m[k]) : "–"} ${d === hist[hist.length - 1][0] ? dif(k, m[k]) : ""}</td>`).join("")}</tr>`).join("")}
+    </tbody></table>${hist.length > 1 ? `<p class="sutil">Los números en color son el cambio desde la primera medición.</p>` : ""}` : ""}`;
+  document.getElementById("medidas-form").addEventListener("submit", (ev) => {
+    ev.preventDefault();
+    const d = new FormData(ev.target), m = {};
+    for (const [k] of MEDIDAS) { const v = parseFloat(String(d.get(k) || "").replace(",", ".")); m[k] = v > 0 ? Math.round(v * 10) / 10 : null; }
+    (reg.medidas = reg.medidas || {})[f] = m;
+    guardarRegistro(); renderMedidas();
+  });
+}
+
 function renderPasos() {
   const cont = document.getElementById("grafico-pasos");
   const meta = metaPasos();
@@ -417,6 +448,7 @@ function resumenParaClaude() {
     `Peso ese día: ${reg.pesos[f] != null ? n1(reg.pesos[f]) + " kg" : "sin cargar"}.`,
     `Pesos últimos 14 días: ${pesos || "ninguno"}.`,
     `Comidas cumplidas esta semana: ${semana}.`,
+    `Medidas (cm): ${medidasOrdenadas().slice(-3).map(([d, m]) => `${d.slice(8)}/${d.slice(5, 7)} cintura ${m.cintura ?? "-"}, panza ${m.panza ?? "-"}, cadera ${m.cadera ?? "-"}`).join("; ") || "sin cargar"}.`,
     `Agua ese día: ${litros(reg.agua[f] || 0)} L de ${litros(metaAgua(p.tipo))} L.`,
     `Pasos últimos 7 días: ${[...Array(7)].map((_, i) => sumarDias(hoy, i - 6)).map((d) => `${CORTO[d.getDay()]} ${reg.pasos[iso(d)] != null ? n0(reg.pasos[iso(d)]) : "-"}`).join(", ")}.`,
     "",
@@ -582,7 +614,7 @@ const Sync = {
   },
   mezclar(remoto, localGana) {
     const base = { pesos: {}, hechos: {}, tipo: {}, pasos: {}, ...(remoto || {}) };
-    if (!localGana) { reg = { pesos: { ...base.pesos }, hechos: { ...base.hechos }, tipo: { ...base.tipo }, pasos: { ...base.pasos }, eleccion: { ...(base.eleccion || {}) }, agua: { ...(base.agua || {}) }, libre: { ...(base.libre || {}) }, push: base.push || reg.push }; return; }
+    if (!localGana) { reg = { pesos: { ...base.pesos }, hechos: { ...base.hechos }, tipo: { ...base.tipo }, pasos: { ...base.pasos }, eleccion: { ...(base.eleccion || {}) }, agua: { ...(base.agua || {}) }, libre: { ...(base.libre || {}) }, medidas: { ...(base.medidas || {}) }, push: base.push || reg.push }; return; }
     reg.push = reg.push || base.push;
     reg.pesos = { ...base.pesos, ...reg.pesos };
     reg.pasos = { ...base.pasos, ...(reg.pasos || {}) };
@@ -597,6 +629,9 @@ const Sync = {
     const lb = { ...(base.libre || {}) };
     for (const [f, v] of Object.entries(reg.libre || {})) lb[f] = { ...(lb[f] || {}), ...v };
     reg.libre = lb;
+    const md = { ...(base.medidas || {}) };
+    for (const [f, v] of Object.entries(reg.medidas || {})) md[f] = { ...(md[f] || {}), ...v };
+    reg.medidas = md;
   },
   async bajar() {
     if (!this.token || this.ocupado) return;
@@ -721,6 +756,7 @@ async function iniciar() {
       for (const [f, h] of Object.entries(r.hechos || {})) reg.hechos[f] = { ...(reg.hechos[f] || {}), ...h };
       for (const [f, h] of Object.entries(r.eleccion || {})) reg.eleccion[f] = { ...(reg.eleccion[f] || {}), ...h };
       for (const [f, h] of Object.entries(r.libre || {})) reg.libre[f] = { ...(reg.libre[f] || {}), ...h };
+      for (const [f, h] of Object.entries(r.medidas || {})) reg.medidas[f] = { ...(reg.medidas[f] || {}), ...h };
       guardarRegistro(); render(); alert("Registros importados.");
     } catch (e) { alert("El archivo no es válido."); }
     ev.target.value = "";
