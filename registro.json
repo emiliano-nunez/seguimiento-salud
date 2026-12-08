@@ -61,5 +61,12 @@
       "p256dh": "BD7WVMyO59vwpIlftpKuOBUnF891l2F5K4ABHKC90rjlK7QEFEUFgLt21c2JHeOp0aZU9IL7awCOwPQLRbfLiHw",
       "auth": "NITFxeCQjuQ_8IwyOo3Yig"
     }
+  },
+  "medidas": {
+    "2026-12-08": {
+      "cintura": 92,
+      "panza": 106,
+      "cadera": 101
+    }
   }
 }
