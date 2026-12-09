@@ -26,7 +26,8 @@
       "cena": true
     },
     "2026-12-09": {
-      "desayuno": true
+      "desayuno": true,
+      "almuerzo": true
     }
   },
   "tipo": {},
@@ -80,6 +81,11 @@
         "texto": "Avena cocida en ~300 ml de leche con 1½ scoop de soja en polvo",
         "kcal": 460,
         "p": 37
+      },
+      "almuerzo": {
+        "texto": "2 platos de lentejas con ensalada",
+        "kcal": 590,
+        "p": 36
       }
     }
   },
