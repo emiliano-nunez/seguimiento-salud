@@ -29,14 +29,15 @@
     "2026-12-03": 380,
     "2026-12-04": 4800,
     "2026-12-05": 7494,
-    "2026-12-07": 8418
+    "2026-12-07": 8418,
+    "2026-12-08": 4350
   },
   "eleccion": {},
   "agua": {
     "2026-12-04": 1500,
     "2026-12-05": 1500,
     "2026-12-07": 2000,
-    "2026-12-08": 1250
+    "2026-12-08": 1750
   },
   "libre": {
     "2026-12-07": {
@@ -64,19 +65,19 @@
       }
     }
   },
+  "medidas": {
+    "2026-12-08": {
+      "cintura": 92,
+      "panza": 106,
+      "cadera": 101
+    }
+  },
   "push": {
     "endpoint": "https://fcm.googleapis.com/fcm/send/czYDePw6eII:APA91bESDmXEUOzb2UCuIbzIjEWlSuYZ2lEJCGX1pcJvvcYZ43EiigI94xwEYWjoVqI5j-Miz9EY0BeYhodDv6YBA3flKuahZvMCH-fJa02tOtuJbkSIGZ50zaVzrxbMbIZZKS38nfox",
     "expirationTime": null,
     "keys": {
       "p256dh": "BD7WVMyO59vwpIlftpKuOBUnF891l2F5K4ABHKC90rjlK7QEFEUFgLt21c2JHeOp0aZU9IL7awCOwPQLRbfLiHw",
       "auth": "NITFxeCQjuQ_8IwyOo3Yig"
-    }
-  },
-  "medidas": {
-    "2026-12-08": {
-      "cintura": 92,
-      "panza": 106,
-      "cadera": 101
     }
   }
 }
