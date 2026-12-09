@@ -24,6 +24,9 @@
     "2026-12-08": {
       "almuerzo": true,
       "cena": true
+    },
+    "2026-12-09": {
+      "desayuno": true
     }
   },
   "tipo": {},
@@ -70,6 +73,13 @@
         "texto": "Media porción de lentejas, ensalada y 2 medallones de carne picada",
         "kcal": 700,
         "p": 50
+      }
+    },
+    "2026-12-09": {
+      "desayuno": {
+        "texto": "Avena cocida en ~300 ml de leche con 1½ scoop de soja en polvo",
+        "kcal": 460,
+        "p": 37
       }
     }
   },
