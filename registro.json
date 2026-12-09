@@ -22,7 +22,8 @@
       "cena": true
     },
     "2026-12-08": {
-      "almuerzo": true
+      "almuerzo": true,
+      "cena": true
     }
   },
   "tipo": {},
@@ -64,6 +65,11 @@
         "texto": "2 medallones de carne picada (sin pan) + lo que sobró del salteado de anoche",
         "kcal": 850,
         "p": 70
+      },
+      "cena": {
+        "texto": "Media porción de lentejas, ensalada y 2 medallones de carne picada",
+        "kcal": 700,
+        "p": 50
       }
     }
   },
