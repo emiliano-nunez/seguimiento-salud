@@ -29,6 +29,9 @@
     "2026-12-09": {
       "desayuno": true,
       "almuerzo": true
+    },
+    "2026-12-10": {
+      "desayuno": true
     }
   },
   "tipo": {},
@@ -87,6 +90,13 @@
         "texto": "2 platos de lentejas con soja y huevo (lo de anoche) + ensalada",
         "kcal": 680,
         "p": 60
+      }
+    },
+    "2026-12-10": {
+      "desayuno": {
+        "texto": "Avena cocida en leche con soja en polvo y banana",
+        "kcal": 570,
+        "p": 38
       }
     }
   },
