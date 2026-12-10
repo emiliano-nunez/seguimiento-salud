@@ -95,6 +95,11 @@
       "cintura": 92,
       "panza": 106,
       "cadera": 101
+    },
+    "2026-12-10": {
+      "cintura": null,
+      "panza": null,
+      "cadera": null
     }
   },
   "push": {
