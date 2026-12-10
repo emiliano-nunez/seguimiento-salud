@@ -28,7 +28,8 @@
     },
     "2026-12-09": {
       "desayuno": true,
-      "almuerzo": true
+      "almuerzo": true,
+      "cena": true
     },
     "2026-12-10": {
       "desayuno": true
@@ -90,6 +91,11 @@
         "texto": "2 platos de lentejas con soja y huevo (lo de anoche) + ensalada",
         "kcal": 680,
         "p": 60
+      },
+      "cena": {
+        "texto": "2 porciones chicas de tarta de espinaca y ricota + un poco de arroz",
+        "kcal": 620,
+        "p": 22
       }
     },
     "2026-12-10": {
