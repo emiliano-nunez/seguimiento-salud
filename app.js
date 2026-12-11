@@ -309,40 +309,231 @@ function renderDia() {
   });
 }
 
+/* ---------- gráfico de peso con zoom y desplazamiento ---------- */
+const DIA = 864e5;
+let vistaPeso = null; // { x0, x1 } en ms
+let marcaPeso = null; // tiempo del punto marcado (tooltip)
+
+function limitesPeso() {
+  const o = S.objetivo;
+  return { min: deIso(o.inicio).getTime() - 7 * DIA, max: deIso(o.fechaObjetivo).getTime() + 7 * DIA };
+}
+function rangoPeso(dias) {
+  const L = limitesPeso();
+  if (!dias) return { x0: L.min + 6 * DIA, x1: L.max - 6 * DIA };
+  const fin = hoy.getTime() + Math.max(2, dias * 0.08) * DIA;
+  return ajustarVista({ x0: fin - dias * DIA, x1: fin });
+}
+function ajustarVista(v) {
+  const L = limitesPeso(), total = L.max - L.min;
+  let span = Math.min(Math.max(v.x1 - v.x0, 5 * DIA), total);
+  let x0 = v.x0, x1 = v.x0 + span;
+  if (x0 < L.min) { x0 = L.min; x1 = x0 + span; }
+  if (x1 > L.max) { x1 = L.max; x0 = x1 - span; }
+  return { x0, x1 };
+}
+function datosPeso() {
+  const pts = pesosOrdenados().map(([f, v]) => ({ t: deIso(f).getTime(), v }));
+  for (const p of pts) {
+    const vent = pts.filter((q) => q.t <= p.t && q.t > p.t - 7 * DIA);
+    p.prom = vent.reduce((a, q) => a + q.v, 0) / vent.length;
+  }
+  return pts;
+}
+function metaEn(t) {
+  const o = S.objetivo, t0 = deIso(o.inicio).getTime(), t1 = deIso(o.fechaObjetivo).getTime();
+  return o.pesoInicial + (o.pesoObjetivo - o.pesoInicial) * ((t - t0) / (t1 - t0));
+}
+
 function renderGrafico() {
-  const o = S.objetivo, cont = document.getElementById("grafico");
-  const pesos = pesosOrdenados().filter(([f]) => f >= o.inicio);
-  if (!pesos.length) {
-    cont.innerHTML = `<p class="vacio">Cargá tu peso en ayunas en el día de hoy para ver la evolución.</p>`;
-    return;
+  const cont = document.getElementById("grafico");
+  if (!cont.dataset.listo) {
+    cont.dataset.listo = "1";
+    cont.innerHTML = `
+      <div class="g-barra" role="group" aria-label="Rango del gráfico">
+        <button class="chip g-r" data-d="14">2 sem</button><button class="chip g-r" data-d="30">1 mes</button><button class="chip g-r" data-d="90">3 meses</button><button class="chip g-r" data-d="0">Todo</button>
+      </div>
+      <div class="g-lienzo" id="g-lienzo"><div class="g-tip" id="g-tip" hidden></div></div>
+      <div class="ref"><span><i class="pt-ref"></i>Peso del día</span><span><i></i>Promedio 7 días</span><span><i class="m"></i>Ritmo a la meta</span></div>
+      <p class="sutil g-ayuda">Pellizcá o usá la rueda para hacer zoom, arrastrá para moverte y tocá un punto para ver el detalle.</p>
+      <div class="g-stats" id="g-stats"></div>`;
+    cont.querySelectorAll(".g-r").forEach((b) => b.addEventListener("click", () => {
+      vistaPeso = rangoPeso(+b.dataset.d); marcaPeso = null; dibujarPeso();
+      cont.querySelectorAll(".g-r").forEach((x) => x.classList.toggle("sel", x === b));
+    }));
+    gestosPeso(document.getElementById("g-lienzo"));
+    window.addEventListener("resize", () => dibujarPeso());
   }
-  const W = 360, H = 200, ml = 30, mr = 10, mt = 10, mb = 24;
-  const t0 = deIso(o.inicio).getTime(), t1 = deIso(o.fechaObjetivo).getTime();
-  const vals = pesos.map(([, v]) => v).concat([o.pesoInicial, o.pesoObjetivo]);
-  const yMin = Math.floor(Math.min(...vals) - 1), yMax = Math.ceil(Math.max(...vals) + 1);
-  const x = (t) => ml + ((t - t0) / (t1 - t0)) * (W - ml - mr);
-  const y = (v) => mt + ((yMax - v) / (yMax - yMin)) * (H - mt - mb);
-  let g = "";
-  const paso = yMax - yMin > 10 ? 4 : 2;
+  if (!vistaPeso) {
+    vistaPeso = rangoPeso(30);
+    cont.querySelector('.g-r[data-d="30"]').classList.add("sel");
+  }
+  dibujarPeso();
+}
+
+function geomPeso() {
+  const el = document.getElementById("g-lienzo");
+  const W = Math.max(280, el.clientWidth || 340), H = 240;
+  return { el, W, H, ml: 34, mr: 10, mt: 12, mb: 26 };
+}
+
+function dibujarPeso() {
+  const G = geomPeso(); if (!G.el) return;
+  const { W, H, ml, mr, mt, mb } = G, pw = W - ml - mr, ph = H - mt - mb;
+  const o = S.objetivo, { x0, x1 } = vistaPeso;
+  const pts = datosPeso();
+  const vis = pts.filter((p) => p.t >= x0 - DIA && p.t <= x1 + DIA);
+  const ys = vis.flatMap((p) => [p.v, p.prom]).concat([metaEn(x0), metaEn(x1)].filter((v) => v >= o.pesoObjetivo - 0.5 && v <= o.pesoInicial + 2));
+  if (!ys.length) ys.push(o.pesoInicial, o.pesoObjetivo);
+  let yMin = Math.min(...ys), yMax = Math.max(...ys);
+  const pad = Math.max(0.4, (yMax - yMin) * 0.12); yMin -= pad; yMax += pad;
+  const rangoY = yMax - yMin, paso = rangoY > 12 ? 2 : rangoY > 5 ? 1 : 0.5;
+  const X = (t) => ml + ((t - x0) / (x1 - x0)) * pw;
+  const Y = (v) => mt + ((yMax - v) / (yMax - yMin)) * ph;
+  let g = `<defs><clipPath id="g-clip"><rect x="${ml}" y="${mt - 2}" width="${pw}" height="${ph + 4}"/></clipPath></defs>`;
   for (let v = Math.ceil(yMin / paso) * paso; v <= yMax; v += paso) {
-    g += `<line class="grid" x1="${ml}" x2="${W - mr}" y1="${y(v)}" y2="${y(v)}"/><text class="eje" x="${ml - 6}" y="${y(v) + 3}" text-anchor="end">${v}</text>`;
+    g += `<line class="grid" x1="${ml}" x2="${W - mr}" y1="${Y(v)}" y2="${Y(v)}"/><text class="eje" x="${ml - 5}" y="${Y(v) + 3}" text-anchor="end">${(Math.round(v * 10) / 10).toLocaleString("es-AR")}</text>`;
   }
-  const meses = [];
-  for (let d = new Date(deIso(o.inicio).getFullYear(), deIso(o.inicio).getMonth() + 1, 1); d.getTime() <= t1; d = new Date(d.getFullYear(), d.getMonth() + 1, 1)) meses.push(d);
-  for (const d of meses) g += `<text class="eje" x="${x(d.getTime())}" y="${H - 6}" text-anchor="middle">${d.toLocaleDateString("es-AR", { month: "short" })}</text>`;
-  g += `<path class="meta" d="M${x(t0)},${y(o.pesoInicial)} L${x(t1)},${y(o.pesoObjetivo)}"/>`;
-  const pts = pesos.map(([f, v]) => [x(deIso(f).getTime()), y(v), f, v]);
-  g += `<path class="serie" d="${pts.map((p, i) => `${i ? "L" : "M"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ")}"/>`;
-  g += pts.map((p) => `<circle class="pt" cx="${p[0]}" cy="${p[1]}" r="4"/>`).join("");
-  g += pts.map((p) => `<circle class="hit" cx="${p[0]}" cy="${p[1]}" r="14" data-t="${deIso(p[2]).toLocaleDateString("es-AR", { day: "numeric", month: "short" })}: ${n1(p[3])} kg"/>`).join("");
-  cont.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Evolución del peso">${g}</svg>
-    <div class="ref"><span><i></i>Tu peso</span><span><i class="m"></i>Ritmo para llegar a ${n1(o.pesoObjetivo)} kg</span></div>`;
-  const tip = document.getElementById("tooltip");
-  cont.querySelectorAll(".hit").forEach((c) => {
-    const mostrar = () => { const r = c.getBoundingClientRect(); tip.textContent = c.dataset.t; tip.style.left = r.left + r.width / 2 + "px"; tip.style.top = r.top + "px"; tip.hidden = false; };
-    c.addEventListener("mouseenter", mostrar); c.addEventListener("click", mostrar);
-    c.addEventListener("mouseleave", () => (tip.hidden = true));
+  // eje X adaptativo
+  const dias = (x1 - x0) / DIA;
+  let d = new Date(x0); d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1);
+  const etiquetas = [];
+  if (dias <= 21) {
+    const salto = dias <= 10 ? 1 : 2;
+    for (; d.getTime() <= x1; d = sumarDias(d, 1)) if (Math.round((d - deIso(o.inicio)) / DIA) % salto === 0) etiquetas.push([d.getTime(), `${d.getDate()}/${d.getMonth() + 1}`]);
+  } else if (dias <= 100) {
+    for (; d.getTime() <= x1; d = sumarDias(d, 1)) if (d.getDay() === 1) etiquetas.push([d.getTime(), d.toLocaleDateString("es-AR", { day: "numeric", month: "short" })]);
+  } else {
+    for (d = new Date(d.getFullYear(), d.getMonth() + 1, 1); d.getTime() <= x1; d = new Date(d.getFullYear(), d.getMonth() + 1, 1)) etiquetas.push([d.getTime(), d.toLocaleDateString("es-AR", { month: "short" })]);
+  }
+  for (const [t, txt] of etiquetas.filter(([t]) => X(t) > ml + 10 && X(t) < W - mr - 14)) {
+    g += `<line class="grid suave" x1="${X(t)}" x2="${X(t)}" y1="${mt}" y2="${H - mb}"/><text class="eje" x="${X(t)}" y="${H - 8}" text-anchor="middle">${txt}</text>`;
+  }
+  let c = "";
+  // hoy
+  if (hoy.getTime() >= x0 && hoy.getTime() <= x1) c += `<line class="hoy-l" x1="${X(hoy.getTime())}" x2="${X(hoy.getTime())}" y1="${mt}" y2="${H - mb}"/><text class="eje hoy-t" x="${X(hoy.getTime()) + 3}" y="${mt + 9}">hoy</text>`;
+  // meta y ritmo
+  const ta = deIso(o.inicio).getTime(), tb = deIso(o.fechaObjetivo).getTime();
+  c += `<path class="meta" d="M${X(ta)},${Y(o.pesoInicial)} L${X(tb)},${Y(o.pesoObjetivo)}"/>`;
+  if (o.pesoObjetivo >= yMin && o.pesoObjetivo <= yMax) c += `<line class="meta fina" x1="${ml}" x2="${W - mr}" y1="${Y(o.pesoObjetivo)}" y2="${Y(o.pesoObjetivo)}"/><text class="eje" x="${W - mr - 2}" y="${Y(o.pesoObjetivo) - 4}" text-anchor="end">meta ${n1(o.pesoObjetivo)}</text>`;
+  // promedio 7 días
+  if (vis.length > 1) c += `<path class="serie" d="${vis.map((p, i) => `${i ? "L" : "M"}${X(p.t).toFixed(1)},${Y(p.prom).toFixed(1)}`).join(" ")}"/>`;
+  // pesos del día
+  c += vis.map((p) => `<circle class="pt-dia" cx="${X(p.t).toFixed(1)}" cy="${Y(p.v).toFixed(1)}" r="${dias > 60 ? 3 : 4.5}"/>`).join("");
+  // marca
+  const m = marcaPeso != null ? pts.find((p) => p.t === marcaPeso) : null;
+  if (m && m.t >= x0 && m.t <= x1) {
+    c += `<line class="cruz" x1="${X(m.t)}" x2="${X(m.t)}" y1="${mt}" y2="${H - mb}"/><circle class="pt-sel" cx="${X(m.t)}" cy="${Y(m.v)}" r="6"/><circle class="pt-prom" cx="${X(m.t)}" cy="${Y(m.prom)}" r="4"/>`;
+  }
+  g += `<g clip-path="url(#g-clip)">${c}</g>`;
+  let svg = G.el.querySelector("svg");
+  if (!svg) { svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); G.el.prepend(svg); }
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("width", W); svg.setAttribute("height", H);
+  svg.setAttribute("role", "img"); svg.setAttribute("aria-label", "Evolución del peso");
+  svg.innerHTML = g;
+  // tooltip
+  const tip = document.getElementById("g-tip");
+  if (m && m.t >= x0 && m.t <= x1) {
+    tip.innerHTML = `<b>${new Date(m.t).toLocaleDateString("es-AR", { weekday: "short", day: "numeric", month: "short" })}</b><br>${n1(m.v)} kg · prom. 7 d ${n1(m.prom)}<br><span>Ritmo meta: ${n1(metaEn(m.t))}</span>`;
+    tip.hidden = false;
+    const x = X(m.t);
+    tip.style.left = Math.min(Math.max(x, 70), W - 70) + "px";
+    const yTop = Y(Math.max(m.v, m.prom));
+    tip.classList.toggle("abajo", yTop < 72);
+    tip.style.top = (yTop < 72 ? Y(Math.min(m.v, m.prom)) + 10 : yTop - 8) + "px";
+  } else tip.hidden = true;
+  // estadísticas del tramo visible
+  const st = document.getElementById("g-stats");
+  const dentro = pts.filter((p) => p.t >= x0 && p.t <= x1);
+  if (!pts.length) { st.innerHTML = `<p class="vacio">Cargá tu peso en ayunas para ver la evolución.</p>`; return; }
+  if (!dentro.length) { st.innerHTML = `<p class="sutil">No hay pesos cargados en este tramo.</p>`; return; }
+  const vals = dentro.map((p) => p.v), cambio = dentro[dentro.length - 1].prom - dentro[0].prom;
+  let ritmo = null;
+  const span = (dentro[dentro.length - 1].t - dentro[0].t) / DIA;
+  if (dentro.length >= 4 && span >= 6) {
+    const mx = dentro.reduce((a, p) => a + p.t, 0) / dentro.length, my = vals.reduce((a, v) => a + v, 0) / vals.length;
+    const num = dentro.reduce((a, p) => a + (p.t - mx) * (p.v - my), 0), den = dentro.reduce((a, p) => a + (p.t - mx) ** 2, 0);
+    ritmo = den ? (num / den) * 7 * DIA : null;
+  }
+  const signo = (v) => (v > 0 ? "+" : v < 0 ? "−" : "") + n1(Math.abs(v));
+  st.innerHTML = `
+    <div class="g-st"><b>${signo(cambio)}</b><span>kg en el tramo</span></div>
+    <div class="g-st"><b>${ritmo != null ? signo(ritmo) : "–"}</b><span>kg/semana</span></div>
+    <div class="g-st"><b>${n1(Math.min(...vals))}</b><span>mínimo</span></div>
+    <div class="g-st"><b>${n1(Math.max(...vals))}</b><span>máximo</span></div>`;
+}
+
+function gestosPeso(el) {
+  const ptrs = new Map();
+  let ini = null, movio = false;
+  const tAx = (clientX) => {
+    const G = geomPeso(), r = el.getBoundingClientRect(), pw = G.W - G.ml - G.mr;
+    const fx = Math.min(Math.max((clientX - r.left - G.ml) / pw, 0), 1);
+    return { fx, t: vistaPeso.x0 + fx * (vistaPeso.x1 - vistaPeso.x0), pw };
+  };
+  let pendiente = false;
+  const redibujar = () => { if (pendiente) return; pendiente = true; requestAnimationFrame(() => { pendiente = false; dibujarPeso(); }); };
+  const marcarCerca = (clientX) => {
+    const pts = datosPeso(); if (!pts.length) return;
+    const { t } = tAx(clientX);
+    const cerca = pts.reduce((a, p) => (Math.abs(p.t - t) < Math.abs(a.t - t) ? p : a));
+    const G = geomPeso(), pxPorMs = (G.W - G.ml - G.mr) / (vistaPeso.x1 - vistaPeso.x0);
+    marcaPeso = Math.abs(cerca.t - t) * pxPorMs < 40 ? cerca.t : null;
+    redibujar();
+  };
+  const zoomEn = (clientX, factor) => {
+    const { fx, t } = tAx(clientX), span = (vistaPeso.x1 - vistaPeso.x0) * factor;
+    vistaPeso = ajustarVista({ x0: t - fx * span, x1: t - fx * span + span });
+    document.querySelectorAll(".g-r").forEach((x) => x.classList.remove("sel"));
+    redibujar();
+  };
+  el.addEventListener("wheel", (e) => { e.preventDefault(); zoomEn(e.clientX, e.deltaY > 0 ? 1.15 : 1 / 1.15); }, { passive: false });
+  el.addEventListener("pointerdown", (e) => {
+    el.setPointerCapture(e.pointerId);
+    ptrs.set(e.pointerId, e.clientX);
+    movio = false;
+    if (ptrs.size === 1) ini = { tipo: "mover", x: e.clientX, v: { ...vistaPeso } };
+    if (ptrs.size === 2) {
+      const [a, b] = [...ptrs.values()];
+      ini = { tipo: "pellizco", dist: Math.max(Math.abs(a - b), 10), medio: (a + b) / 2, v: { ...vistaPeso } };
+    }
   });
+  el.addEventListener("pointermove", (e) => {
+    if (!ptrs.has(e.pointerId)) { if (e.pointerType === "mouse") marcarCerca(e.clientX); return; }
+    ptrs.set(e.pointerId, e.clientX);
+    if (!ini) return;
+    const G = geomPeso(), pw = G.W - G.ml - G.mr;
+    if (ini.tipo === "pellizco" && ptrs.size === 2) {
+      const [a, b] = [...ptrs.values()], dist = Math.max(Math.abs(a - b), 10);
+      const span = (ini.v.x1 - ini.v.x0) * (ini.dist / dist);
+      const r = el.getBoundingClientRect(), fx = Math.min(Math.max((ini.medio - r.left - G.ml) / pw, 0), 1);
+      const tMedio = ini.v.x0 + fx * (ini.v.x1 - ini.v.x0);
+      vistaPeso = ajustarVista({ x0: tMedio - fx * span, x1: tMedio - fx * span + span });
+      movio = true;
+      document.querySelectorAll(".g-r").forEach((x) => x.classList.remove("sel"));
+      redibujar();
+    } else if (ini.tipo === "mover") {
+      const dx = e.clientX - ini.x;
+      if (Math.abs(dx) > 4) movio = true;
+      if (movio) {
+        const corr = (-dx / pw) * (ini.v.x1 - ini.v.x0);
+        vistaPeso = ajustarVista({ x0: ini.v.x0 + corr, x1: ini.v.x1 + corr });
+        document.querySelectorAll(".g-r").forEach((x) => x.classList.remove("sel"));
+        redibujar();
+      }
+    }
+  });
+  const fin = (e) => {
+    const eraMover = ini && ini.tipo === "mover";
+    ptrs.delete(e.pointerId);
+    if (eraMover && !movio) marcarCerca(e.clientX);
+    if (ptrs.size === 1) { const [x] = [...ptrs.values()]; ini = { tipo: "mover", x, v: { ...vistaPeso } }; movio = true; }
+    else if (!ptrs.size) ini = null;
+  };
+  el.addEventListener("pointerup", fin);
+  el.addEventListener("pointercancel", fin);
+  el.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse" && !ptrs.size) { marcaPeso = null; redibujar(); } });
+  el.addEventListener("dblclick", () => { vistaPeso = rangoPeso(30); redibujar(); });
 }
 
 const MEDIDAS = [["cintura", "Cintura"], ["panza", "Panza (ombligo)"], ["cadera", "Cadera"]];
