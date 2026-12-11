@@ -37,7 +37,8 @@
    "cena": true
   },
   "2026-12-11": {
-   "almuerzo": true
+   "almuerzo": true,
+   "merienda": true
   }
  },
  "tipo": {},
@@ -130,6 +131,11 @@
     "texto": "Plato de lo que sobró del salteado de soja con lentejas + papa hervida, tomate, espinaca hervida y 1 huevo",
     "kcal": 440,
     "p": 30
+   },
+   "merienda": {
+    "texto": "Batido: 30 g whey de chocolate + ~300 ml de leche",
+    "kcal": 300,
+    "p": 33
    }
   }
  },
