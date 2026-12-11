@@ -32,7 +32,8 @@
       "cena": true
     },
     "2026-12-10": {
-      "desayuno": true
+      "desayuno": true,
+      "cena": true
     }
   },
   "tipo": {},
@@ -105,6 +106,11 @@
         "texto": "Avena cocida en leche con soja en polvo y banana",
         "kcal": 570,
         "p": 38
+      },
+      "cena": {
+        "texto": "3 platos de salteado de soja (80 g), lentejas, tomate, zanahoria, cebolla y 2 huevos (3/4 del bowl)",
+        "kcal": 640,
+        "p": 57
       }
     }
   },
