@@ -21,5 +21,6 @@
   "tomate":   { "nombre": "Tomate",             "kcal": 18,  "p": 0.9,  "c": 3.9,  "g": 0.2,  "f": 1.2 },
   "lechuga":  { "nombre": "Lechuga",            "kcal": 15,  "p": 1.4,  "c": 2.9,  "g": 0.2,  "f": 1.3 },
   "morron":   { "nombre": "Morrón",             "kcal": 26,  "p": 1.0,  "c": 6.0,  "g": 0.3,  "f": 2.1 },
-  "zanahoria":{ "nombre": "Zanahoria",          "kcal": 41,  "p": 0.9,  "c": 9.6,  "g": 0.2,  "f": 2.8 }
+  "zanahoria":{ "nombre": "Zanahoria",          "kcal": 41,  "p": 0.9,  "c": 9.6,  "g": 0.2,  "f": 2.8 },
+  "whey":     { "nombre": "Whey de chocolate",  "kcal": 392, "p": 76.0, "c": 4.6,  "g": 7.7,  "f": 0.0 }
 }

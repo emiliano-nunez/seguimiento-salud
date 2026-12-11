@@ -968,5 +968,25 @@
         "g": 7
       }
     ]
+  },
+  "batido-whey": {
+    "nombre": "Batido de whey con leche y una fruta",
+    "etiqueta": "Batido",
+    "video": "https://www.youtube.com/results?search_query=batido+de+proteina+whey+con+leche+shaker",
+    "preparacion": "Poné la leche fría en el shaker, sumá 1 scoop (30 g) de whey y batí 20 segundos. Acompañalo con una fruta. Si lo llevás al trabajo y no tenés heladera, llevá el polvo seco y mezclalo con agua en el momento (baja a ~120 kcal y 23 g de proteína sin la leche).",
+    "ingredientes": [
+      {
+        "alimento": "leche",
+        "g": 300
+      },
+      {
+        "alimento": "whey",
+        "g": 30
+      },
+      {
+        "alimento": "manzana",
+        "u": 1
+      }
+    ]
   }
 }

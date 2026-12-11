@@ -45,7 +45,7 @@
       "menu": {
         "desayuno": "panqueque-entreno",
         "almuerzo": "wok-arroz-soja",
-        "merienda": "tortilla-papa-ricota",
+        "merienda": "batido-whey",
         "cena": "guiso-lentejas"
       }
     },
@@ -54,7 +54,7 @@
       "menu": {
         "desayuno": "avena-revuelto-entreno",
         "almuerzo": "hamburguesas-soja",
-        "merienda": "pure-ricota-huevos",
+        "merienda": "batido-whey",
         "cena": "ensalada-tibia-lentejas"
       }
     },
@@ -64,7 +64,7 @@
       "menu": {
         "desayuno": "panqueque-descanso",
         "almuerzo": "salteado-soja",
-        "merienda": "revuelto-ricota-manzana",
+        "merienda": "batido-whey",
         "cena": "medallones-lentejas"
       },
       "video": "https://www.youtube.com/watch?v=BQ_aj2NztD0"
@@ -74,7 +74,7 @@
       "menu": {
         "desayuno": "panqueque-entreno",
         "almuerzo": "arroz-primavera",
-        "merienda": "papa-rellena-ricota",
+        "merienda": "batido-whey",
         "cena": "cazuela-lentejas"
       }
     },
@@ -83,7 +83,7 @@
       "menu": {
         "desayuno": "avena-revuelto-entreno",
         "almuerzo": "albondigas-soja",
-        "merienda": "ensalada-rusa-fit",
+        "merienda": "batido-whey",
         "cena": "wok-lentejas"
       }
     },
@@ -92,7 +92,7 @@
       "menu": {
         "desayuno": "panqueque-entreno",
         "almuerzo": "pastel-papa-entreno",
-        "merienda": "panqueque-ricota-entreno",
+        "merienda": "batido-whey",
         "cena": "ensalada-fria-lentejas"
       },
       "alternativa": {
@@ -100,7 +100,7 @@
         "menu": {
           "desayuno": "panqueque-descanso",
           "almuerzo": "pastel-papa-descanso",
-          "merienda": "panqueque-ricota-descanso",
+          "merienda": "batido-whey",
           "cena": "ensalada-fria-lentejas"
         }
       }
