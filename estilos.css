@@ -127,7 +127,7 @@ main { max-width: 640px; margin: 0 auto; padding: 0 12px 32px; display: grid; ga
 .badge.descanso { background: var(--descanso-soft); color: var(--descanso); }
 .toggle { font-size: 12px; color: var(--muted); background: none; border: 0; text-decoration: underline; cursor: pointer; padding: 4px 0 0; }
 .nota { background: var(--soft); border-radius: 10px; padding: 8px 10px; font-size: 13px; margin-bottom: 10px; }
-.totales { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 12px; }
+.totales { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 12px; }
 .tot { text-align: center; background: var(--soft); border-radius: 10px; padding: 8px 2px; }
 .tot b { display: block; font-variant-numeric: tabular-nums; }
 .tot span { font-size: 11px; color: var(--muted); }
@@ -262,3 +262,9 @@ details[open] summary { color: var(--ink); }
 .silueta .m-val { fill: var(--serie); font-variant-numeric: tabular-nums; }
 .silueta .m-donde { font-size: 10.5px; fill: var(--muted); }
 .silueta .medida { cursor: pointer; }
+.comida.vacia .comida-cab .op { flex: none; }
+.comida .check:empty { border-style: dashed; }
+.sutil-nom { color: var(--muted); font-weight: 400; }
+.comida.extra { border-style: dashed; }
+.extra-cab { padding: 10px 12px; }
+.comida.hecha .check { display: grid; place-items: center; }

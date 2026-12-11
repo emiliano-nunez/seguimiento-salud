@@ -71,10 +71,9 @@ function libreDe(fecha, slot) { const l = ((reg.libre || {})[iso(fecha)] || {})[
 function totalesDia(fecha) {
   const p = planDe(fecha);
   const t = { kcal: 0, p: 0, c: 0, g: 0, f: 0 };
-  for (const c of S.comidas) {
-    const l = libreDe(fecha, c.id);
-    const m = l ? { kcal: +l.kcal || 0, p: +l.p || 0, c: 0, g: 0, f: 0 } : macrosReceta(recetaDe(fecha, c.id));
-    for (const k in t) t[k] += m[k];
+  for (const id of [...S.comidas.map((c) => c.id), "extra"]) {
+    const l = libreDe(fecha, id);
+    if (l) { t.kcal += +l.kcal || 0; t.p += +l.p || 0; }
   }
   return t;
 }
@@ -144,7 +143,7 @@ function renderSemana() {
     html += `<button class="sd ${mismaFecha(d, sel) ? "sel" : ""}" data-f="${iso(d)}">
       <span class="d">${CORTO[d.getDay()]}</span><span class="n">${d.getDate()}</span>
       <span class="t ${p.tipo}">${p.tipo === "entreno" ? "Entreno" : "Desc."}</span>
-      <span class="k">${n0(t.kcal)}</span>
+      <span class="k">${t.kcal ? n0(t.kcal) : "–"}</span>
       <span class="k">${reg.pasos[iso(d)] != null ? (reg.pasos[iso(d)] / 1000).toLocaleString("es-AR", { maximumFractionDigits: 1 }) + "k 👣" : "&nbsp;"}</span>
       <span class="cumpl">${S.comidas.map((c) => `<i class="${hechosDe(d)[c.id] ? "si" : ""}"></i>`).join("")}</span></button>`;
   }
@@ -195,11 +194,8 @@ function renderDia() {
     </div>
     ${p.nota ? `<div class="nota">${esc(p.nota)}${p.video ? ` <a class="yt-mini" href="${esc(p.video)}" target="_blank" rel="noopener">▶ Cómo hacer ricota</a>` : ""}</div>` : ""}
     <div class="totales">
-      <div class="tot"><b>${n0(t.kcal)}</b><span>kcal${meta.kcal ? ` / ${n0(meta.kcal)}` : ""}</span></div>
+      <div class="tot"><b>${n0(t.kcal)}</b><span>kcal comidas${meta.kcal ? ` / ${n0(meta.kcal)}` : ""}</span></div>
       <div class="tot"><b>${n0(t.p)}</b><span>prot${meta.p ? ` / ${meta.p}` : " g"}</span></div>
-      <div class="tot"><b>${n0(t.c)}</b><span>carb. g</span></div>
-      <div class="tot"><b>${n0(t.g)}</b><span>grasas g</span></div>
-      <div class="tot"><b>${n0(t.f)}</b><span>fibra g</span></div>
     </div>
     <div class="peso-dia">
       <label for="peso">Peso en ayunas</label>
@@ -221,64 +217,63 @@ function renderDia() {
         <button class="btn agua-btn" data-ml="500">+ Botella <span class="sutil">500</span></button>
       </div>
     </div>`;
-  for (const c of S.comidas) {
-    const base = p.menu[c.id], id = recetaDe(sel, c.id), r = R[id], ops = opcionesDe(base), lb = libreDe(sel, c.id);
+  const slots = [...S.comidas, { id: "extra", nombre: "Extras", extra: true }];
+  for (const c of slots) {
+    const lb = libreDe(sel, c.id), idea = c.extra ? null : R[recetaDe(sel, c.id)];
+    const ideaHtml = idea ? `<details><summary>Idea del plan: ${esc(idea.nombre)}</summary>
+          <div class="detalle"><table>${idea.ingredientes.map((ing) => {
+            const a = A[ing.alimento];
+            return `<tr><td>${a ? esc(a.nombre) : esc(ing.alimento)}</td><td class="r">${fmtCantidad(ing)}</td></tr>`;
+          }).join("")}</table><p>${esc(idea.preparacion || "")}</p>${linkVideo(idea)}</div>
+        </details>` : "";
     if (lb) {
       html += `
-      <div class="comida libre ${h[c.id] ? "hecha" : ""}">
+      <div class="comida hecha">
         <div class="comida-cab">
-          <button class="check" data-c="${c.id}" aria-pressed="${!!h[c.id]}" aria-label="Marcar ${c.nombre} como hecha">${h[c.id] ? "✓" : ""}</button>
+          <span class="check" aria-hidden="true">✓</span>
           <div class="comida-info">
-            <div class="slot">${esc(c.nombre)} · fuera del plan</div>
+            <div class="slot">${esc(c.nombre)}</div>
             <div class="nom">${esc(lb.texto)}</div>
             <div class="mac">~${n0(+lb.kcal || 0)} kcal · ~${n0(+lb.p || 0)} g prot</div>
           </div>
         </div>
-        <div class="opciones"><button class="op libre-editar" data-c="${c.id}">✎ Editar</button><button class="op libre-quitar" data-c="${c.id}">Volver al plan: ${esc(r ? r.etiqueta || r.nombre : "")}</button></div>
+        <div class="opciones"><button class="op libre-editar" data-c="${c.id}">✎ Editar</button><button class="op libre-quitar" data-c="${c.id}">Borrar</button></div>
         ${formLibre(c, lb)}
+        ${ideaHtml}
       </div>`;
-      continue;
-    }
-    if (!r) { html += `<div class="comida"><div class="comida-cab"><span class="error">Falta la receta "${esc(id)}"</span></div></div>`; continue; }
-    const m = macrosReceta(id);
-    const filas = r.ingredientes.map((ing) => {
-      const a = A[ing.alimento];
-      const k = a ? (a.kcal * gramos(ing)) / 100 : 0;
-      return `<tr><td>${a ? esc(a.nombre) : `<span class="error">${esc(ing.alimento)}?</span>`}</td><td class="r">${fmtCantidad(ing)}</td><td class="r">${n0(k)} kcal</td></tr>`;
-    }).join("");
-    html += `
-      <div class="comida ${h[c.id] ? "hecha" : ""}">
+    } else if (c.extra) {
+      html += `
+      <div class="comida extra">
+        <div class="opciones extra-cab"><button class="op libre-editar" data-c="extra">+ Extras (fruta, snack, algo suelto)</button></div>
+        ${formLibre(c, null)}
+      </div>`;
+    } else {
+      html += `
+      <div class="comida vacia">
         <div class="comida-cab">
-          <button class="check" data-c="${c.id}" aria-pressed="${!!h[c.id]}" aria-label="Marcar ${c.nombre} como hecha">${h[c.id] ? "✓" : ""}</button>
+          <span class="check" aria-hidden="true"></span>
           <div class="comida-info">
             <div class="slot">${esc(c.nombre)}</div>
-            <div class="nom">${esc(r.nombre)}</div>
-            <div class="mac">${n0(m.kcal)} kcal · ${n0(m.p)} g prot · ${n0(m.c)} g carb · ${n0(m.g)} g grasa</div>
+            <div class="nom sutil-nom">Sin cargar</div>
           </div>
+          <button class="op libre-editar" data-c="${c.id}">+ Cargar</button>
         </div>
-        ${ops.length > 1 ? `<div class="opciones" role="group" aria-label="Qué hiciste en ${esc(c.nombre)}">${ops.map((o) => `<button class="op ${o === id ? "sel" : ""}" data-c="${c.id}" data-r="${o}" aria-pressed="${o === id}">${esc(R[o].etiqueta || R[o].nombre)}</button>`).join("")}</div>` : ""}
-        <div class="opciones"><button class="op libre-editar" data-c="${c.id}">✎ Comí otra cosa</button></div>
         ${formLibre(c, null)}
-        <details><summary>Ver ingredientes y preparación</summary>
-          <div class="detalle"><table>${filas}</table><p>${esc(r.preparacion || "")}</p>${linkVideo(r)}</div>
-        </details>
+        ${ideaHtml}
       </div>`;
+    }
   }
   const el = document.getElementById("dia");
   el.innerHTML = html;
 
-  el.querySelectorAll(".check").forEach((b) => b.addEventListener("click", () => {
-    const hs = (reg.hechos[f] = reg.hechos[f] || {});
-    hs[b.dataset.c] = !hs[b.dataset.c];
-    guardarRegistro(); renderCalendario(); renderSemana(); renderDia();
-  }));
   el.querySelectorAll(".libre-editar").forEach((b) => b.addEventListener("click", () => {
     const fm = el.querySelector(`.libre-form[data-c="${b.dataset.c}"]`); fm.hidden = !fm.hidden;
     if (!fm.hidden) fm.querySelector("input").focus();
   }));
   el.querySelectorAll(".libre-quitar").forEach((b) => b.addEventListener("click", () => {
     (reg.libre[f] = reg.libre[f] || {})[b.dataset.c] = null;
-    guardarRegistro(); renderSemana(); renderDia();
+    (reg.hechos[f] = reg.hechos[f] || {})[b.dataset.c] = false;
+    guardarRegistro(); renderCalendario(); renderSemana(); renderDia();
   }));
   el.querySelectorAll(".libre-form").forEach((fm) => fm.addEventListener("submit", (ev) => {
     ev.preventDefault();
@@ -286,13 +281,8 @@ function renderDia() {
     if (!texto) return;
     const num = (x) => { const v = parseFloat(String(x || "").replace(",", ".")); return v >= 0 ? Math.round(v) : 0; };
     (reg.libre[f] = reg.libre[f] || {})[fm.dataset.c] = { texto, kcal: num(d.get("kcal")), p: num(d.get("p")) };
-    (reg.hechos[f] = reg.hechos[f] || {})[fm.dataset.c] = true;
+    if (fm.dataset.c !== "extra") (reg.hechos[f] = reg.hechos[f] || {})[fm.dataset.c] = true;
     guardarRegistro(); renderCalendario(); renderSemana(); renderDia();
-  }));
-  el.querySelectorAll(".op:not(.libre-editar):not(.libre-quitar)").forEach((b) => b.addEventListener("click", () => {
-    const es = (reg.eleccion[f] = reg.eleccion[f] || {});
-    es[b.dataset.c] = b.dataset.r === planDe(sel).menu[b.dataset.c] ? null : b.dataset.r;
-    guardarRegistro(); renderSemana(); renderDia();
   }));
   const tb = document.getElementById("cambiar-tipo");
   if (tb) tb.addEventListener("click", () => {
@@ -467,7 +457,7 @@ function elegir(d) {
 /* ---------- hablar con Claude ---------- */
 function resumenParaClaude() {
   const f = iso(sel), p = planDe(sel), h = hechosDe(sel);
-  const comidas = S.comidas.map((c) => `${c.nombre}: ${libreDe(sel, c.id) ? "fuera del plan: " + libreDe(sel, c.id).texto : R[recetaDe(sel, c.id)]?.nombre || p.menu[c.id]} (${h[c.id] ? "hecha" : "pendiente"})`).join("; ");
+  const comidas = [...S.comidas, { id: "extra", nombre: "Extras" }].map((c) => { const l = libreDe(sel, c.id); return l ? `${c.nombre}: ${l.texto} (~${l.kcal} kcal, ~${l.p} g prot)` : c.id === "extra" ? "" : `${c.nombre}: sin cargar`; }).filter(Boolean).join("; ");
   const desde = iso(sumarDias(hoy, -13));
   const pesos = pesosOrdenados().filter(([d]) => d >= desde).map(([d, v]) => `${d.slice(8)}/${d.slice(5, 7)}: ${n1(v)}`).join(", ");
   const semana = [...Array(7)].map((_, i) => sumarDias(lunesDe(hoy), i)).filter((d) => d <= hoy)
@@ -535,7 +525,7 @@ function renderNota() {
   const esperadas = S.comidas.filter((c) => min >= aMin(horaComida(c.id, hoy.getDay()))).length;
   const racha = rachaCompleta();
   let l1;
-  if (vencidas.length) l1 = `⏰ Te falta marcar ${vencidas.length > 1 ? vencidas.slice(0, -1).join(", ") + " y " + vencidas.at(-1) : vencidas[0]}`;
+  if (vencidas.length) l1 = `⏰ Falta cargar ${vencidas.length > 1 ? vencidas.slice(0, -1).join(", ") + " y " + vencidas.at(-1) : vencidas[0]}`;
   else if (reg.pesos[f] == null && min < 13 * 60) l1 = "⚖️ Falta tu peso de hoy";
   else if (cantHechos(hoy) === S.comidas.length) l1 = racha > 1 ? `🔥 ${racha} días completos seguidos` : "✅ Día completo, ¡bien!";
   else if (esperadas > 0) l1 = racha > 1 ? `💪 Al día · racha de ${racha} días` : "💪 Vas al día con las comidas";

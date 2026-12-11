@@ -1,5 +1,5 @@
 {
-  "_ayuda": "Avisos que manda GitHub Actions al celu. hora en horario de Argentina (24 h). dias: 0=domingo … 6=sábado. En titulo/texto se pueden usar {desayuno}, {almuerzo}, {merienda}, {cena}, {tipo}, {comidas} (hechas/total) {pasos} y {agua} (litros).",
+  "_ayuda": "Avisos que manda GitHub Actions al celu. hora en horario de Argentina (24 h). dias: 0=domingo … 6=sábado. En titulo/texto se pueden usar {desayuno}, {almuerzo}, {merienda}, {cena}, {tipo}, {comidas} (hechas/total) {pasos}, {agua} (litros), {kcal} y {prot} (lo cargado ese día).",
   "zonaHoraria": "America/Argentina/Buenos_Aires",
   "vapidPublica": "BBILlO0aRpT1hoh9kk2_FYHxOasrfcsl3yeV-vq7nnRg1yX3R2QhGPR1Qjf-Fy-CpKWK87xE2FTvjAUjtkzNreM",
   "avisos": [
@@ -29,7 +29,7 @@
         6
       ],
       "titulo": "🍳 Desayuno",
-      "texto": "{desayuno}. Comelo completo, aunque no tengas hambre."
+      "texto": "Comé algo con proteína y contame qué fue (o cargalo en la app)."
     },
     {
       "id": "almuerzo",
@@ -43,7 +43,7 @@
         6
       ],
       "titulo": "🍽️ Almuerzo",
-      "texto": "{almuerzo}"
+      "texto": "Proteína primero. Después contame qué comiste."
     },
     {
       "id": "tupper",
@@ -57,7 +57,7 @@
         6
       ],
       "titulo": "🥡 Llevá la merienda",
-      "texto": "{merienda}"
+      "texto": "Whey en el shaker, un tupper o frutos secos. Que no te agarre el kiosco con hambre."
     },
     {
       "id": "merienda",
@@ -71,7 +71,7 @@
         6
       ],
       "titulo": "🥪 Merienda",
-      "texto": "{merienda}"
+      "texto": "Hora de merendar. Contame qué comiste."
     },
     {
       "id": "cena",
@@ -85,7 +85,7 @@
         6
       ],
       "titulo": "🥗 Hora de cocinar la cena",
-      "texto": "{cena}"
+      "texto": "Proteína primero (soja, huevos, lentejas). Después contame qué comiste."
     },
     {
       "id": "cierre",
@@ -99,7 +99,7 @@
         6
       ],
       "titulo": "✅ Cierre del día",
-      "texto": "Comidas {comidas} · {pasos} pasos · {agua} L de agua. Cargá lo que falte."
+      "texto": "Hoy: ~{kcal} kcal · {prot} g de proteína · {pasos} pasos · {agua} L de agua. Cargá lo que falte."
     },
     {
       "id": "mealprep-mie",
@@ -126,7 +126,7 @@
         0
       ],
       "titulo": "🍳 Desayuno",
-      "texto": "{desayuno}"
+      "texto": "Comé algo con proteína y contame qué fue (o cargalo en la app)."
     },
     {
       "id": "almuerzo-dom",
@@ -135,7 +135,7 @@
         0
       ],
       "titulo": "🍽️ Almuerzo",
-      "texto": "{almuerzo}"
+      "texto": "Proteína primero. Después contame qué comiste."
     },
     {
       "id": "merienda-dom",
@@ -144,7 +144,7 @@
         0
       ],
       "titulo": "🥪 Merienda",
-      "texto": "{merienda}"
+      "texto": "Hora de merendar. Contame qué comiste."
     },
     {
       "id": "mealprep-dom",
@@ -162,7 +162,7 @@
         0
       ],
       "titulo": "🥗 Cena",
-      "texto": "{cena}"
+      "texto": "Proteína primero. Después contame qué comiste."
     },
     {
       "id": "cierre-dom",
@@ -171,7 +171,7 @@
         0
       ],
       "titulo": "✅ Cierre del día",
-      "texto": "Comidas {comidas} · {pasos} pasos · {agua} L de agua. Cargá lo que falte."
+      "texto": "Hoy: ~{kcal} kcal · {prot} g de proteína · {pasos} pasos · {agua} L de agua. Cargá lo que falte."
     }
   ]
 }
