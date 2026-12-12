@@ -41,6 +41,9 @@
    "almuerzo": true,
    "merienda": true,
    "cena": true
+  },
+  "2026-12-12": {
+   "almuerzo": true
   }
  },
  "tipo": {},
@@ -149,6 +152,13 @@
     "texto": "1 lata de cerveza (473 ml)",
     "kcal": 200,
     "p": 2
+   }
+  },
+  "2026-12-12": {
+   "almuerzo": {
+    "texto": "Arroz con queso rallado, ensalada de lechuga y tomate, medio pan con media feta de paleta, media feta de queso y hummus",
+    "kcal": 575,
+    "p": 21
    }
   }
  },
