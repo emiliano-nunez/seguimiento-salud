@@ -292,3 +292,7 @@ details[open] summary { color: var(--ink); }
 .g-st b { display: block; font-variant-numeric: tabular-nums; }
 .g-st span { font-size: 11px; color: var(--muted); }
 .g-tip.abajo { transform: translate(-50%, 0); }
+
+.otra { margin: 0 12px 10px 48px; border-top: 1px solid var(--line); }
+.otra > summary { padding: 8px 0; font-size: 14px; }
+.otra .detalle { padding-left: 0; }

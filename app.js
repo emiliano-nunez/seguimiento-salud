@@ -161,6 +161,13 @@ function fmtCantidad(ing) {
   return `${n0(ing.g)} ${a.ml ? "ml" : "g"}`;
 }
 
+function detalleReceta(r, id) {
+  const m = macrosReceta(id);
+  return `<div class="detalle"><table>${r.ingredientes.map((ing) => {
+    const a = A[ing.alimento];
+    return `<tr><td>${a ? esc(a.nombre) : esc(ing.alimento)}</td><td class="r">${fmtCantidad(ing)}</td></tr>`;
+  }).join("")}</table><p class="sutil" style="margin:0 0 6px">Total ~${n0(m.kcal)} kcal · ~${n0(m.p)} g prot</p><p>${esc(r.preparacion || "")}</p>${linkVideo(r)}</div>`;
+}
 function linkVideo(r) {
   const url = r.video || `https://www.youtube.com/results?search_query=${encodeURIComponent(r.nombre + " receta")}`;
   const txt = r.video ? "Ver cómo se prepara" : "Buscar en YouTube";
@@ -220,11 +227,11 @@ function renderDia() {
   const slots = [...S.comidas, { id: "extra", nombre: "Extras", extra: true }];
   for (const c of slots) {
     const lb = libreDe(sel, c.id), idea = c.extra ? null : R[recetaDe(sel, c.id)];
+    const base = c.extra ? null : (planDe(sel).menu || {})[c.id];
+    const otras = base ? opcionesDe(base).filter((id) => R[id] !== idea) : [];
     const ideaHtml = idea ? `<details><summary>Idea del plan: ${esc(idea.nombre)}</summary>
-          <div class="detalle"><table>${idea.ingredientes.map((ing) => {
-            const a = A[ing.alimento];
-            return `<tr><td>${a ? esc(a.nombre) : esc(ing.alimento)}</td><td class="r">${fmtCantidad(ing)}</td></tr>`;
-          }).join("")}</table><p>${esc(idea.preparacion || "")}</p>${linkVideo(idea)}</div>
+          ${detalleReceta(idea, recetaDe(sel, c.id))}
+          ${otras.map((id) => `<details class="otra"><summary>Otra opción: ${esc(R[id].nombre)}</summary>${detalleReceta(R[id], id)}</details>`).join("")}
         </details>` : "";
     if (lb) {
       html += `
