@@ -1,164 +1,175 @@
 {
-  "pesos": {
-    "2026-12-03": 95.5,
-    "2026-12-04": 94,
-    "2026-12-05": 93.4,
-    "2026-12-06": 91.7,
-    "2026-12-07": 93,
-    "2026-12-08": 93.3,
-    "2026-12-09": 93.3,
-    "2026-12-10": 92.5,
-    "2026-12-11": 92.5,
-    "2026-12-12": 92.2
+ "pesos": {
+  "2026-12-03": 95.5,
+  "2026-12-04": 94,
+  "2026-12-05": 93.4,
+  "2026-12-06": 91.7,
+  "2026-12-07": 93,
+  "2026-12-08": 93.3,
+  "2026-12-09": 93.3,
+  "2026-12-10": 92.5,
+  "2026-12-11": 92.5,
+  "2026-12-12": 92.2
+ },
+ "hechos": {
+  "2026-12-03": {
+   "desayuno": false
   },
-  "hechos": {
-    "2026-12-03": {
-      "desayuno": false
-    },
-    "2026-12-04": {
-      "desayuno": true,
-      "almuerzo": true
-    },
-    "2026-12-07": {
-      "almuerzo": true,
-      "merienda": true,
-      "cena": true
-    },
-    "2026-12-08": {
-      "almuerzo": true,
-      "cena": true
-    },
-    "2026-12-09": {
-      "desayuno": true,
-      "almuerzo": true,
-      "cena": true
-    },
-    "2026-12-10": {
-      "desayuno": true,
-      "cena": true
-    },
-    "2026-12-11": {
-      "almuerzo": true,
-      "merienda": true
-    }
+  "2026-12-04": {
+   "desayuno": true,
+   "almuerzo": true
   },
-  "tipo": {},
-  "pasos": {
-    "2026-12-03": 380,
-    "2026-12-04": 4800,
-    "2026-12-05": 7494,
-    "2026-12-07": 8418,
-    "2026-12-08": 4350,
-    "2026-12-10": 7591,
-    "2026-12-06": 2400,
-    "2026-12-09": 3400,
-    "2026-12-11": 3525
+  "2026-12-07": {
+   "almuerzo": true,
+   "merienda": true,
+   "cena": true
   },
-  "eleccion": {},
-  "agua": {
-    "2026-12-04": 1500,
-    "2026-12-05": 1500,
-    "2026-12-07": 2000,
-    "2026-12-08": 1750,
-    "2026-12-09": 1500,
-    "2026-12-10": 1250,
-    "2026-12-11": 250
+  "2026-12-08": {
+   "almuerzo": true,
+   "cena": true
   },
-  "libre": {
-    "2026-12-07": {
-      "almuerzo": {
-        "texto": "2 hamburguesas de pollo con verduras y ensalada + vasito de licuado",
-        "kcal": 650,
-        "p": 50
-      },
-      "merienda": {
-        "texto": "Barra de almendras",
-        "kcal": 196,
-        "p": 10
-      },
-      "cena": {
-        "texto": "Medio bowl de salteado de soja, lentejas, verduras, tomate y huevo (plato y medio) + media hamburguesa de pollo",
-        "kcal": 440,
-        "p": 42
-      }
-    },
-    "2026-12-08": {
-      "almuerzo": {
-        "texto": "2 medallones de carne picada (sin pan) + lo que sobró del salteado de anoche",
-        "kcal": 850,
-        "p": 70
-      },
-      "cena": {
-        "texto": "Media porción de lentejas, ensalada y 2 medallones de carne picada",
-        "kcal": 700,
-        "p": 50
-      }
-    },
-    "2026-12-09": {
-      "desayuno": {
-        "texto": "Avena cocida en ~300 ml de leche con 1½ scoop de soja en polvo",
-        "kcal": 460,
-        "p": 37
-      },
-      "almuerzo": {
-        "texto": "2 platos de lentejas con soja y huevo (lo de anoche) + ensalada",
-        "kcal": 680,
-        "p": 60
-      },
-      "cena": {
-        "texto": "2 porciones chicas de tarta de espinaca y ricota + un poco de arroz",
-        "kcal": 620,
-        "p": 22
-      }
-    },
-    "2026-12-10": {
-      "desayuno": {
-        "texto": "Avena cocida en leche con soja en polvo y banana",
-        "kcal": 570,
-        "p": 38
-      },
-      "cena": {
-        "texto": "3 platos de salteado de soja (80 g), lentejas, tomate, zanahoria, cebolla y 2 huevos (3/4 del bowl)",
-        "kcal": 640,
-        "p": 57
-      },
-      "extra": {
-        "texto": "1 pera",
-        "kcal": 100,
-        "p": 1
-      }
-    },
-    "2026-12-11": {
-      "almuerzo": {
-        "texto": "Plato de lo que sobró del salteado de soja con lentejas + papa hervida, tomate, espinaca hervida y 1 huevo",
-        "kcal": 440,
-        "p": 30
-      },
-      "merienda": {
-        "texto": "Batido: 30 g whey de chocolate + ~300 ml de leche",
-        "kcal": 300,
-        "p": 32
-      }
-    }
+  "2026-12-09": {
+   "desayuno": true,
+   "almuerzo": true,
+   "cena": true
   },
-  "medidas": {
-    "2026-12-08": {
-      "cintura": 92,
-      "panza": 106,
-      "cadera": 101
-    },
-    "2026-12-10": {
-      "cintura": 89,
-      "panza": 103,
-      "cadera": 101
-    }
+  "2026-12-10": {
+   "desayuno": true,
+   "cena": true
   },
-  "push": {
-    "endpoint": "https://fcm.googleapis.com/fcm/send/czYDePw6eII:APA91bESDmXEUOzb2UCuIbzIjEWlSuYZ2lEJCGX1pcJvvcYZ43EiigI94xwEYWjoVqI5j-Miz9EY0BeYhodDv6YBA3flKuahZvMCH-fJa02tOtuJbkSIGZ50zaVzrxbMbIZZKS38nfox",
-    "expirationTime": null,
-    "keys": {
-      "p256dh": "BD7WVMyO59vwpIlftpKuOBUnF891l2F5K4ABHKC90rjlK7QEFEUFgLt21c2JHeOp0aZU9IL7awCOwPQLRbfLiHw",
-      "auth": "NITFxeCQjuQ_8IwyOo3Yig"
-    }
+  "2026-12-11": {
+   "almuerzo": true,
+   "merienda": true,
+   "cena": true
   }
+ },
+ "tipo": {},
+ "pasos": {
+  "2026-12-03": 380,
+  "2026-12-04": 4800,
+  "2026-12-05": 7494,
+  "2026-12-07": 8418,
+  "2026-12-08": 4350,
+  "2026-12-10": 7591,
+  "2026-12-06": 2400,
+  "2026-12-09": 3400,
+  "2026-12-11": 3525
+ },
+ "eleccion": {},
+ "agua": {
+  "2026-12-04": 1500,
+  "2026-12-05": 1500,
+  "2026-12-07": 2000,
+  "2026-12-08": 1750,
+  "2026-12-09": 1500,
+  "2026-12-10": 1250,
+  "2026-12-11": 250
+ },
+ "libre": {
+  "2026-12-07": {
+   "almuerzo": {
+    "texto": "2 hamburguesas de pollo con verduras y ensalada + vasito de licuado",
+    "kcal": 650,
+    "p": 50
+   },
+   "merienda": {
+    "texto": "Barra de almendras",
+    "kcal": 196,
+    "p": 10
+   },
+   "cena": {
+    "texto": "Medio bowl de salteado de soja, lentejas, verduras, tomate y huevo (plato y medio) + media hamburguesa de pollo",
+    "kcal": 440,
+    "p": 42
+   }
+  },
+  "2026-12-08": {
+   "almuerzo": {
+    "texto": "2 medallones de carne picada (sin pan) + lo que sobró del salteado de anoche",
+    "kcal": 850,
+    "p": 70
+   },
+   "cena": {
+    "texto": "Media porción de lentejas, ensalada y 2 medallones de carne picada",
+    "kcal": 700,
+    "p": 50
+   }
+  },
+  "2026-12-09": {
+   "desayuno": {
+    "texto": "Avena cocida en ~300 ml de leche con 1½ scoop de soja en polvo",
+    "kcal": 460,
+    "p": 37
+   },
+   "almuerzo": {
+    "texto": "2 platos de lentejas con soja y huevo (lo de anoche) + ensalada",
+    "kcal": 680,
+    "p": 60
+   },
+   "cena": {
+    "texto": "2 porciones chicas de tarta de espinaca y ricota + un poco de arroz",
+    "kcal": 620,
+    "p": 22
+   }
+  },
+  "2026-12-10": {
+   "desayuno": {
+    "texto": "Avena cocida en leche con soja en polvo y banana",
+    "kcal": 570,
+    "p": 38
+   },
+   "cena": {
+    "texto": "3 platos de salteado de soja (80 g), lentejas, tomate, zanahoria, cebolla y 2 huevos (3/4 del bowl)",
+    "kcal": 640,
+    "p": 57
+   },
+   "extra": {
+    "texto": "1 pera",
+    "kcal": 100,
+    "p": 1
+   }
+  },
+  "2026-12-11": {
+   "almuerzo": {
+    "texto": "Plato de lo que sobró del salteado de soja con lentejas + papa hervida, tomate, espinaca hervida y 1 huevo",
+    "kcal": 440,
+    "p": 30
+   },
+   "merienda": {
+    "texto": "Batido: 30 g whey de chocolate + ~300 ml de leche",
+    "kcal": 300,
+    "p": 32
+   },
+   "cena": {
+    "texto": "Ensalada + revuelto de zanahoria, zapallito, cebolla y morrón con huevo + ~4 bocaditos fritos de queso",
+    "kcal": 720,
+    "p": 31
+   },
+   "extra": {
+    "texto": "1 lata de cerveza (473 ml)",
+    "kcal": 200,
+    "p": 2
+   }
+  }
+ },
+ "medidas": {
+  "2026-12-08": {
+   "cintura": 92,
+   "panza": 106,
+   "cadera": 101
+  },
+  "2026-12-10": {
+   "cintura": 89,
+   "panza": 103,
+   "cadera": 101
+  }
+ },
+ "push": {
+  "endpoint": "https://fcm.googleapis.com/fcm/send/czYDePw6eII:APA91bESDmXEUOzb2UCuIbzIjEWlSuYZ2lEJCGX1pcJvvcYZ43EiigI94xwEYWjoVqI5j-Miz9EY0BeYhodDv6YBA3flKuahZvMCH-fJa02tOtuJbkSIGZ50zaVzrxbMbIZZKS38nfox",
+  "expirationTime": null,
+  "keys": {
+   "p256dh": "BD7WVMyO59vwpIlftpKuOBUnF891l2F5K4ABHKC90rjlK7QEFEUFgLt21c2JHeOp0aZU9IL7awCOwPQLRbfLiHw",
+   "auth": "NITFxeCQjuQ_8IwyOo3Yig"
+  }
+ }
 }
