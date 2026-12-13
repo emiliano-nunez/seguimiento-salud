@@ -44,7 +44,8 @@
   },
   "2026-12-12": {
    "almuerzo": true,
-   "cena": true
+   "cena": true,
+   "merienda": true
   },
   "2026-12-13": {
    "almuerzo": true
@@ -173,6 +174,11 @@
     "texto": "3 vasos de vino tinto con gaseosa (50/50)",
     "kcal": 480,
     "p": 0
+   },
+   "merienda": {
+    "texto": "Batido: 40 g whey de chocolate + ~300 ml de leche",
+    "kcal": 340,
+    "p": 40
    }
   },
   "2026-12-13": {
