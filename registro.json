@@ -43,6 +43,10 @@
    "cena": true
   },
   "2026-12-12": {
+   "almuerzo": true,
+   "cena": true
+  },
+  "2026-12-13": {
    "almuerzo": true
   }
  },
@@ -159,6 +163,28 @@
     "texto": "Arroz con queso rallado, ensalada de lechuga y tomate, medio pan con media feta de paleta, media feta de queso y hummus",
     "kcal": 575,
     "p": 21
+   },
+   "cena": {
+    "texto": "Plato de arroz con atún + ensalada de lechuga, tomate y cebolla",
+    "kcal": 470,
+    "p": 34
+   },
+   "extra": {
+    "texto": "3 vasos de vino tinto con gaseosa (50/50)",
+    "kcal": 480,
+    "p": 0
+   }
+  },
+  "2026-12-13": {
+   "almuerzo": {
+    "texto": "5 empanadas de carne al horno",
+    "kcal": 1500,
+    "p": 60
+   },
+   "extra": {
+    "texto": "2 vasos de vino tinto con gaseosa (50/50)",
+    "kcal": 320,
+    "p": 0
    }
   }
  },
