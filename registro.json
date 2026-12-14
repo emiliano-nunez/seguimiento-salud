@@ -49,7 +49,9 @@
    "merienda": true
   },
   "2026-12-13": {
-   "almuerzo": true
+   "almuerzo": true,
+   "merienda": true,
+   "cena": true
   }
  },
  "tipo": {},
@@ -190,9 +192,19 @@
     "p": 60
    },
    "extra": {
-    "texto": "2 vasos de vino tinto con gaseosa (50/50)",
-    "kcal": 320,
+    "texto": "2 vasos de vino tinto con gaseosa (50/50) + 4 vasos de fernet con coca",
+    "kcal": 1320,
     "p": 0
+   },
+   "merienda": {
+    "texto": "Unas galletitas pepas (~5)",
+    "kcal": 250,
+    "p": 3
+   },
+   "cena": {
+    "texto": "4 porciones de pizza",
+    "kcal": 1000,
+    "p": 40
    }
   }
  },
