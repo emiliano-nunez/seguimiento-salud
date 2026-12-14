@@ -54,7 +54,7 @@
    "cena": true
   },
   "2026-12-14": {
-   "desayuno": false
+   "desayuno": true
   }
  },
  "tipo": {},
@@ -211,7 +211,11 @@
    }
   },
   "2026-12-14": {
-   "desayuno": null
+   "desayuno": {
+    "texto": "Avena (40 g) cocida en agua con 50 g de soja en polvo sabor chocolate y 1 banana",
+    "kcal": 420,
+    "p": 31
+   }
   }
  },
  "medidas": {
