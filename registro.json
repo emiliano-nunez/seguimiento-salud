@@ -54,7 +54,8 @@
    "cena": true
   },
   "2026-12-14": {
-   "desayuno": true
+   "desayuno": true,
+   "almuerzo": true
   }
  },
  "tipo": {},
@@ -215,6 +216,11 @@
     "texto": "Avena (40 g) cocida en agua con 50 g de soja en polvo sabor chocolate y 1 banana",
     "kcal": 420,
     "p": 31
+   },
+   "almuerzo": {
+    "texto": "Plato de arroz con un poco de carne picada + ensalada de tomate y zanahoria + 1 empanada de carne",
+    "kcal": 820,
+    "p": 38
    }
   }
  },
