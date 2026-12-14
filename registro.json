@@ -54,7 +54,7 @@
    "cena": true
   },
   "2026-12-14": {
-   "desayuno": true
+   "desayuno": false
   }
  },
  "tipo": {},
@@ -211,11 +211,7 @@
    }
   },
   "2026-12-14": {
-   "desayuno": {
-    "texto": "Avena (40 g) cocida en 250 ml de leche con 30 g de whey y 1 banana",
-    "kcal": 530,
-    "p": 37
-   }
+   "desayuno": null
   }
  },
  "medidas": {
