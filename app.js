@@ -652,53 +652,12 @@ function elegir(d) {
   document.getElementById("dia").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-/* ---------- hablar con Claude ---------- */
-function resumenParaClaude() {
-  const f = iso(sel), p = planDe(sel), h = hechosDe(sel);
-  const comidas = [...S.comidas, { id: "extra", nombre: "Extras" }].map((c) => { const l = libreDe(sel, c.id); return l ? `${c.nombre}: ${l.texto} (~${l.kcal} kcal, ~${l.p} g prot)` : c.id === "extra" ? "" : `${c.nombre}: sin cargar`; }).filter(Boolean).join("; ");
-  const desde = iso(sumarDias(hoy, -13));
-  const pesos = pesosOrdenados().filter(([d]) => d >= desde).map(([d, v]) => `${d.slice(8)}/${d.slice(5, 7)}: ${n1(v)}`).join(", ");
-  const semana = [...Array(7)].map((_, i) => sumarDias(lunesDe(hoy), i)).filter((d) => d <= hoy)
-    .map((d) => `${CORTO[d.getDay()]} ${cantHechos(d)}/${S.comidas.length}`).join(", ");
-  return [
-    `[Plan Salud] ${sel.toLocaleDateString("es-AR", { weekday: "long", day: "numeric", month: "long" })} (${p.tipo})`,
-    `Comidas: ${comidas}.`,
-    `Peso ese día: ${reg.pesos[f] != null ? n1(reg.pesos[f]) + " kg" : "sin cargar"}.`,
-    `Pesos últimos 14 días: ${pesos || "ninguno"}.`,
-    `Comidas cumplidas esta semana: ${semana}.`,
-    `Medidas (cm): ${medidasOrdenadas().slice(-3).map(([d, m]) => `${d.slice(8)}/${d.slice(5, 7)} cintura ${m.cintura ?? "-"}, panza ${m.panza ?? "-"}, cadera ${m.cadera ?? "-"}`).join("; ") || "sin cargar"}.`,
-    `Agua ese día: ${litros(reg.agua[f] || 0)} L de ${litros(metaAgua(p.tipo))} L.`,
-    `Pasos últimos 7 días: ${[...Array(7)].map((_, i) => sumarDias(hoy, i - 6)).map((d) => `${CORTO[d.getDay()]} ${reg.pasos[iso(d)] != null ? n0(reg.pasos[iso(d)]) : "-"}`).join(", ")}.`,
-    "",
-    "Mi consulta: ",
-  ].join("\n");
-}
+/* ---------- avisos en pantalla ---------- */
 function aviso(txt) {
   const el = document.getElementById("aviso");
   el.textContent = txt; el.hidden = false;
   clearTimeout(aviso.t); aviso.t = setTimeout(() => (el.hidden = true), 4000);
 }
-async function copiar(txt) {
-  // 1) Copia síncrona (anda aunque el celu cambie de app enseguida).
-  const viejo = copiarViejo(txt);
-  // 2) Portapapeles moderno, esperando a que termine (máx. 800 ms).
-  try {
-    if (navigator.clipboard && window.isSecureContext) {
-      await Promise.race([navigator.clipboard.writeText(txt), new Promise((_, no) => setTimeout(no, 800))]);
-      return true;
-    }
-  } catch (e) {}
-  return viejo;
-}
-function copiarViejo(txt) {
-  try {
-    const t = document.createElement("textarea");
-    t.value = txt; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
-    document.body.appendChild(t); t.select(); t.setSelectionRange(0, txt.length);
-    const ok = document.execCommand("copy"); t.remove(); return ok;
-  } catch (e) { return false; }
-}
-
 /* ---------- nota de cómo venís ---------- */
 const HORAS_DEF = { desayuno: "08:00", almuerzo: "12:40", merienda: "18:00", cena: "21:00" };
 function horaComida(slot, dow) {
@@ -936,16 +895,10 @@ async function iniciar() {
     bc.href = `intent://${ruta}#Intent;scheme=claude;package=com.anthropic.claude;S.browser_fallback_url=${encodeURIComponent(S.chat)};end`;
     bc.removeAttribute("target");
   }
-  bc.addEventListener("click", async (ev) => {
+  // Solo abre el chat, sin copiar nada. En Android el link intent:// abre la app directamente.
+  bc.addEventListener("click", (ev) => {
+    if (android || !S.chatApp) return; // comportamiento normal del link
     ev.preventDefault();
-    const destino = bc.href;
-    const ok = await copiar(resumenParaClaude());
-    aviso(ok ? "Copié tus datos: pegalos en el mensaje y escribí tu consulta." : "Abriendo el chat…");
-    await new Promise((r) => setTimeout(r, 150));
-    if (android || !S.chatApp) { // Android: el intent abre la app; sin link de app: https normal
-      if (android) location.href = destino; else window.open(destino, "_blank") || (location.href = destino);
-      return;
-    }
     let salio = false;
     const marcar = () => { if (document.visibilityState === "hidden") salio = true; };
     document.addEventListener("visibilitychange", marcar);
