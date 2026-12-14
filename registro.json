@@ -52,6 +52,9 @@
    "almuerzo": true,
    "merienda": true,
    "cena": true
+  },
+  "2026-12-14": {
+   "desayuno": true
   }
  },
  "tipo": {},
@@ -205,6 +208,13 @@
     "texto": "4 porciones de pizza",
     "kcal": 1000,
     "p": 40
+   }
+  },
+  "2026-12-14": {
+   "desayuno": {
+    "texto": "Avena (40 g) cocida en 250 ml de leche con 30 g de whey y 1 banana",
+    "kcal": 530,
+    "p": 37
    }
   }
  },
