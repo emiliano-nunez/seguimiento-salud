@@ -81,7 +81,7 @@ function hechosDe(fecha) { return reg.hechos[iso(fecha)] || {}; }
 function cantHechos(fecha) { return Object.values(hechosDe(fecha)).filter(Boolean).length; }
 
 /* ---------- render ---------- */
-function render() { renderNota(); renderProgreso(); renderCalendario(); renderSemana(); renderDia(); renderGrafico(); renderMedidas(); renderPasos(); }
+function render() { renderNota(); renderProgreso(); renderCalendario(); renderSemana(); renderDia(); renderGrafico(); renderMedidas(); renderPasos(); renderKcal(); }
 
 function pesosOrdenados() {
   return Object.entries(reg.pesos).filter(([, v]) => v > 0).sort(([a], [b]) => (a < b ? -1 : 1));
@@ -305,7 +305,7 @@ function renderDia() {
   ip.addEventListener("change", () => {
     const v = parseInt(String(ip.value).replace(/\D/g, ""), 10);
     reg.pasos[f] = v >= 0 ? v : null;
-    guardarRegistro(); renderDia(); renderSemana(); renderPasos();
+    guardarRegistro(); renderDia(); renderSemana(); renderPasos(); renderKcal();
   });
   const inp = document.getElementById("peso");
   inp.addEventListener("change", () => {
@@ -644,6 +644,80 @@ function renderPasos() {
     c.addEventListener("mouseleave", () => (tip.hidden = true));
   });
 }
+
+/* ---------- gráfico de calorías y proteína ---------- */
+let modoKcal = "kcal";
+function renderKcal() {
+  const cont = document.getElementById("grafico-kcal");
+  if (!cont.dataset.listo) {
+    cont.dataset.listo = "1";
+    cont.innerHTML = `<div class="g-barra" role="group" aria-label="Qué mostrar">
+        <button class="chip k-m sel" data-m="kcal">Calorías</button><button class="chip k-m" data-m="p">Proteína</button></div>
+      <div id="k-lienzo"></div>`;
+    cont.querySelectorAll(".k-m").forEach((b) => b.addEventListener("click", () => {
+      modoKcal = b.dataset.m;
+      cont.querySelectorAll(".k-m").forEach((x) => x.classList.toggle("sel", x === b));
+      renderKcal();
+    }));
+  }
+  const lienzo = document.getElementById("k-lienzo");
+  const esK = modoKcal === "kcal";
+  const metas = S.objetivo.metas || {};
+  const dias = [...Array(14)].map((_, i) => sumarDias(hoy, i - 13));
+  const datos = dias.map((d) => {
+    const t = totalesDia(d), tipo = planDe(d).tipo, m = metas[tipo] || {};
+    const cargado = t.kcal > 0;
+    return { d, tipo, v: cargado ? (esK ? t.kcal : t.p) : null, kcal: t.kcal, p: t.p, meta: esK ? m.kcal || 2000 : m.p || 170, curso: mismaFecha(d, hoy) };
+  });
+  const W = 360, H = 200, ml = 34, mr = 8, mt = 12, mb = 22;
+  const paso2 = esK ? 500 : 25;
+  const top = Math.max(...datos.map((x) => x.meta * 1.15), ...datos.map((x) => x.v || 0));
+  const yMax = Math.ceil(top / paso2) * paso2;
+  const y = (v) => mt + (1 - v / yMax) * (H - mt - mb);
+  const paso = (W - ml - mr) / dias.length, ancho = Math.max(6, paso - 4);
+  const lineas = esK ? (yMax > 3000 ? 1000 : 500) : (yMax > 150 ? 50 : 25);
+  let g = "";
+  for (let v = 0; v <= yMax; v += lineas) {
+    g += `<line class="grid" x1="${ml}" x2="${W - mr}" y1="${y(v)}" y2="${y(v)}"/><text class="eje" x="${ml - 5}" y="${y(v) + 3}" text-anchor="end">${esK ? (v ? (v / 1000).toLocaleString("es-AR") + "k" : "0") : v}</text>`;
+  }
+  datos.forEach((x, i) => {
+    const bx = ml + i * paso + (paso - ancho) / 2, sel = mismaFecha(x.d, sel_()) ? " sel" : "";
+    if (x.v == null) {
+      g += `<rect class="vacio-dia${sel}" x="${bx}" y="${H - mb - 4}" width="${ancho}" height="4" rx="2"/>`;
+    } else {
+      const y0 = y(x.v), alto = H - mb - y0, r = Math.min(4, alto / 2);
+      const pasado = esK && x.v > x.meta * 1.05 ? " exceso" : "";
+      g += `<path class="barra-kcal${pasado}${sel}${x.curso ? " curso" : ""}" d="M${bx},${H - mb} V${y0 + r} Q${bx},${y0} ${bx + r},${y0} H${bx + ancho - r} Q${bx + ancho},${y0} ${bx + ancho},${y0 + r} V${H - mb} Z"/>`;
+    }
+    g += `<line class="meta-dia" x1="${bx - 1}" x2="${bx + ancho + 1}" y1="${y(x.meta)}" y2="${y(x.meta)}"/>`;
+    if (i % 2 === 1) g += `<text class="eje" x="${bx + ancho / 2}" y="${H - 7}" text-anchor="middle">${x.d.getDate()}</text>`;
+    const det = x.v == null ? "sin cargar" : `${n0(x.kcal)} kcal · ${n0(x.p)} g prot (meta ${n0(x.meta)}${esK ? " kcal" : " g"})${x.curso ? " · en curso" : ""}`;
+    g += `<rect class="hit" x="${ml + i * paso}" y="${mt}" width="${paso}" height="${H - mt - mb}" data-f="${iso(x.d)}" data-t="${CORTO[x.d.getDay()]} ${x.d.getDate()}: ${det}"/>`;
+  });
+  // Estadísticas de los últimos 7 días cerrados (sin contar hoy) con datos.
+  const semana = datos.slice(6, 13).filter((x) => x.kcal > 0);
+  const mant = S.objetivo.mantenimiento || 2800;
+  let stats = "";
+  if (semana.length) {
+    const prom = (k) => semana.reduce((a, x) => a + x[k], 0) / semana.length;
+    const enMeta = semana.filter((x) => x.kcal <= (metas[x.tipo] || {}).kcal * 1.05).length;
+    const deficit = semana.reduce((a, x) => a + (mant - x.kcal), 0);
+    stats = esK
+      ? `<div class="g-stats tres"><div class="g-st"><b>${n0(prom("kcal"))}</b><span>kcal promedio (7 días)</span></div><div class="g-st"><b>${enMeta}/${semana.length}</b><span>días en la meta</span></div><div class="g-st"><b>${deficit >= 0 ? "−" : "+"}${n0(Math.abs(deficit))}</b><span>kcal vs. gasto (~${n1(Math.abs(deficit) / 7700)} kg ${deficit >= 0 ? "de grasa menos" : "de más"})</span></div></div>`
+      : `<div class="g-stats tres"><div class="g-st"><b>${n0(prom("p"))} g</b><span>proteína promedio (7 días)</span></div><div class="g-st"><b>${semana.filter((x) => x.p >= x.meta * 0.9).length}/${semana.length}</b><span>días cerca de la meta</span></div><div class="g-st"><b>${n0(prom("p") / (metas.entreno || {}).p * 100 || 0)}%</b><span>de la meta de ${n0((metas.entreno || {}).p || 170)} g</span></div></div>`;
+  }
+  lienzo.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esK ? "Calorías" : "Proteína"} de los últimos 14 días">${g}</svg>
+    <div class="ref"><span><i class="b"></i>${esK ? "Dentro de la meta" : "Proteína del día"}</span>${esK ? `<span><i class="b x"></i>Más de la meta</span>` : ""}<span><i class="md"></i>Meta del día</span></div>
+    ${stats}${esK && semana.length ? `<p class="sutil g-ayuda">El gasto es una estimación (~${n0(mant)} kcal por día) y cuenta solo los días con comidas cargadas; hoy no entra porque está en curso.</p>` : ""}`;
+  const tip = document.getElementById("tooltip");
+  lienzo.querySelectorAll(".hit").forEach((c) => {
+    const mostrar = () => { const r = c.getBoundingClientRect(); tip.textContent = c.dataset.t; tip.style.left = r.left + r.width / 2 + "px"; tip.style.top = r.top + 20 + "px"; tip.hidden = false; };
+    c.addEventListener("mouseenter", mostrar);
+    c.addEventListener("click", mostrar);
+    c.addEventListener("mouseleave", () => (tip.hidden = true));
+  });
+}
+function sel_() { return sel; }
 
 function elegir(d) {
   sel = soloFecha(d);

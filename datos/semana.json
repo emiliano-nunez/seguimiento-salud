@@ -16,6 +16,7 @@
       }
     },
     "pasos": 10000,
+    "mantenimiento": 2800,
     "agua": {
       "entreno": 3500,
       "descanso": 3000

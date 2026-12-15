@@ -11,6 +11,7 @@
   --descanso-soft: #e6e7f7;
   --serie: #2f6bd8;
   --ok: #1f8a6e;
+  --exceso: #c76a1d;
   --radius: 14px;
   color-scheme: light dark;
 }
@@ -26,8 +27,9 @@
     --entreno-soft: #1c3a32;
     --descanso: #9ea2ee;
     --descanso-soft: #2a2c48;
-    --serie: #7aa2f7;
+    --serie: #6f98f0;
     --ok: #4cc3a0;
+    --exceso: #d9853a;
   }
 }
 
@@ -296,3 +298,13 @@ details[open] summary { color: var(--ink); }
 .otra { margin: 0 12px 10px 48px; border-top: 1px solid var(--line); }
 .otra > summary { padding: 8px 0; font-size: 14px; }
 .otra .detalle { padding-left: 0; }
+
+.grafico .barra-kcal { fill: var(--serie); }
+.grafico .barra-kcal.exceso { fill: var(--exceso); }
+.grafico .barra-kcal.curso { fill-opacity: 0.55; }
+.grafico .barra-kcal.sel { stroke: var(--ink); stroke-width: 1.5; }
+.grafico .meta-dia { stroke: var(--ink); stroke-width: 2; stroke-linecap: round; opacity: 0.75; }
+.grafico .ref i.b { width: 10px; height: 10px; border: 0; border-radius: 3px; background: var(--serie); }
+.grafico .ref i.b.x { background: var(--exceso); }
+.grafico .ref i.md { width: 12px; border-top: 2px solid var(--ink); opacity: 0.75; }
+.g-stats.tres { grid-template-columns: repeat(3, 1fr); }
