@@ -234,6 +234,11 @@
     "texto": "Lentejas (80 g secas) con soja texturizada (40 g), cebolla, tomate y 2 huevos",
     "kcal": 680,
     "p": 50
+   },
+   "extra": {
+    "texto": "Tarrito de ensalada de frutas casera (poco jugo)",
+    "kcal": 160,
+    "p": 1
    }
   }
  },
