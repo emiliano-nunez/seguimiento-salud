@@ -55,7 +55,8 @@
   },
   "2026-12-14": {
    "desayuno": true,
-   "almuerzo": true
+   "almuerzo": true,
+   "merienda": true
   }
  },
  "tipo": {},
@@ -222,6 +223,11 @@
     "texto": "Plato de arroz con un poco de carne picada + ensalada de tomate y zanahoria + 1 empanada de carne",
     "kcal": 820,
     "p": 38
+   },
+   "merienda": {
+    "texto": "Barra proteica Zanna's de arándanos (40 g)",
+    "kcal": 200,
+    "p": 10
    }
   }
  },
