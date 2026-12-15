@@ -243,9 +243,9 @@
       "cadera": 101
     },
     "2026-12-14": {
-      "cintura": null,
-      "panza": null,
-      "cadera": 10
+      "cintura": 91,
+      "panza": 105,
+      "cadera": 101
     }
   },
   "push": {
