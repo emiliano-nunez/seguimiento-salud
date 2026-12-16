@@ -61,7 +61,8 @@
    "cena": true
   },
   "2026-12-15": {
-   "almuerzo": true
+   "almuerzo": true,
+   "cena": true
   },
   "2026-12-16": {
    "almuerzo": true
@@ -254,6 +255,11 @@
     "texto": "400 g de fideos cocidos + mitad de la salsa (200 ml de leche, hummus, 300 g de lentejas y 45 g de soja en polvo)",
     "kcal": 980,
     "p": 52
+   },
+   "cena": {
+    "texto": "Otra mitad de la salsa de lentejas y soja, rebajada con leche, con 3 huevos y media cebolla salteada",
+    "kcal": 700,
+    "p": 51
    }
   },
   "2026-12-16": {
