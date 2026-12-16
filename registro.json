@@ -62,6 +62,9 @@
   },
   "2026-12-15": {
    "almuerzo": true
+  },
+  "2026-12-16": {
+   "almuerzo": true
   }
  },
  "tipo": {},
@@ -251,6 +254,13 @@
     "texto": "400 g de fideos cocidos + mitad de la salsa (200 ml de leche, hummus, 300 g de lentejas y 45 g de soja en polvo)",
     "kcal": 980,
     "p": 52
+   }
+  },
+  "2026-12-16": {
+   "almuerzo": {
+    "texto": "Media milanesa con un poco de verduras salteadas",
+    "kcal": 350,
+    "p": 17
    }
   }
  },
