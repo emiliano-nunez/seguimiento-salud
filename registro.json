@@ -274,6 +274,11 @@
     "texto": "Batido: 30 g whey de chocolate + ~300 ml de leche + 1 banana",
     "kcal": 410,
     "p": 33
+   },
+   "extra": {
+    "texto": "Barra proteica Zanna's de arándanos (40 g)",
+    "kcal": 200,
+    "p": 10
    }
   }
  },
