@@ -65,7 +65,8 @@
    "cena": true
   },
   "2026-12-16": {
-   "almuerzo": true
+   "almuerzo": true,
+   "merienda": true
   }
  },
  "tipo": {},
@@ -268,6 +269,11 @@
     "texto": "Media milanesa con un poco de verduras salteadas",
     "kcal": 350,
     "p": 17
+   },
+   "merienda": {
+    "texto": "Batido: 30 g whey de chocolate + ~300 ml de leche + 1 banana",
+    "kcal": 410,
+    "p": 33
    }
   }
  },
