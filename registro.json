@@ -66,7 +66,8 @@
   },
   "2026-12-16": {
    "almuerzo": true,
-   "merienda": true
+   "merienda": true,
+   "cena": true
   }
  },
  "tipo": {},
@@ -279,6 +280,11 @@
     "texto": "Barra Zanna's de arándanos + licuado de frutilla con leche, un poco de azúcar y 30 g de whey",
     "kcal": 570,
     "p": 42
+   },
+   "cena": {
+    "texto": "2 sánguches de paleta, queso, tomate y salame (uno con un poco de mayonesa)",
+    "kcal": 950,
+    "p": 48
    }
   }
  },
